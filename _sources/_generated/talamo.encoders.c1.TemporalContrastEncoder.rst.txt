@@ -1,0 +1,8 @@
+﻿TemporalContrastEncoder
+==========================================
+
+.. currentmodule:: talamo.encoders.c1
+
+.. autoclass:: TemporalContrastEncoder
+    :show-inheritance:
+    :members:

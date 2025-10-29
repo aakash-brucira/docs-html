@@ -1,0 +1,8 @@
+﻿C1
+================
+
+.. currentmodule:: talamo.device
+
+.. autoclass:: C1
+    :show-inheritance:
+    :members:

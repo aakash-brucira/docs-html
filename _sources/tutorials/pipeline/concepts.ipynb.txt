@@ -1,0 +1,218 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "collapsed": false
+   },
+   "source": [
+    "# Concepts\n",
+    "\n",
+    "In this tutorial the purpose and use of the pipeline API will be discussed. The fundamental ideas will be explained using a simple example."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "collapsed": false
+   },
+   "source": [
+    "## What is a pipeline?\n",
+    "A pipeline is a set of data processing steps. When input data is passed into the pipeline, each of the steps of the pipeline processes the data in order, and finally the last step in the pipeline produces the output data. A simple example of a pipeline is given below:\n",
+    "```\n",
+    "(1) Normalize > (2) Encode > (3) Network > (4) Decode\n",
+    "```\n",
+    "Here, when input data is fed into the pipeline, it is first (1) normalized, next (2) it's encoded into a format that is supported by the network, then (3) the data is passed through the network, and finally (4) the data is decoded, resulting in the output of the pipeline."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "collapsed": false
+   },
+   "source": [
+    "## Why use a pipeline?\n",
+    "There are several benefits to using a pipeline when developing a data science use-case:\n",
+    "\n",
+    "1. Defining a pipeline that consists out of small and clear data processing steps makes it easy to understand what the pipeline does. In a sense, it is a high-level overview of your use-case, which makes it easier for others to understand what is going on.\n",
+    "2. When the data processing steps in the pipeline are small and independent of each other, it's easy to run parts of the pipeline in isolation. This can have several benefits:\n",
+    "    a. In the previous example, the (1) normalization and (2) encoding steps might take some time to execute. During experimentation, you might want to train several networks with different parameters in step (3) and see which one performs best. It would be inefficient to re-execute step (1) and (2) each time, but with a pipeline it's easy to execute these steps, store the results to disk, and then train the network with the data stored to disk.\n",
+    "    b. Processing steps from one use-case might be reusable in another use-case. When several teams are using the same pipeline interface, it becomes easy to share code fragments with others, and build tooling to automate common tedious tasks.\n",
+    "    c. Steps in a pipeline can easily be tested independently.\n",
+    "3. Deployment on Innatera's chip becomes easier, because the firmware also uses the concept of a pipeline when deploying a use-case onto a chip. For certain types of pipeline steps (such as the network), there are specific hardware modules available on the chip onto which they can be deployed."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "collapsed": false
+   },
+   "source": [
+    "## Building a simple pipeline\n",
+    "In the code fragment below, we define two extremely simple classes that each implement a data processing step. At the end, these steps are connected to create a pipeline that can process data."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2024-03-07T16:21:10.011175590Z",
+     "start_time": "2024-03-07T16:21:09.969198158Z"
+    },
+    "collapsed": false
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Pipeline: Multiplication -> Addition\n"
+     ]
+    }
+   ],
+   "source": [
+    "from talamo.pipeline.elements import Pipeline, PipelineStep\n",
+    "from talamo.utils.data import Dataset, DenseDataset\n",
+    "\n",
+    "\n",
+    "class Multiplication(PipelineStep):\n",
+    "    def __init__(self, factor: float):\n",
+    "        super().__init__()\n",
+    "        self.factor = factor\n",
+    "\n",
+    "    def __call__(self, input_data: Dataset) -> DenseDataset:\n",
+    "        processed_data = input_data.data_as_numpy() * self.factor\n",
+    "        return DenseDataset(processed_data, input_data.ids(), input_data.labels())\n",
+    "\n",
+    "\n",
+    "class Addition(PipelineStep):\n",
+    "    def __init__(self, value: float):\n",
+    "        super().__init__()\n",
+    "        self.value = value\n",
+    "\n",
+    "    def __call__(self, input_data: Dataset) -> DenseDataset:\n",
+    "        processed_data = input_data.data_as_numpy() + self.value\n",
+    "        return DenseDataset(processed_data, input_data.ids(), input_data.labels())\n",
+    "\n",
+    "\n",
+    "pipe = Pipeline(Multiplication(5) >> Addition(3))\n",
+    "print(f\"Pipeline: {pipe}\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "collapsed": false
+   },
+   "source": [
+    "A pipeline as been created that processes its input data as follows: first it multiplies the input data by 5 and afterwards it adds 3. Of course, this is not a very useful pipeline, but sufficient for now to explain the basics of how to create and use a pipeline.\n",
+    "\n",
+    "Next we will pass some data through the pipeline. This is done by first creating a dataset and then passing it through the pipeline. The pipeline API contains two predefined dataset classes that can be used for storing data. These are: `talamo.utils.data.DenseDataset` and `talamo.utils.data.SparseDataset`, which both implement the `talamo.utils.data.Dataset`. For most pipeline steps, it should be preferred to accept a `talamo.utils.data.Dataset` as input and produce either a `talamo.utils.data.DenseDataset` or `talamo.utils.data.SparseDataset` as output. This habit will make the pipeline steps reusable in other use-cases, as the input and output data types will be compatible. It's also possible to use custom dataset types with the pipeline API, this is explained in the data types tutorial.\n",
+    "\n",
+    "Below we create a `DenseDataset`, which contains a numpy array to store the data, and pass it through the pipeline."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2024-03-07T16:21:10.836944449Z",
+     "start_time": "2024-03-07T16:21:10.831633264Z"
+    },
+    "collapsed": false
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "[ 53 103 153]\n"
+     ]
+    }
+   ],
+   "source": [
+    "import numpy as np\n",
+    "\n",
+    "data = np.array([10, 20, 30])\n",
+    "dataset = DenseDataset(data)\n",
+    "\n",
+    "pipeline_result: Dataset = pipe(dataset)\n",
+    "result = pipeline_result.data_as_numpy()\n",
+    "print(result)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "collapsed": false
+   },
+   "source": [
+    "## Syntax note\n",
+    "There are several syntaxes that can be used to define a pipeline. Below, all variants are listed (all of them result in the same pipeline). Use whichever version you prefer.\n",
+    "\n",
+    "\n",
+    "\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2024-03-07T16:21:11.234804450Z",
+     "start_time": "2024-03-07T16:21:11.230359376Z"
+    },
+    "collapsed": false
+   },
+   "outputs": [],
+   "source": [
+    "pipe = Pipeline(\n",
+    "    Multiplication(5)\n",
+    "    >> Addition(3))\n",
+    "\n",
+    "pipe = (Pipeline()\n",
+    "        >> Multiplication(5)\n",
+    "        >> Addition(3))\n",
+    "\n",
+    "pipe = Pipeline([\n",
+    "    Multiplication(5),\n",
+    "    Addition(3)])\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "collapsed": false
+   },
+   "source": [
+    "## In this tutorial you have learned:\n",
+    "1. What a pipeline is and why it could be beneficial to use one\n",
+    "2. How to build and use a simple pipeline\n"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "talamo",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.10.13"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 0
+}

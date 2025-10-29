@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build a Spiking Neural Network &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+        <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Spike Encoding and Decoding" href="../encoding/encoder.html" />
+    <link rel="prev" title="Tutorials" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Build a Spiking Neural Network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../encoding/encoder.html">Spike Encoding and Decoding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataset/spike_dataset.html">Spike Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/training.html">Training Spiking Neural Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quantization/index.html">Quantization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visualization/index.html">Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/index.html">Pipeline API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensors/index.html">Sensor Data Recording</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">Modules</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">Build a Spiking Neural Network</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/tutorials/basics/snn_model.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS for nbsphinx extension */
+
+/* remove conflicting styling from Sphinx themes */
+div.nbinput.container div.prompt *,
+div.nboutput.container div.prompt *,
+div.nbinput.container div.input_area pre,
+div.nboutput.container div.output_area pre,
+div.nbinput.container div.input_area .highlight,
+div.nboutput.container div.output_area .highlight {
+    border: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+}
+
+div.nbinput.container > div[class*=highlight],
+div.nboutput.container > div[class*=highlight] {
+    margin: 0;
+}
+
+div.nbinput.container div.prompt *,
+div.nboutput.container div.prompt * {
+    background: none;
+}
+
+div.nboutput.container div.output_area .highlight,
+div.nboutput.container div.output_area pre {
+    background: unset;
+}
+
+div.nboutput.container div.output_area div.highlight {
+    color: unset;  /* override Pygments text color */
+}
+
+/* avoid gaps between output lines */
+div.nboutput.container div[class*=highlight] pre {
+    line-height: normal;
+}
+
+/* input/output containers */
+div.nbinput.container,
+div.nboutput.container {
+    display: -webkit-flex;
+    display: flex;
+    align-items: flex-start;
+    margin: 0;
+    width: 100%;
+}
+@media (max-width: 540px) {
+    div.nbinput.container,
+    div.nboutput.container {
+        flex-direction: column;
+    }
+}
+
+/* input container */
+div.nbinput.container {
+    padding-top: 5px;
+}
+
+/* last container */
+div.nblast.container {
+    padding-bottom: 5px;
+}
+
+/* input prompt */
+div.nbinput.container div.prompt pre {
+    color: #307FC1;
+}
+
+/* output prompt */
+div.nboutput.container div.prompt pre {
+    color: #BF5B3D;
+}
+
+/* all prompts */
+div.nbinput.container div.prompt,
+div.nboutput.container div.prompt {
+    width: 4.5ex;
+    padding-top: 5px;
+    position: relative;
+    user-select: none;
+}
+
+div.nbinput.container div.prompt > div,
+div.nboutput.container div.prompt > div {
+    position: absolute;
+    right: 0;
+    margin-right: 0.3ex;
+}
+
+@media (max-width: 540px) {
+    div.nbinput.container div.prompt,
+    div.nboutput.container div.prompt {
+        width: unset;
+        text-align: left;
+        padding: 0.4em;
+    }
+    div.nboutput.container div.prompt.empty {
+        padding: 0;
+    }
+
+    div.nbinput.container div.prompt > div,
+    div.nboutput.container div.prompt > div {
+        position: unset;
+    }
+}
+
+/* disable scrollbars and line breaks on prompts */
+div.nbinput.container div.prompt pre,
+div.nboutput.container div.prompt pre {
+    overflow: hidden;
+    white-space: pre;
+}
+
+/* input/output area */
+div.nbinput.container div.input_area,
+div.nboutput.container div.output_area {
+    -webkit-flex: 1;
+    flex: 1;
+    overflow: auto;
+}
+@media (max-width: 540px) {
+    div.nbinput.container div.input_area,
+    div.nboutput.container div.output_area {
+        width: 100%;
+    }
+}
+
+/* input area */
+div.nbinput.container div.input_area {
+    border: 1px solid #e0e0e0;
+    border-radius: 2px;
+    /*background: #f5f5f5;*/
+}
+
+/* override MathJax center alignment in output cells */
+div.nboutput.container div[class*=MathJax] {
+    text-align: left !important;
+}
+
+/* override sphinx.ext.imgmath center alignment in output cells */
+div.nboutput.container div.math p {
+    text-align: left;
+}
+
+/* standard error */
+div.nboutput.container div.output_area.stderr {
+    background: #fdd;
+}
+
+/* ANSI colors */
+.ansi-black-fg { color: #3E424D; }
+.ansi-black-bg { background-color: #3E424D; }
+.ansi-black-intense-fg { color: #282C36; }
+.ansi-black-intense-bg { background-color: #282C36; }
+.ansi-red-fg { color: #E75C58; }
+.ansi-red-bg { background-color: #E75C58; }
+.ansi-red-intense-fg { color: #B22B31; }
+.ansi-red-intense-bg { background-color: #B22B31; }
+.ansi-green-fg { color: #00A250; }
+.ansi-green-bg { background-color: #00A250; }
+.ansi-green-intense-fg { color: #007427; }
+.ansi-green-intense-bg { background-color: #007427; }
+.ansi-yellow-fg { color: #DDB62B; }
+.ansi-yellow-bg { background-color: #DDB62B; }
+.ansi-yellow-intense-fg { color: #B27D12; }
+.ansi-yellow-intense-bg { background-color: #B27D12; }
+.ansi-blue-fg { color: #208FFB; }
+.ansi-blue-bg { background-color: #208FFB; }
+.ansi-blue-intense-fg { color: #0065CA; }
+.ansi-blue-intense-bg { background-color: #0065CA; }
+.ansi-magenta-fg { color: #D160C4; }
+.ansi-magenta-bg { background-color: #D160C4; }
+.ansi-magenta-intense-fg { color: #A03196; }
+.ansi-magenta-intense-bg { background-color: #A03196; }
+.ansi-cyan-fg { color: #60C6C8; }
+.ansi-cyan-bg { background-color: #60C6C8; }
+.ansi-cyan-intense-fg { color: #258F8F; }
+.ansi-cyan-intense-bg { background-color: #258F8F; }
+.ansi-white-fg { color: #C5C1B4; }
+.ansi-white-bg { background-color: #C5C1B4; }
+.ansi-white-intense-fg { color: #A1A6B2; }
+.ansi-white-intense-bg { background-color: #A1A6B2; }
+
+.ansi-default-inverse-fg { color: #FFFFFF; }
+.ansi-default-inverse-bg { background-color: #000000; }
+
+.ansi-bold { font-weight: bold; }
+.ansi-underline { text-decoration: underline; }
+
+
+div.nbinput.container div.input_area div[class*=highlight] > pre,
+div.nboutput.container div.output_area div[class*=highlight] > pre,
+div.nboutput.container div.output_area div[class*=highlight].math,
+div.nboutput.container div.output_area.rendered_html,
+div.nboutput.container div.output_area > div.output_javascript,
+div.nboutput.container div.output_area:not(.rendered_html) > img{
+    padding: 5px;
+    margin: 0;
+}
+
+/* fix copybtn overflow problem in chromium (needed for 'sphinx_copybutton') */
+div.nbinput.container div.input_area > div[class^='highlight'],
+div.nboutput.container div.output_area > div[class^='highlight']{
+    overflow-y: hidden;
+}
+
+/* hide copybtn icon on prompts (needed for 'sphinx_copybutton') */
+.prompt .copybtn {
+    display: none;
+}
+
+/* Some additional styling taken form the Jupyter notebook CSS */
+.jp-RenderedHTMLCommon table,
+div.rendered_html table {
+  border: none;
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: black;
+  font-size: 12px;
+  table-layout: fixed;
+}
+.jp-RenderedHTMLCommon thead,
+div.rendered_html thead {
+  border-bottom: 1px solid black;
+  vertical-align: bottom;
+}
+.jp-RenderedHTMLCommon tr,
+.jp-RenderedHTMLCommon th,
+.jp-RenderedHTMLCommon td,
+div.rendered_html tr,
+div.rendered_html th,
+div.rendered_html td {
+  text-align: right;
+  vertical-align: middle;
+  padding: 0.5em 0.5em;
+  line-height: normal;
+  white-space: normal;
+  max-width: none;
+  border: none;
+}
+.jp-RenderedHTMLCommon th,
+div.rendered_html th {
+  font-weight: bold;
+}
+.jp-RenderedHTMLCommon tbody tr:nth-child(odd),
+div.rendered_html tbody tr:nth-child(odd) {
+  background: #f5f5f5;
+}
+.jp-RenderedHTMLCommon tbody tr:hover,
+div.rendered_html tbody tr:hover {
+  background: rgba(66, 165, 245, 0.2);
+}
+
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<div class="admonition note">
+    <p class="admonition-title">Note</p>
+    <p>
+        You can download this notebook
+        <a href="snn_model.ipynb" class="reference download internal"
+           download type="application/octet-stream">
+            <code class="xref download docutils literal notranslate">
+                <span class="pre">
+                    here
+                </span>
+            </code>
+        </a>
+    </p>
+</div><section id="Build-a-Spiking-Neural-Network">
+<h1>Build a Spiking Neural Network<a class="headerlink" href="#Build-a-Spiking-Neural-Network" title="Permalink to this heading"></a></h1>
+<p>In this tutorial we’ll dive deeper in how to build a spiking neural network model and which tools Talamo provides to build your own spiking neural network.</p>
+<p>Just like always, start by importing the required python packages</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">talamo</span>
+</pre></div>
+</div>
+</div>
+<section id="Define-the-model">
+<h2>Define the model<a class="headerlink" href="#Define-the-model" title="Permalink to this heading"></a></h2>
+<p>There are two different ways to define a Spiking Neural Network model using <code class="docutils literal notranslate"><span class="pre">Talamo</span></code>.</p>
+<section id="Using-the-topology-zoo">
+<h3>Using the topology zoo<a class="headerlink" href="#Using-the-topology-zoo" title="Permalink to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">talamo.topologyzoo</span></code> provides a few frequently used networks that have been tested to work on Innatera processor. It is recommended to instantiate a commonly used network from the topology zoo for simplicity. A custom method to create the network is also described below.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">talamo.topologyzoo</span><span class="w"> </span><span class="kn">import</span> <span class="n">Feedforward2Layer</span>
+
+<span class="n">gradient_func</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">gradient</span><span class="o">.</span><span class="n">fast_sigmoid_surrogate_gradient_descent</span><span class="p">()</span>
+<span class="n">neuron_model</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">neuron</span><span class="o">.</span><span class="n">c1</span><span class="o">.</span><span class="n">digital_neuron</span><span class="p">(</span><span class="n">spike_gradient</span><span class="o">=</span><span class="n">gradient_func</span><span class="p">)</span>
+<span class="n">synapse_model</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">synapse</span><span class="o">.</span><span class="n">c1</span><span class="o">.</span><span class="n">digital_synapse</span><span class="p">()</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">Feedforward2Layer</span><span class="p">(</span><span class="n">input_size</span><span class="o">=</span><span class="mi">116</span><span class="p">,</span> <span class="n">output_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">neuron</span><span class="o">=</span><span class="n">neuron_model</span><span class="p">,</span> <span class="n">synapse</span><span class="o">=</span><span class="n">synapse_model</span><span class="p">,</span> <span class="n">autoresolve</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Feedforward2Layer(
+  (layer1): Dense(
+    (neurons): DigitalNeuron(
+      num_neurons=120, firing_threshold=tensor([400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.]), spike_gradient=fast_sigmoid_surrogate_gradient_descent, refractory_period=0.0, bias_current=tensor([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.])
+    )
+    (synapses): DigitalSynapse(shape=(116, 120), weight_initializer=RandomUniform(lower_limit=-6, upper_limit=10))
+  )
+  (output): Dense(
+    (neurons): DigitalNeuron(num_neurons=10, firing_threshold=tensor([400., 400., 400., 400., 400., 400., 400., 400., 400., 400.]), spike_gradient=fast_sigmoid_surrogate_gradient_descent, refractory_period=0.0, bias_current=tensor([0., 0., 0., 0., 0., 0., 0., 0., 0., 0.]))
+    (synapses): DigitalSynapse(shape=(120, 10), weight_initializer=RandomUniform(lower_limit=-6, upper_limit=10))
+  )
+)
+</pre></div></div>
+</div>
+</section>
+<section id="Define-your-own-model">
+<h3>Define your own model<a class="headerlink" href="#Define-your-own-model" title="Permalink to this heading"></a></h3>
+<p>It is also possible to create a customized network using our SDK. Just like creating a neural network model in Pytorch, we start defining the class by subclassing from <code class="docutils literal notranslate"><span class="pre">talamo.snn.TimeModule</span></code>, which is the equivalent to <code class="docutils literal notranslate"><span class="pre">torch.nn.Module</span></code> but with additional time information for SNN. Also, we need to implement the network behaviour in the <code class="docutils literal notranslate"><span class="pre">forward</span></code> method.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SpikingNeuralNetwork</span><span class="p">(</span><span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">TimeModule</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">(</span><span class="n">SpikingNeuralNetwork</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+
+        <span class="n">gradient_func</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">gradient</span><span class="o">.</span><span class="n">fast_sigmoid_surrogate_gradient_descent</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>
+        <span class="n">neuron_model</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">neuron</span><span class="o">.</span><span class="n">c1</span><span class="o">.</span><span class="n">digital_neuron</span><span class="p">(</span><span class="n">spike_gradient</span><span class="o">=</span><span class="n">gradient_func</span><span class="p">)</span>
+        <span class="n">synapse_model</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">synapse</span><span class="o">.</span><span class="n">c1</span><span class="o">.</span><span class="n">digital_synapse</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">hidden</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">layer</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span>
+            <span class="mi">116</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">synapse_model</span><span class="p">,</span> <span class="n">neuron_model</span><span class="p">,</span>
+            <span class="n">weight_initializer</span><span class="o">=</span><span class="n">talamo</span><span class="o">.</span><span class="n">initializers</span><span class="o">.</span><span class="n">RandomUniform</span><span class="p">(</span><span class="n">lower_limit</span><span class="o">=-</span><span class="mi">6</span><span class="p">,</span> <span class="n">upper_limit</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">layer</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span>
+            <span class="mi">120</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">synapse_model</span><span class="p">,</span> <span class="n">neuron_model</span><span class="p">,</span>
+            <span class="n">weight_initializer</span><span class="o">=</span><span class="n">talamo</span><span class="o">.</span><span class="n">initializers</span><span class="o">.</span><span class="n">RandomUniform</span><span class="p">(</span><span class="n">lower_limit</span><span class="o">=-</span><span class="mi">6</span><span class="p">,</span> <span class="n">upper_limit</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hidden</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">output_spikes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">output_spikes</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">SpikingNeuralNetwork</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+SpikingNeuralNetwork(
+  (hidden): Dense(
+    (neurons): DigitalNeuron(
+      num_neurons=120, firing_threshold=tensor([400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.,
+              400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400., 400.]), spike_gradient=fast_sigmoid_surrogate_gradient_descent, refractory_period=0.0, bias_current=tensor([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.])
+    )
+    (synapses): DigitalSynapse(shape=(116, 120), weight_initializer=RandomUniform(lower_limit=-6, upper_limit=10))
+  )
+  (output): Dense(
+    (neurons): DigitalNeuron(num_neurons=10, firing_threshold=tensor([400., 400., 400., 400., 400., 400., 400., 400., 400., 400.]), spike_gradient=fast_sigmoid_surrogate_gradient_descent, refractory_period=0.0, bias_current=tensor([0., 0., 0., 0., 0., 0., 0., 0., 0., 0.]))
+    (synapses): DigitalSynapse(shape=(120, 10), weight_initializer=RandomUniform(lower_limit=-6, upper_limit=10))
+  )
+)
+</pre></div></div>
+</div>
+<p>Similar to PyTorch, we can also use the <code class="docutils literal notranslate"><span class="pre">talamo.snn.Sequential</span></code>, which is equivalent to <code class="docutils literal notranslate"><span class="pre">torch.nn.Sequential</span></code>, to create a network model. It adds the layers in order and connects them in a cascading way. The example below creates the same network model in a more concise way using this container.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gradient_func</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">gradient</span><span class="o">.</span><span class="n">fast_sigmoid_surrogate_gradient_descent</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">neuron_model</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">neuron</span><span class="o">.</span><span class="n">c1</span><span class="o">.</span><span class="n">analog_neuron</span><span class="p">(</span><span class="n">spike_gradient</span><span class="o">=</span><span class="n">gradient_func</span><span class="p">)</span>
+<span class="n">synapse_model</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">synapse</span><span class="o">.</span><span class="n">c1</span><span class="o">.</span><span class="n">analog_synapse</span><span class="p">()</span>
+
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+    <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">layer</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span>
+        <span class="mi">116</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">synapse_model</span><span class="p">,</span> <span class="n">neuron_model</span><span class="p">,</span>
+        <span class="n">weight_initializer</span><span class="o">=</span><span class="n">talamo</span><span class="o">.</span><span class="n">initializers</span><span class="o">.</span><span class="n">RandomUniform</span><span class="p">(</span><span class="n">lower_limit</span><span class="o">=-</span><span class="mi">6</span><span class="p">,</span> <span class="n">upper_limit</span><span class="o">=</span><span class="mi">10</span><span class="p">)),</span>
+    <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">layer</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span>
+        <span class="mi">120</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">synapse_model</span><span class="p">,</span> <span class="n">neuron_model</span><span class="p">,</span>
+        <span class="n">weight_initializer</span><span class="o">=</span><span class="n">talamo</span><span class="o">.</span><span class="n">initializers</span><span class="o">.</span><span class="n">RandomUniform</span><span class="p">(</span><span class="n">lower_limit</span><span class="o">=-</span><span class="mi">6</span><span class="p">,</span> <span class="n">upper_limit</span><span class="o">=</span><span class="mi">10</span><span class="p">)))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Sequential(
+  (0): Dense(
+    (neurons): AnalogNeuron(
+      num_neurons=120, firing_threshold=tensor([0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000]), membrane_capacitance=1e-12, spike_gradient=fast_sigmoid_surrogate_gradient_descent, bias_current=tensor([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.]), leak_current=5e-10, refractory_period=1e-06
+    )
+    (synapses): AnalogSynapse(shape=(116, 120), time_constant=0.6, weight_initializer=RandomUniform(lower_limit=-6, upper_limit=10))
+  )
+  (1): Dense(
+    (neurons): AnalogNeuron(
+      num_neurons=10, firing_threshold=tensor([0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000]), membrane_capacitance=1e-12, spike_gradient=fast_sigmoid_surrogate_gradient_descent, bias_current=tensor([0., 0., 0., 0., 0., 0., 0., 0., 0., 0.]), leak_current=5e-10, refractory_period=1e-06
+    )
+    (synapses): AnalogSynapse(shape=(120, 10), time_constant=0.6, weight_initializer=RandomUniform(lower_limit=-6, upper_limit=10))
+  )
+)
+</pre></div></div>
+</div>
+<hr class="docutils" />
+</section>
+</section>
+<section id="Model-breakdown">
+<h2>Model breakdown<a class="headerlink" href="#Model-breakdown" title="Permalink to this heading"></a></h2>
+<p>Let’s take a closer look at each component inside the network to better understand how the layers are defined.</p>
+<section id="Hardware-compatible-neuron-and-synapse-models">
+<h3>Hardware compatible neuron and synapse models<a class="headerlink" href="#Hardware-compatible-neuron-and-synapse-models" title="Permalink to this heading"></a></h3>
+<p>We start by defining our models for the neuron and synapse. Whenever building and training a Spiking Neural Network that will be deployed onto the Spiking Neural Processor, hardware-compatible device models should be used in the network. For these models we provide the default values for all parameters according to hardware specification.</p>
+<section id="Neuron">
+<h4>Neuron<a class="headerlink" href="#Neuron" title="Permalink to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">talamo.snn.neuron.c1.digital_neuron</span></code> is the hardware-compatible digital neuron model in Talamo. It models the neuron behaviour in hardware which is a LIF neuron with linear leakage.</p>
+</section>
+<section id="Synapse">
+<h4>Synapse<a class="headerlink" href="#Synapse" title="Permalink to this heading"></a></h4>
+<p>Synapses are the connection between neurons, like edges in a graph. They carry spikes through the network and inject currents into neurons. This current will also decay over time. <code class="docutils literal notranslate"><span class="pre">talamo.snn.synapse.c1.digital_synapse</span></code> is the hardware-compatible analog synapse model in Talamo. The processor supports integer weights in the range of [-128, 127], so quantization is required to deploy a model on the processor. More detail can be found in the <a class="reference internal" href="../quantization/index.html"><span class="doc">quantization tutorial</span></a>.</p>
+<blockquote>
+<div><p><strong>Note</strong>: It is also possible to build the network with the analog neuron and synapse model to use the analog neuron/synapse IP on Innatera’s processor, please check the <code class="docutils literal notranslate"><span class="pre">talamo.snn.synapse.c1.analog_synapse</span></code> and <code class="docutils literal notranslate"><span class="pre">talamo.snn.neuron.c1.analog_neuron</span></code>. For analog neurons and synapses, some parameters can be changed, but this should be done with care. If you diverge from the default hardware specifications your model may not reach the optimal performance on hardware.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="Network-layers">
+<h3>Network layers<a class="headerlink" href="#Network-layers" title="Permalink to this heading"></a></h3>
+<p>The hidden and output layer of our model are of the <code class="docutils literal notranslate"><span class="pre">talamo.snn.layer.Dense</span></code> layer type. These are layers of fully connected spiking neurons, similar to the layers in your typical multilayer perceptron (MLP) model.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hidden</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">layer</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span>
+    <span class="mi">116</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">synapse_model</span><span class="p">,</span> <span class="n">neuron_model</span><span class="p">,</span>
+    <span class="n">weight_initializer</span><span class="o">=</span><span class="n">talamo</span><span class="o">.</span><span class="n">initializers</span><span class="o">.</span><span class="n">RandomUniform</span><span class="p">(</span><span class="n">lower_limit</span><span class="o">=-</span><span class="mi">6</span><span class="p">,</span> <span class="n">upper_limit</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+<span class="n">output</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">layer</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span>
+    <span class="mi">120</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">synapse_model</span><span class="p">,</span> <span class="n">neuron_model</span><span class="p">,</span>
+    <span class="n">weight_initializer</span><span class="o">=</span><span class="n">talamo</span><span class="o">.</span><span class="n">initializers</span><span class="o">.</span><span class="n">RandomUniform</span><span class="p">(</span><span class="n">lower_limit</span><span class="o">=-</span><span class="mi">6</span><span class="p">,</span> <span class="n">upper_limit</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Model-parameters">
+<h3>Model parameters<a class="headerlink" href="#Model-parameters" title="Permalink to this heading"></a></h3>
+<p>The trainable parameters of our model reside in the synapse; the synaptic weights. Just as in deep learning we keep tuning these weights in order to find the best fit (lowest loss) for a training dataset.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="nb">id</span><span class="p">,</span> <span class="n">parameter</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">named_parameters</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Id: </span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Size: </span><span class="si">{</span><span class="n">parameter</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Values : </span><span class="si">{</span><span class="n">parameter</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Sequential(
+  (0): Dense(
+    (neurons): AnalogNeuron(
+      num_neurons=120, firing_threshold=tensor([0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000, 0.4000, 0.4000]), membrane_capacitance=1e-12, spike_gradient=fast_sigmoid_surrogate_gradient_descent, bias_current=tensor([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+              0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.]), leak_current=5e-10, refractory_period=1e-06
+    )
+    (synapses): AnalogSynapse(shape=(116, 120), time_constant=0.6, weight_initializer=RandomUniform(lower_limit=-6, upper_limit=10))
+  )
+  (1): Dense(
+    (neurons): AnalogNeuron(
+      num_neurons=10, firing_threshold=tensor([0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000, 0.4000,
+              0.4000]), membrane_capacitance=1e-12, spike_gradient=fast_sigmoid_surrogate_gradient_descent, bias_current=tensor([0., 0., 0., 0., 0., 0., 0., 0., 0., 0.]), leak_current=5e-10, refractory_period=1e-06
+    )
+    (synapses): AnalogSynapse(shape=(120, 10), time_constant=0.6, weight_initializer=RandomUniform(lower_limit=-6, upper_limit=10))
+  )
+)
+Id: 0.synapses.weight
+Size: torch.Size([116, 120])
+Values : tensor([[ 9.2609e+00,  9.2395e+00,  5.1740e+00,  9.8822e+00,  5.1790e+00,
+          1.9175e+00,  3.4240e+00,  4.7824e+00,  7.5632e+00,  5.8818e+00,
+          9.9682e+00, -1.6743e+00,  6.2594e+00,  9.7413e+00, -1.5998e+00,
+          9.4237e+00, -4.3444e+00,  8.8339e+00, -2.4888e+00, -3.4263e-01,
+          2.9562e+00,  2.8626e+00, -2.2431e+00, -4.3813e+00,  2.8349e+00,
+         -2.7940e+00, -6.3590e-01,  5.9252e+00,  1.2854e+00, -9.5161e-01,
+          3.4032e-01,  3.8242e+00,  7.2848e+00,  7.3979e-01, -4.3106e+00,
+          8.3025e+00,  4.6199e+00,  9.0569e+00, -2.8633e+00, -2.2447e+00,
+          8.9490e+00,  9.1588e+00,  6.9111e+00,  2.5711e+00,  4.7262e+00,
+          9.1473e+00,  2.5161e+00,  8.3770e+00,  2.8137e+00,  6.1120e+00,
+          7.9493e+00, -1.1121e+00,  4.5652e+00, -3.6585e+00,  5.2943e+00,
+          1.6926e+00,  1.7342e-01,  5.6579e-01,  1.5955e+00,  5.4979e+00,
+          4.4561e+00,  1.3491e+00, -1.1869e+00, -3.8045e+00, -2.7782e+00,
+          4.0700e+00,  5.9004e+00, -1.4013e+00,  2.9576e-02,  3.0825e+00,
+          9.7176e+00,  9.6702e+00,  2.5431e-01, -4.3759e+00, -5.1113e+00,
+          8.4675e+00, -1.9737e+00,  7.7653e+00,  8.9950e+00,  5.1596e-01,
+          5.7374e+00, -1.9723e+00, -5.8381e+00,  7.4588e+00, -1.8726e+00,
+          1.3445e+00,  8.5223e+00, -1.1128e+00,  1.5201e+00,  1.9869e-01,
+         -2.7131e+00,  2.2537e+00, -5.4731e+00, -2.9023e-01,  4.9682e+00,
+          9.7386e+00, -4.6223e+00,  3.9531e+00,  8.6193e+00,  9.7939e+00,
+         -5.8606e+00,  2.6969e+00,  4.4661e+00,  1.5713e+00,  4.5319e+00,
+         -4.0363e-01,  7.3839e+00,  4.5904e+00,  7.5409e-01,  7.7692e+00,
+         -5.8908e+00, -3.7954e+00,  5.1326e+00,  4.7937e+00, -5.3513e+00,
+          7.8574e+00, -3.6726e+00, -3.8955e+00,  3.0759e+00, -4.0037e+00],
+        [ 8.5914e+00, -2.1513e+00,  3.0476e+00, -9.6752e-01, -3.3442e+00,
+          6.7393e+00,  4.4505e+00,  8.9211e+00,  9.7622e+00, -1.2652e+00,
+          9.5137e+00,  4.1829e+00, -4.0547e+00, -4.3296e+00, -4.2809e+00,
+          1.3934e+00, -4.6521e+00,  3.0982e+00,  9.6309e+00,  6.7443e+00,
+         -3.8710e+00,  5.5362e+00, -6.9717e-01,  4.8571e+00,  7.3370e+00,
+          3.7118e-01, -3.2556e+00,  2.9726e+00,  9.2221e+00, -2.5183e+00,
+          4.2795e+00, -5.2608e+00,  7.4603e+00,  1.4855e-01,  2.8765e+00,
+         -6.9904e-04, -4.7713e+00,  1.0990e+00, -3.7785e+00,  3.2892e+00,
+          1.3960e+00,  5.4041e+00,  2.7127e+00,  9.3312e+00,  1.4819e+00,
+          1.3118e+00,  8.6907e+00, -3.9604e+00,  2.7182e+00,  7.6460e+00,
+          1.1900e+00,  9.4496e+00, -4.8338e+00, -5.0905e+00,  7.4874e-01,
+         -1.8909e+00, -3.5389e+00,  4.7616e+00,  1.6100e+00,  3.2349e+00,
+         -4.7726e+00, -5.1725e-01,  8.8615e-01, -3.5742e+00,  7.2776e+00,
+         -2.5595e+00,  8.7410e+00,  3.2856e+00,  3.9427e+00,  7.9482e+00,
+         -5.5288e+00, -9.3063e-01,  4.7804e+00,  5.6262e+00,  4.5350e+00,
+          2.1635e+00, -3.6578e-01,  5.0515e+00,  8.5616e+00,  3.9852e-01,
+          7.8537e+00,  5.8234e+00,  7.8014e+00, -6.1003e-01,  2.0962e+00,
+          6.7051e+00,  1.6602e+00,  9.5375e+00, -8.7904e-01, -4.2340e+00,
+         -5.3145e+00,  2.8609e+00, -4.2581e+00,  4.0591e+00,  5.5606e+00,
+          8.6041e+00, -5.3390e+00,  6.2736e+00, -3.9155e+00, -3.2269e+00,
+         -5.4228e+00, -2.1924e+00,  3.9835e-01, -5.5206e+00,  9.1224e-01,
+          9.1572e+00,  5.7597e+00,  3.7813e+00,  3.5727e+00,  3.8913e+00,
+          3.8600e+00, -4.7601e+00,  8.4036e+00,  9.4852e+00,  1.8831e+00,
+          1.6987e+00,  9.6128e+00,  4.5849e+00,  3.4008e+00, -2.4631e+00]],
+       grad_fn=&lt;SliceBackward0&gt;)
+Id: 1.synapses.weight
+Size: torch.Size([120, 10])
+Values : tensor([[-4.8903,  5.3316,  3.4092, -3.3719,  7.8570, -0.0826,  7.9453,  6.8167,
+          1.4717, -2.8699],
+        [-4.1093,  5.4601, -4.5091,  5.2729, -0.3609,  6.8015,  9.5364, -4.2982,
+          4.4700, -0.3709]], grad_fn=&lt;SliceBackward0&gt;)
+</pre></div></div>
+</div>
+<p>Now we can feed input spike trains into our model. Notice here that we feed the input spikes <code class="docutils literal notranslate"><span class="pre">x</span></code> per time step, indexing along the 1st dimensions. It is because every forward pass iteration corresponds to one time step of our spiking neural network, and all modules from input to deeper layers compute the activity for the current time-step.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Random spikes</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="n">low</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">116</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="c1"># shape (batch_size, time_steps, input_neurons)</span>
+
+<span class="n">output_spikes</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+    <span class="n">spikes</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="n">step</span><span class="p">,</span> <span class="p">:])</span>
+    <span class="n">output_spikes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">spikes</span><span class="p">)</span>
+
+<span class="n">output_spikes</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">output_spikes</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">output_spikes</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+tensor([[[0., 0., 0., 0., 0., 0., 0., 0., 0., 0.],
+         [0., 1., 1., 1., 0., 0., 1., 0., 0., 1.],
+         [0., 0., 0., 0., 0., 1., 0., 0., 1., 0.],
+         [1., 1., 1., 1., 1., 0., 1., 1., 0., 1.],
+         [0., 0., 0., 0., 0., 1., 0., 0., 1., 0.],
+         [0., 1., 1., 1., 0., 0., 1., 0., 1., 1.],
+         [1., 0., 0., 0., 1., 1., 0., 1., 0., 0.],
+         [0., 1., 1., 1., 0., 0., 1., 0., 1., 1.],
+         [0., 0., 0., 0., 0., 1., 0., 0., 0., 0.],
+         [1., 1., 1., 1., 1., 0., 1., 1., 1., 1.]]], grad_fn=&lt;StackBackward0&gt;)
+</pre></div></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="Tutorials" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../encoding/encoder.html" class="btn btn-neutral float-right" title="Spike Encoding and Decoding" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

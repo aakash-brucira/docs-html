@@ -1,0 +1,21 @@
+.. _Tutorials:
+
+=========
+Tutorials
+=========
+
+Some of the tutorials are downloadable Jupyter Notebooks, you will find the download link on the top of each page.
+
+.. toctree::
+    :maxdepth: 3
+    :titlesonly:
+    :glob:
+
+    basics/*
+    encoding/*
+    dataset/*
+    training/*
+    quantization/index
+    visualization/index
+    pipeline/index
+    sensors/index

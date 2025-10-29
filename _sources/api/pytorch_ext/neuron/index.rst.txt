@@ -1,0 +1,28 @@
+.. _api_neuron:
+
+talamo.snn.neuron
+=================
+.. automodule:: talamo.snn.neuron
+    :exclude-members: Neuron
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+
+   t1
+   c1
+
+===========================  =============================
+Module name                  Description
+===========================  =============================
+:ref:`neuron_t1`             Defines neurons for the T1 chip.
+:ref:`neuron_c1`             Defines neurons for the C1 chip.
+===========================  =============================
+
+Classes
+-------
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    BaseNeuron

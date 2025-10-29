@@ -1,0 +1,441 @@
+{
+ "cells": [
+  {
+   "metadata": {},
+   "cell_type": "markdown",
+   "source": [
+    "# ANN to SNN conversion\n",
+    "Specific types of ANNs can be converted to SNNs. This is useful when a pretrained ANN is available, or when it's preferred to train an ANN, as ANN training is usually much faster than SNN training.\n",
+    "\n",
+    "This method can also be used to speed up training of specific SNNs, which is explained at the end of this notebook."
+   ],
+   "id": "c55aea4df58f2f58"
+  },
+  {
+   "metadata": {},
+   "cell_type": "markdown",
+   "source": [
+    "## Conversion limitations\n",
+    "When converting an ANN to an SNN, the following limitations apply:\n",
+    "- The ANN must contain only linear layers\n",
+    "- Each hidden layer must be followed by a ReLU activation function\n",
+    "- The input of the ANN must be normalized to range `[0, 1]`"
+   ],
+   "id": "195848fbf1c319ed"
+  },
+  {
+   "metadata": {},
+   "cell_type": "markdown",
+   "source": [
+    "## Conversion example\n",
+    "An example is used to demonstrate the conversion. First we create an ANN, train it on the MNIST dataset and evaluate the accuracy:"
+   ],
+   "id": "6dfdc15622c8a2cf"
+  },
+  {
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-28T15:41:57.988656Z",
+     "start_time": "2025-07-28T15:41:55.924636Z"
+    }
+   },
+   "cell_type": "code",
+   "source": [
+    "import torch\n",
+    "import torchvision\n",
+    "import numpy as np"
+   ],
+   "id": "18971953eec53970",
+   "outputs": [],
+   "execution_count": 1
+  },
+  {
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-28T15:43:03.707893Z",
+     "start_time": "2025-07-28T15:43:03.516038Z"
+    }
+   },
+   "cell_type": "code",
+   "source": [
+    "# Load and preprocess MNIST data\n",
+    "train_data = torchvision.datasets.MNIST(root=\"~/datasets\", train=True, download=True)\n",
+    "test_data = torchvision.datasets.MNIST(root=\"~/datasets\", train=False, download=True)\n",
+    "\n",
+    "x_train = train_data.data\n",
+    "x_test = test_data.data\n",
+    "y_train = train_data.targets\n",
+    "y_test = test_data.targets\n",
+    "\n",
+    "# Cutout border of images\n",
+    "x_train = x_train[:, 2:-2, 2:-2]\n",
+    "x_test = x_test[:, 2:-2, 2:-2]\n",
+    "x_train = x_train.reshape(x_train.shape[0], -1)\n",
+    "x_test = x_test.reshape(x_test.shape[0], -1)\n",
+    "\n",
+    "# Subsampling\n",
+    "idx = torch.arange(0, x_train.shape[1], 3)\n",
+    "x_train = x_train[:, idx]\n",
+    "x_test = x_test[:, idx]\n",
+    "\n",
+    "# Normalize data to [0, 1]\n",
+    "x_train = x_train.to(torch.float32) / 255.0\n",
+    "x_test = x_test.to(torch.float32) / 255.0\n",
+    "from talamo.utils.data import DenseDataset\n",
+    "\n",
+    "# Create talamo datasets\n",
+    "train_dataset = DenseDataset(\n",
+    "    x_train.detach().cpu().numpy(),\n",
+    "    ids=np.arange(len(train_data)),\n",
+    "    labels=train_data.targets.numpy())\n",
+    "\n",
+    "test_dataset = DenseDataset(\n",
+    "    x_test.detach().numpy(),\n",
+    "    ids=np.arange(len(test_data)),\n",
+    "    labels=test_data.targets.numpy())"
+   ],
+   "id": "9c1abe5e4d84acb9",
+   "outputs": [],
+   "execution_count": 10
+  },
+  {
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-28T15:42:01.882227Z",
+     "start_time": "2025-07-28T15:42:01.877527Z"
+    }
+   },
+   "cell_type": "code",
+   "source": [
+    "# Create ANN\n",
+    "ann_model = torch.nn.Sequential(\n",
+    "    torch.nn.Linear(192, 100, bias=True),  # `bias=False` also works!\n",
+    "    torch.nn.ReLU(),\n",
+    "    torch.nn.Linear(100, 10, bias=True)\n",
+    ")\n"
+   ],
+   "id": "8ae3c70a981274ac",
+   "outputs": [],
+   "execution_count": 3
+  },
+  {
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-28T15:42:05.462617Z",
+     "start_time": "2025-07-28T15:42:01.914529Z"
+    }
+   },
+   "cell_type": "code",
+   "source": [
+    "# Train ANN\n",
+    "criterion = torch.nn.CrossEntropyLoss()\n",
+    "optimizer = torch.optim.Adam(ann_model.parameters(), lr=1e-3)\n",
+    "pytorch_dataloader = torch.utils.data.DataLoader(\n",
+    "    torch.utils.data.TensorDataset(x_train, y_train), batch_size=256, shuffle=True)\n",
+    "\n",
+    "for epoch in range(5):\n",
+    "    for inputs, labels in pytorch_dataloader:\n",
+    "        optimizer.zero_grad()\n",
+    "        inputs.requires_grad = True\n",
+    "        outputs = ann_model(inputs)\n",
+    "\n",
+    "        loss = criterion(outputs, labels)\n",
+    "\n",
+    "        loss.backward()\n",
+    "\n",
+    "        optimizer.step()\n",
+    "\n",
+    "        # accuracy & update the running total of correct predictions and samples\n",
+    "        predicted = outputs.argmax(dim=1)"
+   ],
+   "id": "c04cba0b9708d9d2",
+   "outputs": [],
+   "execution_count": 4
+  },
+  {
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-28T15:42:05.539010Z",
+     "start_time": "2025-07-28T15:42:05.483197Z"
+    }
+   },
+   "cell_type": "code",
+   "source": [
+    "# Evaluate ANN\n",
+    "ann_predictions = []\n",
+    "pytorch_test_dataloader = torch.utils.data.DataLoader(\n",
+    "    torch.utils.data.TensorDataset(x_test), batch_size=256)\n",
+    "for inputs, in pytorch_test_dataloader:\n",
+    "    ann_predictions.append(ann_model(inputs).argmax(dim=1))\n",
+    "ann_predictions = torch.concatenate(ann_predictions)\n",
+    "\n",
+    "ann_accuracy = (torch.sum(ann_predictions == y_test) / len(ann_predictions)).item()\n",
+    "print(\"ANN test accuracy:\", ann_accuracy)"
+   ],
+   "id": "bdfc31b648f3db33",
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "ANN test accuracy: 0.9307000041007996\n"
+     ]
+    }
+   ],
+   "execution_count": 5
+  },
+  {
+   "metadata": {},
+   "cell_type": "markdown",
+   "source": "Next, we convert the ANN to an SNN and finally compare the accuracies of the original ANN and converted SNN:",
+   "id": "fb9dd7d7be122105"
+  },
+  {
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-28T16:10:18.301525Z",
+     "start_time": "2025-07-28T16:10:18.296114Z"
+    }
+   },
+   "cell_type": "code",
+   "source": [
+    "import talamo\n",
+    "\n",
+    "from talamo.conversion import convert_ann_to_snn, NeuronType"
+   ],
+   "id": "771bad4b7d39914c",
+   "outputs": [],
+   "execution_count": 17
+  },
+  {
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-28T16:10:18.886878Z",
+     "start_time": "2025-07-28T16:10:18.853134Z"
+    }
+   },
+   "cell_type": "code",
+   "source": [
+    "# Convert ANN to SNN\n",
+    "encoder, snn, decoder = convert_ann_to_snn(\n",
+    "    ann_model,\n",
+    "    train_dataset.subset(500),  # A representative dataset is required\n",
+    "    snn_neuron_type=NeuronType.Digital  # Either a digital SNN or analog SNN can be created\n",
+    ")"
+   ],
+   "id": "d764c48aed548ffb",
+   "outputs": [],
+   "execution_count": 18
+  },
+  {
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-28T16:10:42.157955Z",
+     "start_time": "2025-07-28T16:10:21.763525Z"
+    }
+   },
+   "cell_type": "code",
+   "source": [
+    "# The encoder, SNN and decoder are turned into a pipeline and evaluated\n",
+    "pipe = talamo.pipeline.elements.Pipeline([encoder, snn, decoder])\n",
+    "snn_predictions = pipe(test_dataset).data_as_numpy()\n",
+    "\n",
+    "snn_accuracy = (np.sum(snn_predictions == y_test.numpy()) / len(snn_predictions)).item()\n",
+    "print(\"SNN test accuracy:\", snn_accuracy)\n",
+    "\n",
+    "print(\"For comparison, the original ANN accuracy is:\", ann_accuracy)"
+   ],
+   "id": "bc37a1098e36e112",
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Batch 157/157 [====================] - time remaining: 0s\n",
+      "SNN test accuracy: 0.9294\n",
+      "For comparison, the original ANN accuracy is: 0.9307000041007996\n"
+     ]
+    }
+   ],
+   "execution_count": 19
+  },
+  {
+   "metadata": {},
+   "cell_type": "markdown",
+   "source": [
+    "## Converting ONNX ANN to SNN\n",
+    "The same conversion model can also be used to load an ONNX model and convert it to an SNN. The same limitations apply to the ONNX model as for the previously mentioned ANN (only linear layers, ReLU activations and input data normalized to range `[0, 1]`)."
+   ],
+   "id": "bfca964158f811cd"
+  },
+  {
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-28T16:31:31.787785Z",
+     "start_time": "2025-07-28T16:31:31.758585Z"
+    }
+   },
+   "cell_type": "code",
+   "source": [
+    "import io\n",
+    "import torch\n",
+    "\n",
+    "# Because we don't have an ONNX model, we'll instead convert the pytorch model to ONNX\n",
+    "onnx_bytes = io.BytesIO()\n",
+    "torch.onnx.export(model=ann_model, args=torch.zeros((192,)), f=onnx_bytes)\n",
+    "_ = onnx_bytes.seek(0)\n",
+    "\n",
+    "# Now onnx_bytes contains an ONNX model.\n",
+    "\n",
+    "# Normally `onnx_bytes` will be replaced with a file stream that contains an onnx model, such as:\n",
+    "# with open(\"my_model.onnx\", \"rb\") as onnx_bytes:\n",
+    "#   ...\n",
+    "\n",
+    "# Convert the ONNX model to SNN\n",
+    "encoder2, snn2, decoder2 = convert_ann_to_snn(onnx_bytes, train_dataset.subset(500), snn_neuron_type=NeuronType.Digital)"
+   ],
+   "id": "22ea3dc8fbd9bd1d",
+   "outputs": [],
+   "execution_count": 90
+  },
+  {
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-28T16:32:35.218242Z",
+     "start_time": "2025-07-28T16:32:14.324398Z"
+    }
+   },
+   "cell_type": "code",
+   "source": [
+    "pipe = talamo.pipeline.elements.Pipeline([encoder2, snn2, decoder2])\n",
+    "snn_predictions = pipe(test_dataset).data_as_numpy()\n",
+    "\n",
+    "snn_accuracy = (np.sum(snn_predictions == y_test.numpy()) / len(snn_predictions)).item()\n",
+    "print(\"SNN test accuracy:\", snn_accuracy)"
+   ],
+   "id": "5655b06e3db98776",
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Batch 157/157 [====================] - time remaining: 0s\n",
+      "SNN test accuracy: 0.9294\n"
+     ]
+    }
+   ],
+   "execution_count": 96
+  },
+  {
+   "metadata": {},
+   "cell_type": "markdown",
+   "source": [
+    "## Speed up SNN training\n",
+    "Some specific types of SNNs can be trained much more quickly by converting them to ANN, training them as ANN and finally converting them back to SNN again.\n",
+    "\n",
+    "Limitations:\n",
+    "- The SNN must be preceded by a rate encoder and followed by a max rate decoder\n",
+    "- The SNN may only contain linear layers\n",
+    "- Quantization aware training is not supported\n",
+    "\n",
+    "Training an SNN with this feature enabled is identical to regular training of an SNN in talamo, the only difference being that the argument `fast_training` should be passed tot the `Pipelin.fit` function:"
+   ],
+   "id": "40f39a4e3f7b8fc9"
+  },
+  {
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-28T15:42:40.840157Z",
+     "start_time": "2025-07-28T15:42:20.927046Z"
+    }
+   },
+   "cell_type": "code",
+   "source": [
+    "import talamo\n",
+    "\n",
+    "synapse = talamo.snn.synapse.c1.digital_synapse()\n",
+    "neuron = talamo.snn.neuron.c1.digital_neuron()\n",
+    "\n",
+    "model = talamo.snn.Sequential(\n",
+    "    talamo.snn.layer.Dense(192, 100, synapse, neuron),\n",
+    "    talamo.snn.layer.Dense(100, 10, synapse, neuron))\n",
+    "snn = talamo.snn.Snn(model)\n",
+    "\n",
+    "encoder = talamo.encoders.c1.PeriodicRateEncoder(\n",
+    "    f_min=0, f_max=300_000, data_min=0, data_max=1, t_max=100e-6)\n",
+    "decoder = talamo.decoders.MaxRateDecoder()\n",
+    "\n",
+    "pipe = talamo.pipeline.elements.Pipeline([encoder, snn, decoder])\n",
+    "pipe.fit(\n",
+    "    train_dataset,\n",
+    "    epochs=5,\n",
+    "    dataloader_args={\"batch_size\": 256, \"shuffle\": True},\n",
+    "    fast_training=True  # Enable fast_training!\n",
+    ")\n",
+    "\n",
+    "print(\"Evaluating SNN model:\")\n",
+    "recoder = pipe.evaluate(test_dataset)"
+   ],
+   "id": "79c9930729df0930",
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Epoch 1/5\n",
+      "Batch 235/235 [====================] - accuracy: 0.7491 - time remaining: 3s\n",
+      "Learning rate: 0.00100\n",
+      "Loss: 0.96648\n",
+      "\n",
+      "Epoch 2/5\n",
+      "Batch 235/235 [====================] - accuracy: 0.8833 - time remaining: 2s\n",
+      "Learning rate: 0.00100\n",
+      "Loss: 0.40366\n",
+      "\n",
+      "Epoch 3/5\n",
+      "Batch 235/235 [====================] - accuracy: 0.8959 - time remaining: 2s\n",
+      "Learning rate: 0.00100\n",
+      "Loss: 0.35388\n",
+      "\n",
+      "Epoch 4/5\n",
+      "Batch 235/235 [====================] - accuracy: 0.9052 - time remaining: 1s\n",
+      "Learning rate: 0.00100\n",
+      "Loss: 0.32201\n",
+      "\n",
+      "Epoch 5/5\n",
+      "Batch 235/235 [====================] - accuracy: 0.9139 - time remaining: 0s\n",
+      "Learning rate: 0.00100\n",
+      "Loss: 0.29239\n",
+      "\n",
+      "Evaluating SNN model:\n",
+      "Batch 157/157 [====================] - time remaining: 0s\n",
+      "------------------------------------\n",
+      "Accuracy: 0.9121\n"
+     ]
+    }
+   ],
+   "execution_count": 9
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 2
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython2",
+   "version": "2.7.6"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

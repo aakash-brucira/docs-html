@@ -1,0 +1,8 @@
+﻿EmbeddedKernelInfo
+===========================================
+
+.. currentmodule:: talamo.pipeline.embedded
+
+.. autoclass:: EmbeddedKernelInfo
+    :show-inheritance:
+    :members:

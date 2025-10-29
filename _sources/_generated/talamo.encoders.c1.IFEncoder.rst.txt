@@ -1,0 +1,8 @@
+﻿IFEncoder
+============================
+
+.. currentmodule:: talamo.encoders.c1
+
+.. autoclass:: IFEncoder
+    :show-inheritance:
+    :members:

@@ -1,0 +1,8 @@
+﻿Dense
+======================
+
+.. currentmodule:: talamo.snn.layer
+
+.. autoclass:: Dense
+    :show-inheritance:
+    :members:

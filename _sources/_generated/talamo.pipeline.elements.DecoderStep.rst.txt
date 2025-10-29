@@ -1,0 +1,8 @@
+﻿DecoderStep
+====================================
+
+.. currentmodule:: talamo.pipeline.elements
+
+.. autoclass:: DecoderStep
+    :show-inheritance:
+    :members:

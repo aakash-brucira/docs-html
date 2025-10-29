@@ -1,0 +1,8 @@
+﻿Regularizer
+=====================================
+
+.. currentmodule:: talamo.snn.regularization
+
+.. autoclass:: Regularizer
+    :show-inheritance:
+    :members:

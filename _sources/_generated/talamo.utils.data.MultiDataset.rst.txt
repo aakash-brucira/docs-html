@@ -1,0 +1,8 @@
+﻿MultiDataset
+==============================
+
+.. currentmodule:: talamo.utils.data
+
+.. autoclass:: MultiDataset
+    :show-inheritance:
+    :members:

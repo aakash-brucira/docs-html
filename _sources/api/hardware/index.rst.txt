@@ -1,0 +1,26 @@
+.. _hardware_api:
+
+================
+talamo.hardware
+================
+
+.. toctree::
+   :maxdepth: 2
+
+Hardware module serves as the interface between Python and embedded code. It is used to generate the configuration file for SNP
+based on the pipeline definition in Python. The generated file will be used by the system compiler to build the embedded program.
+Users should not use this module directly, but rather use the :ref:`Soc<device_c1>` classes to access the hardware
+functionalities.
+
+.. automodule:: talamo.hardware
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    C1Hardware
+    T1Hardware
+    T1DigitalHardware

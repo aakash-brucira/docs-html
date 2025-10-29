@@ -1,0 +1,18 @@
+.. _utils_record:
+
+talamo.utils.recording
+==========================
+
+.. automodule:: talamo.utils.recording
+
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    Recorder
+    ModelMetrics
+    LoggingContext

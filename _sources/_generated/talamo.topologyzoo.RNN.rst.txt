@@ -1,0 +1,8 @@
+﻿RNN
+======================
+
+.. currentmodule:: talamo.topologyzoo
+
+.. autoclass:: RNN
+    :show-inheritance:
+    :members:

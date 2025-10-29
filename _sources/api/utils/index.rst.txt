@@ -1,0 +1,41 @@
+.. _talamo_utils:
+
+==================
+talamo.utils
+==================
+
+.. automodule:: talamo.utils
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+
+   data
+   recording
+
+The utils module contains common types that are used by various other modules, such as datasets, and utilities.
+
+===========================  =============================
+Module name                  Description
+===========================  =============================
+:ref:`utils_data`            Defines commonly used types of datasets.
+:ref:`utils_record`          Recorder of network activities.
+===========================  =============================
+
+Classes
+-------
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    TrainableParamDict
+    ParameterReference
+
+Methods
+-------
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    save_checkpoint
+    load_checkpoint

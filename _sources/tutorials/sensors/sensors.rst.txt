@@ -1,0 +1,39 @@
+Sensor Data Recording
+==========================
+
+Sensor Tools is an interface that helps gathering data from the sensor shield that can be attached to the EVK board.
+
+**The sensor shield contains:**
+    * One IMU sensor - ICM-42670-P - that combines a 3-axis gyroscope and a 3-axis accelerometer.
+    * Infrared Array Sensor Grid-EYE AMG88
+    * Digital Temperature Sensor - AT30TS74
+    * Microphone - DMM-4026-B-I2S-R
+    * Buzzer
+
+**For each of the sensors, apart from the microphone and buzzer, the data can be read in 3 ways:**
+    * Read one value from the sensor.
+    * Read a fixed number of samples.
+    * Stream data for a fixed number of seconds with a configurable sampling rate.
+
+The microphone can stream data for a fixed number of seconds with a configurable sampling rate.
+
+The buzzer can be used by setting a timeout after which the selected sound will play.
+
+**To expose the functionality of each sensor, talamo contains the following classes:**
+    * AccelerometerSensor - is responsible for configuring the accelerometer on ICM-42670-P IMU sensor and reading data from it.
+    * GyroscopeSensor - is responsible for configuring the gyroscope on ICM-42670-P IMU sensor and reading data from it.
+    * TemperatureSensor - is responsible for configuring the accelerometer on ICM-42670-P IMU sensor and reading data from it.
+    * IRSensor - is responsible for configuring AMG88 sensor and reading data from it.
+    * MicrophoneSensor - is responsible for configuring DMM-4026-B-I2S-R and streaming data from it.
+    * BuzzerSensor - can se used to signal start/stop reading data.
+
+Each sensor class(except for the buzzer) can be used as the first PipelineStep in a Pipeline. Examples for using Sensor classes in a PipelineStep are provided in the sensor's tutorial.
+
+.. note::
+
+    Current limitations when using Sensor classes in a Pipeline:
+
+    * A dummy(empty) Dataset has to be provided when executing the pipeline even when gathering data from the sensors.
+    * A full Pipeline(from gathering data to executing an inference on the board) is not yet possible.
+      Passing data through a pipeline(`Pipeline __call__` method) and obtaining the output is possible,
+      but evaluating(`Pipeline.evaluate`) is not yet available.

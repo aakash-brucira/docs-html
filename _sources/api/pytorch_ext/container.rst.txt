@@ -1,0 +1,17 @@
+.. _api_containers:
+
+talamo.snn.containers
+=====================
+
+.. automodule:: talamo.snn.containers
+
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    Sequential
+    Snn

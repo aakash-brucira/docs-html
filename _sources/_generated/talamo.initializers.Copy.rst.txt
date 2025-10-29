@@ -1,0 +1,8 @@
+﻿Copy
+========================
+
+.. currentmodule:: talamo.initializers
+
+.. autoclass:: Copy
+    :show-inheritance:
+    :members:

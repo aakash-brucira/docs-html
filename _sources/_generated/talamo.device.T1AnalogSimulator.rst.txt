@@ -1,0 +1,8 @@
+﻿T1AnalogSimulator
+===============================
+
+.. currentmodule:: talamo.device
+
+.. autoclass:: T1AnalogSimulator
+    :show-inheritance:
+    :members:

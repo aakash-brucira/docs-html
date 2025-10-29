@@ -1,0 +1,8 @@
+﻿analog_synapse
+====================================
+
+.. currentmodule:: talamo.snn.synapse.c1
+
+.. autofunction:: analog_synapse
+
+

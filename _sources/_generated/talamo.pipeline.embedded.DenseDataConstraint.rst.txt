@@ -1,0 +1,8 @@
+﻿DenseDataConstraint
+============================================
+
+.. currentmodule:: talamo.pipeline.embedded
+
+.. autoclass:: DenseDataConstraint
+    :show-inheritance:
+    :members:

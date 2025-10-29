@@ -1,0 +1,8 @@
+﻿BasePeriodicRateEncoder
+=======================================
+
+.. currentmodule:: talamo.encoders
+
+.. autoclass:: BasePeriodicRateEncoder
+    :show-inheritance:
+    :members:

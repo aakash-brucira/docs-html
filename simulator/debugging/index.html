@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoC Simulator Debugging &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="SoC Simulator Limitations" href="../limitations/index.html" />
+    <link rel="prev" title="SoC Simulator Manual" href="../manual/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">SoC Simulator</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview/index.html">SoC Simulator Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../manual/index.html">SoC Simulator Manual</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">SoC Simulator Debugging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../limitations/index.html">SoC Simulator Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">Modules</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">SoC Simulator</a></li>
+      <li class="breadcrumb-item active">SoC Simulator Debugging</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/simulator/debugging/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<section id="soc-simulator-debugging">
+<span id="socsimulatordebugging"></span><h1>SoC Simulator Debugging<a class="headerlink" href="#soc-simulator-debugging" title="Permalink to this heading"></a></h1>
+<section id="intro">
+<h2>Intro<a class="headerlink" href="#intro" title="Permalink to this heading"></a></h2>
+<p>The SoC simulator can execute RISC-V based ELF binaries, compiled with our Spine tools.
+These binaries contain machine instructions, which are simulated in our SoC simulator on a virtual CPU based on the <a class="reference external" href="https://gitlab.innatera.com/talamo/riscv-isa-sim">SPIKE simulator</a>.
+These can be regular instructions, but they can influence the state of other simulated devices (such as ANR, DNR, etc.), too by configuring their registers or sending data.</p>
+<p>With the following setup it is possible to attach a GDB debugger to the simulated program binary, and observe its state, set breakpoints, or even change values just like in a regular GDB session.</p>
+<p>Furthermore, it is possible to simultaneously debug both the simulator and the RISC-V program running in it in the same VSCode editor with all the GDB GUI features.</p>
+</section>
+<section id="preparation">
+<h2>Preparation<a class="headerlink" href="#preparation" title="Permalink to this heading"></a></h2>
+<p>In order to successfully debug the RISC-V program running in a simulator, we need to first build the debug binary:</p>
+<blockquote>
+<div><ul>
+<li><p>in order to properly use the binaries in our simulator at the time of writing this, we need to change something in Spine:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>in <code class="docutils literal notranslate"><span class="pre">$SPINE_DIR/utils/console_io/console_uart.c</span></code>, in <code class="docutils literal notranslate"><span class="pre">console_init</span></code> function, comment out, or remove the <code class="docutils literal notranslate"><span class="pre">rom_api</span> <span class="pre">=</span> <span class="pre">*((rom_api_table_t</span> <span class="pre">**)ROM_API_TABLE_ADDR);</span></code> line</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>you can use <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">BUILD=debug</span></code> after setting up the environment to compile your app in Spine with debug options and symbols enabled</p></li>
+</ul>
+</div></blockquote>
+<section id="openocd">
+<h3>OpenOCD<a class="headerlink" href="#openocd" title="Permalink to this heading"></a></h3>
+<p>The official OpenOCD from the package registry does not include the required drivers and extra options, so we provide a custom build of OpenOCD with the required options enabled.
+It is located in <code class="docutils literal notranslate"><span class="pre">$SPINE_TOOLS/bin</span></code> (/opt/spine_tools-0.1.0 inside the dev container).</p>
+</section>
+<section id="vscode-gdb-plugin">
+<h3>VSCode GDB Plugin<a class="headerlink" href="#vscode-gdb-plugin" title="Permalink to this heading"></a></h3>
+<p>Install the following plugin for native debugging to work properly:
+<a class="reference external" href="https://marketplace.visualstudio.com/items?itemName=webfreak.debug">Native Debug</a></p>
+</section>
+<section id="user-specific-settings">
+<h3>User specific settings<a class="headerlink" href="#user-specific-settings" title="Permalink to this heading"></a></h3>
+<p>At the moment users need to set up some paths for the debugging to work properly.
+After installing the required tools, please update the following locations:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>move <code class="docutils literal notranslate"><span class="pre">launch.json</span></code> to <code class="docutils literal notranslate"><span class="pre">&lt;YOUR_PROJECT_FOLDER&gt;/.vscode/</span></code></p></li>
+<li><p>move <code class="docutils literal notranslate"><span class="pre">spike.gdb.cfg</span></code> to <code class="docutils literal notranslate"><span class="pre">&lt;YOUR_PROJECT_FOLDER&gt;/riscv-debug/</span></code>, or update the path in launch.json</p></li>
+<li><p>change <code class="docutils literal notranslate"><span class="pre">&lt;RISCV_GDB_INSTALL_DIR&gt;</span></code> in launch.json to match your environment</p></li>
+<li><p>change <code class="docutils literal notranslate"><span class="pre">&lt;OPENOCD_INSTALL_DIR&gt;</span></code> in spike.gdb.cfg to match your environment</p></li>
+</ul>
+</div></blockquote>
+<p>You can download these two files here: <a class="reference download internal" download="" href="../../_downloads/2bc0edcdb715817fa1fd8bfd67b1d414/spike.gdb.cfg"><code class="xref download docutils literal notranslate"><span class="pre">spike.gdb.cfg</span></code></a>
+and <a class="reference download internal" download="" href="../../_downloads/ff6a6aa1977277f6ca4b8aefc65b829a/launch.json"><code class="xref download docutils literal notranslate"><span class="pre">launch.json</span></code></a></p>
+</section>
+</section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Permalink to this heading"></a></h2>
+<p>For the most convenient method you’ll need to set up the environment following the steps from the Preparation section, then open the project in a VSCode Editor.</p>
+<p>In the editor, on the top of the <code class="docutils literal notranslate"><span class="pre">Run</span> <span class="pre">and</span> <span class="pre">Debug</span></code> tab, there’s a scroll down menu, where the available configurations are listed.</p>
+<p>Current options:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Simultaneous</span> <span class="pre">Debugging</span></code>:
+start two debug sessions at the same time, one attaching to the simulator itself, the other one attaching to the RISC-V program running in it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Remote</span> <span class="pre">Debug</span> <span class="pre">RISC-V</span> <span class="pre">Program</span> <span class="pre">in</span> <span class="pre">Simulator</span></code>:
+starts a debug session, which attaches to the RISC-V program running in a separately started simulator (starting the simulator is not part of this step)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Debug</span> <span class="pre">Simulator</span> <span class="pre">While</span> <span class="pre">Running</span> <span class="pre">RISC-V</span> <span class="pre">Program</span></code>:
+starts a debug session, which attaches to the simulator running (not debugging!) a RISC-V program in it</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="details">
+<h2>Details<a class="headerlink" href="#details" title="Permalink to this heading"></a></h2>
+<p>There are multiple components that need to work together in order to enjoy the full debug experience. We try to hide most of it under
+the hood, but the whole setup looks like the following:</p>
+<ol class="arabic">
+<li><p>First we need to start the SoC simulator with a given ELF binary file (<code class="docutils literal notranslate"><span class="pre">--binary</span></code> flag) and the remote GDB enabled (<code class="docutils literal notranslate"><span class="pre">--debugGdb</span></code> flag)</p>
+<ul class="simple">
+<li><p>The simulator will wait for a debugger to attach and only start the binary when the debugger is ready</p></li>
+</ul>
+</li>
+<li><p>Then we need to start OpenOCD with a config file that can attach to the simulator and can fire up a remote GDB server</p>
+<ul>
+<li><p>This can only be started after the SoC simulator</p></li>
+<li><p>It is recommended to prepare a configuration file (<code class="docutils literal notranslate"><span class="pre">spike.openocd.cfg</span></code>). For example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>adapter driver remote_bitbang
+remote_bitbang host localhost
+remote_bitbang port 9824
+
+set _CHIPNAME riscv
+jtag newtap $_CHIPNAME cpu -irlen 5 -expected-id 0xdeadbeef
+
+set _TARGETNAME $_CHIPNAME.cpu
+target create $_TARGETNAME riscv -chain-position $_TARGETNAME
+
+gdb_report_data_abort enable
+
+init
+halt
+</pre></div>
+</div>
+</li>
+<li><p>Example: <code class="docutils literal notranslate"><span class="pre">$SPINE_TOOLS/bin/openocd</span> <span class="pre">-f</span> <span class="pre">spike.openocd.cfg</span></code></p></li>
+</ul>
+</li>
+<li><p>Start the GDB debugger with a config file that can attach to OpenOCD via the configured port</p>
+<ul class="simple">
+<li><p>There is a GDB version in <code class="docutils literal notranslate"><span class="pre">$SPINE_TOOLS/bin/riscv32-corev-elf-gdb</span></code> which is compatible with the binaries compiled with Spine</p></li>
+<li><p>This can only be started after the OpenOCD</p></li>
+<li><p>There is an example configuration file linked above (<code class="docutils literal notranslate"><span class="pre">spike.gdb.cfg</span></code>)</p></li>
+<li><p>Example: <code class="docutils literal notranslate"><span class="pre">$SPINE_TOOLS/bin/riscv32-corev-elf-gdb</span> <span class="pre">--command=spike.gdb.cfg</span> <span class="pre">&lt;YOUR_PROJECT_FOLDER&gt;/build/app.elf</span></code></p></li>
+<li><p>Since this is using the regular remote GDB protocol, it is possible to attach the debugger via an IDE/editor (eg.: VSCode) for more convenient debugging experience</p>
+<ul>
+<li><p>See <code class="docutils literal notranslate"><span class="pre">.vscode/launch.json</span></code> and <code class="docutils literal notranslate"><span class="pre">.vscode/tasks.json</span></code> for the helper setup</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Permalink to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Prepare the source of the example app (<code class="docutils literal notranslate"><span class="pre">&lt;YOUR_PROJECT_FOLDER&gt;/src/main.c</span></code>):</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">char</span><span class="w"> </span><span class="n">text</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Vafgehpgvba frgf jnag gb or serr!&quot;</span><span class="p">;</span>
+<span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">wait</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">wait</span><span class="p">)</span>
+<span class="w">        </span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">lower</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lower</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="sc">&#39;a&#39;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">lower</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="sc">&#39;m&#39;</span><span class="p">)</span>
+<span class="w">            </span><span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">13</span><span class="p">;</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lower</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="sc">&#39;m&#39;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">lower</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="sc">&#39;z&#39;</span><span class="p">)</span>
+<span class="w">            </span><span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">13</span><span class="p">;</span>
+<span class="w">        </span><span class="n">i</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="nl">done</span><span class="p">:</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">wait</span><span class="p">)</span>
+<span class="w">        </span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div></blockquote>
+<ol class="arabic" start="2">
+<li><p>Start the simulator with debug parameters</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">talamo-soc-sim</span> <span class="pre">--debugGdb</span> <span class="pre">--binary=&lt;YOUR_PROJECT_FOLDER&gt;/build/app.elf</span></code></p></li>
+</ul>
+</li>
+<li><p>From a new terminal run GDB and attach to the running RISCV-V program</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">$SPINE_TOOLS/bin/riscv32-corev-elf-gdb</span> <span class="pre">--command=spike.gdb.cfg</span> <span class="pre">&lt;YOUR_PROJECT_FOLDER&gt;/build/app.elf</span></code></p></li>
+<li><p>this will silently start the OpenOCD session at the start</p></li>
+</ul>
+</li>
+<li><p>Observe the state of the RISC-V program (<code class="docutils literal notranslate"><span class="pre">&lt;YOUR_PROJECT_FOLDER&gt;/build/app.elf</span></code>) running inside the simulator</p>
+<ul class="simple">
+<li><p>(since the compiled program needs the source files for debugging, for best results, compile the binary for yourself)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">list</span></code></p>
+<ul>
+<li><p>Expected result: printing the original source code</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">print</span> <span class="pre">text</span></code></p>
+<ul>
+<li><p>Expected result: <code class="docutils literal notranslate"><span class="pre">$1</span> <span class="pre">=</span> <span class="pre">&quot;Vafgehpgvba</span> <span class="pre">frgf</span> <span class="pre">jnag</span> <span class="pre">gb</span> <span class="pre">or</span> <span class="pre">serr!&quot;</span></code></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Let the program continue from the initial wait loop and perform its task (“decrypt” the value in the text variable)</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">break</span> <span class="pre">done</span></code></p>
+<ul class="simple">
+<li><p>Expected result: <code class="docutils literal notranslate"><span class="pre">Breakpoint</span> <span class="pre">1</span> <span class="pre">at</span> <span class="pre">0x100000fc:</span> <span class="pre">file</span> <span class="pre">&lt;YOUR_PROJECT_FOLDER&gt;/src/main.c,</span> <span class="pre">line</span> <span class="pre">76.</span></code></p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">print</span> <span class="pre">wait=0</span></code></p>
+<ul class="simple">
+<li><p>Expected result: <code class="docutils literal notranslate"><span class="pre">$2</span> <span class="pre">=</span> <span class="pre">0</span></code></p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">continue</span></code></p>
+<ul>
+<li><p>Expected result:</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Continuing.
+Breakpoint 1, main ()
+at &lt;YOUR_PROJECT_FOLDER&gt;/src/main.c:77
+77        while (!wait)
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">print</span> <span class="pre">text</span></code></p>
+<ul class="simple">
+<li><p>Expected result: <code class="docutils literal notranslate"><span class="pre">$3</span> <span class="pre">=</span> <span class="pre">&quot;Instruction</span> <span class="pre">sets</span> <span class="pre">want</span> <span class="pre">to</span> <span class="pre">be</span> <span class="pre">free!&quot;</span></code></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../manual/index.html" class="btn btn-neutral float-left" title="SoC Simulator Manual" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../limitations/index.html" class="btn btn-neutral float-right" title="SoC Simulator Limitations" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

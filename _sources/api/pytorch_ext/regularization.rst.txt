@@ -1,0 +1,27 @@
+.. _api_regularization:
+
+talamo.snn.regularization
+=========================
+.. automodule:: talamo.snn.regularization
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    Regularizer
+    L1Regularization
+    L2Regularization
+    SpikeCountRegularizer
+    MinActivityThresholdRegularizer
+
+Methods
+-------
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    winning_neuron_decoder
+    top2diff_decoder

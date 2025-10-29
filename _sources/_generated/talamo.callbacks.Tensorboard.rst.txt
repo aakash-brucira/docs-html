@@ -1,0 +1,8 @@
+﻿Tensorboard
+============================
+
+.. currentmodule:: talamo.callbacks
+
+.. autoclass:: Tensorboard
+    :show-inheritance:
+    :members:

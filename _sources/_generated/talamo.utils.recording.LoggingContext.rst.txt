@@ -1,0 +1,8 @@
+﻿LoggingContext
+=====================================
+
+.. currentmodule:: talamo.utils.recording
+
+.. autoclass:: LoggingContext
+    :show-inheritance:
+    :members:

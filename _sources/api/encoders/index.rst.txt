@@ -1,0 +1,37 @@
+.. _api_encoders:
+
+talamo.encoders
+===================
+.. automodule:: talamo.encoders
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+
+   t1
+   c1
+
+Various types of encoders which encodes data into a sequence of spikes for SNN to process.
+
+===========================  =============================
+Module name                  Description
+===========================  =============================
+:ref:`encoders_t1`           Defines encoders for the T1 chip.
+:ref:`encoders_c1`           Defines encoders for the C1 chip.
+===========================  =============================
+
+Classes
+-------
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    ISIMode
+    InputSpikeConstraints
+
+    BaseIFEncoder
+    BasePeriodicRateEncoder
+    BaseRateEncoder
+    BaseTemporalEncoder
+
+    HomogeneousPoissonRateEncoder

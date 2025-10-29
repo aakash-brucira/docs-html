@@ -1,0 +1,8 @@
+﻿Feedforward2Layer
+====================================
+
+.. currentmodule:: talamo.topologyzoo
+
+.. autoclass:: Feedforward2Layer
+    :show-inheritance:
+    :members:

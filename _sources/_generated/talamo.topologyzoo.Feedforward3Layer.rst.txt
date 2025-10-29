@@ -1,0 +1,8 @@
+﻿Feedforward3Layer
+====================================
+
+.. currentmodule:: talamo.topologyzoo
+
+.. autoclass:: Feedforward3Layer
+    :show-inheritance:
+    :members:

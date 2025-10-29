@@ -1,0 +1,8 @@
+﻿SpikeEventBufferData
+=============================================
+
+.. currentmodule:: talamo.pipeline.embedded
+
+.. autoclass:: SpikeEventBufferData
+    :show-inheritance:
+    :members:

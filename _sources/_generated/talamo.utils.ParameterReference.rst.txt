@@ -1,0 +1,8 @@
+﻿ParameterReference
+===============================
+
+.. currentmodule:: talamo.utils
+
+.. autoclass:: ParameterReference
+    :show-inheritance:
+    :members:

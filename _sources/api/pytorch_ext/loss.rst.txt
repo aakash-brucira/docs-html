@@ -1,0 +1,16 @@
+.. _api_loss:
+
+talamo.snn.loss
+=========================
+.. automodule:: talamo.snn.loss
+
+class to customize the loss function for training
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    Loss

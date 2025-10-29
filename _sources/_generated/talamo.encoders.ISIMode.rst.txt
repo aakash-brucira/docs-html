@@ -1,0 +1,8 @@
+﻿ISIMode
+=======================
+
+.. currentmodule:: talamo.encoders
+
+.. autoclass:: ISIMode
+    :show-inheritance:
+    :members:

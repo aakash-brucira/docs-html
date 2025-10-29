@@ -1,0 +1,8 @@
+﻿analog_neuron
+==================================
+
+.. currentmodule:: talamo.snn.neuron.c1
+
+.. autofunction:: analog_neuron
+
+

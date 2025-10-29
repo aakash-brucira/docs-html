@@ -1,0 +1,8 @@
+﻿load_checkpoint
+============================
+
+.. currentmodule:: talamo.utils
+
+.. autofunction:: load_checkpoint
+
+

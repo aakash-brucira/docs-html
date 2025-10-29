@@ -1,0 +1,8 @@
+﻿HomogeneousPoissonRateEncoder
+=============================================
+
+.. currentmodule:: talamo.encoders
+
+.. autoclass:: HomogeneousPoissonRateEncoder
+    :show-inheritance:
+    :members:

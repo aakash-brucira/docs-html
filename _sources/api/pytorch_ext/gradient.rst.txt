@@ -1,0 +1,24 @@
+.. _api_gradient:
+
+talamo.snn.gradient
+===================
+.. automodule:: talamo.snn.gradient
+
+Classes
+-------
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    FastSigmoidSurrogateGradientDescent
+    SpikeTimingDependentBackpropagation
+
+
+Methods
+-------
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+    
+    fast_sigmoid_surrogate_gradient_descent
+    spike_timing_dependent_backpropagation

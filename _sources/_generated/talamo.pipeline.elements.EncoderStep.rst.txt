@@ -1,0 +1,8 @@
+﻿EncoderStep
+====================================
+
+.. currentmodule:: talamo.pipeline.elements
+
+.. autoclass:: EncoderStep
+    :show-inheritance:
+    :members:

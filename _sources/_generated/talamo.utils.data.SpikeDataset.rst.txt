@@ -1,0 +1,8 @@
+﻿SpikeDataset
+==============================
+
+.. currentmodule:: talamo.utils.data
+
+.. autoclass:: SpikeDataset
+    :show-inheritance:
+    :members:

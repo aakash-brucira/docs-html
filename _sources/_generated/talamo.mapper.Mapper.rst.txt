@@ -1,0 +1,8 @@
+﻿Mapper
+====================
+
+.. currentmodule:: talamo.mapper
+
+.. autoclass:: Mapper
+    :show-inheritance:
+    :members:

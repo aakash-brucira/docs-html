@@ -1,0 +1,8 @@
+﻿Merge
+==============================
+
+.. currentmodule:: talamo.pipeline.elements
+
+.. autoclass:: Merge
+    :show-inheritance:
+    :members:

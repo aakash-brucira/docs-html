@@ -1,0 +1,8 @@
+﻿Decoder
+=======================
+
+.. currentmodule:: talamo.decoders
+
+.. autoclass:: Decoder
+    :show-inheritance:
+    :members:

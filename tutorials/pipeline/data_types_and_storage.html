@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pipeline data type and storage &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+        <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Data flow" href="data_flow_and_config.html" />
+    <link rel="prev" title="Training a pipeline" href="training_pipeline.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../basics/snn_model.html">Build a Spiking Neural Network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../encoding/encoder.html">Spike Encoding and Decoding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataset/spike_dataset.html">Spike Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/training.html">Training Spiking Neural Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quantization/index.html">Quantization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visualization/index.html">Visualization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Pipeline API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="concepts.html">Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="training_pipeline.html">Training a pipeline</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Pipeline data type and storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="data_flow_and_config.html">Data flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partial_pipelines.html">Partial pipeline execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="application_example.html">Spiking neural network (SNN) application example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cnn_example.html">Convolutional neural network (CNN) application example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parallel_branches_example.html">Pipeline with parallel branches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="embedded_pipeline_example.html">Embedded application example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="live_data_from_sensors.html">Using live data from sensors in an embedded application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compare_embedded_pipeline.html">Compare python pipelines with embedded applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ann_to_snn.html">ANN to SNN conversion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sensors/index.html">Sensor Data Recording</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">Modules</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Pipeline API</a></li>
+      <li class="breadcrumb-item active">Pipeline data type and storage</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/tutorials/pipeline/data_types_and_storage.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS for nbsphinx extension */
+
+/* remove conflicting styling from Sphinx themes */
+div.nbinput.container div.prompt *,
+div.nboutput.container div.prompt *,
+div.nbinput.container div.input_area pre,
+div.nboutput.container div.output_area pre,
+div.nbinput.container div.input_area .highlight,
+div.nboutput.container div.output_area .highlight {
+    border: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+}
+
+div.nbinput.container > div[class*=highlight],
+div.nboutput.container > div[class*=highlight] {
+    margin: 0;
+}
+
+div.nbinput.container div.prompt *,
+div.nboutput.container div.prompt * {
+    background: none;
+}
+
+div.nboutput.container div.output_area .highlight,
+div.nboutput.container div.output_area pre {
+    background: unset;
+}
+
+div.nboutput.container div.output_area div.highlight {
+    color: unset;  /* override Pygments text color */
+}
+
+/* avoid gaps between output lines */
+div.nboutput.container div[class*=highlight] pre {
+    line-height: normal;
+}
+
+/* input/output containers */
+div.nbinput.container,
+div.nboutput.container {
+    display: -webkit-flex;
+    display: flex;
+    align-items: flex-start;
+    margin: 0;
+    width: 100%;
+}
+@media (max-width: 540px) {
+    div.nbinput.container,
+    div.nboutput.container {
+        flex-direction: column;
+    }
+}
+
+/* input container */
+div.nbinput.container {
+    padding-top: 5px;
+}
+
+/* last container */
+div.nblast.container {
+    padding-bottom: 5px;
+}
+
+/* input prompt */
+div.nbinput.container div.prompt pre {
+    color: #307FC1;
+}
+
+/* output prompt */
+div.nboutput.container div.prompt pre {
+    color: #BF5B3D;
+}
+
+/* all prompts */
+div.nbinput.container div.prompt,
+div.nboutput.container div.prompt {
+    width: 4.5ex;
+    padding-top: 5px;
+    position: relative;
+    user-select: none;
+}
+
+div.nbinput.container div.prompt > div,
+div.nboutput.container div.prompt > div {
+    position: absolute;
+    right: 0;
+    margin-right: 0.3ex;
+}
+
+@media (max-width: 540px) {
+    div.nbinput.container div.prompt,
+    div.nboutput.container div.prompt {
+        width: unset;
+        text-align: left;
+        padding: 0.4em;
+    }
+    div.nboutput.container div.prompt.empty {
+        padding: 0;
+    }
+
+    div.nbinput.container div.prompt > div,
+    div.nboutput.container div.prompt > div {
+        position: unset;
+    }
+}
+
+/* disable scrollbars and line breaks on prompts */
+div.nbinput.container div.prompt pre,
+div.nboutput.container div.prompt pre {
+    overflow: hidden;
+    white-space: pre;
+}
+
+/* input/output area */
+div.nbinput.container div.input_area,
+div.nboutput.container div.output_area {
+    -webkit-flex: 1;
+    flex: 1;
+    overflow: auto;
+}
+@media (max-width: 540px) {
+    div.nbinput.container div.input_area,
+    div.nboutput.container div.output_area {
+        width: 100%;
+    }
+}
+
+/* input area */
+div.nbinput.container div.input_area {
+    border: 1px solid #e0e0e0;
+    border-radius: 2px;
+    /*background: #f5f5f5;*/
+}
+
+/* override MathJax center alignment in output cells */
+div.nboutput.container div[class*=MathJax] {
+    text-align: left !important;
+}
+
+/* override sphinx.ext.imgmath center alignment in output cells */
+div.nboutput.container div.math p {
+    text-align: left;
+}
+
+/* standard error */
+div.nboutput.container div.output_area.stderr {
+    background: #fdd;
+}
+
+/* ANSI colors */
+.ansi-black-fg { color: #3E424D; }
+.ansi-black-bg { background-color: #3E424D; }
+.ansi-black-intense-fg { color: #282C36; }
+.ansi-black-intense-bg { background-color: #282C36; }
+.ansi-red-fg { color: #E75C58; }
+.ansi-red-bg { background-color: #E75C58; }
+.ansi-red-intense-fg { color: #B22B31; }
+.ansi-red-intense-bg { background-color: #B22B31; }
+.ansi-green-fg { color: #00A250; }
+.ansi-green-bg { background-color: #00A250; }
+.ansi-green-intense-fg { color: #007427; }
+.ansi-green-intense-bg { background-color: #007427; }
+.ansi-yellow-fg { color: #DDB62B; }
+.ansi-yellow-bg { background-color: #DDB62B; }
+.ansi-yellow-intense-fg { color: #B27D12; }
+.ansi-yellow-intense-bg { background-color: #B27D12; }
+.ansi-blue-fg { color: #208FFB; }
+.ansi-blue-bg { background-color: #208FFB; }
+.ansi-blue-intense-fg { color: #0065CA; }
+.ansi-blue-intense-bg { background-color: #0065CA; }
+.ansi-magenta-fg { color: #D160C4; }
+.ansi-magenta-bg { background-color: #D160C4; }
+.ansi-magenta-intense-fg { color: #A03196; }
+.ansi-magenta-intense-bg { background-color: #A03196; }
+.ansi-cyan-fg { color: #60C6C8; }
+.ansi-cyan-bg { background-color: #60C6C8; }
+.ansi-cyan-intense-fg { color: #258F8F; }
+.ansi-cyan-intense-bg { background-color: #258F8F; }
+.ansi-white-fg { color: #C5C1B4; }
+.ansi-white-bg { background-color: #C5C1B4; }
+.ansi-white-intense-fg { color: #A1A6B2; }
+.ansi-white-intense-bg { background-color: #A1A6B2; }
+
+.ansi-default-inverse-fg { color: #FFFFFF; }
+.ansi-default-inverse-bg { background-color: #000000; }
+
+.ansi-bold { font-weight: bold; }
+.ansi-underline { text-decoration: underline; }
+
+
+div.nbinput.container div.input_area div[class*=highlight] > pre,
+div.nboutput.container div.output_area div[class*=highlight] > pre,
+div.nboutput.container div.output_area div[class*=highlight].math,
+div.nboutput.container div.output_area.rendered_html,
+div.nboutput.container div.output_area > div.output_javascript,
+div.nboutput.container div.output_area:not(.rendered_html) > img{
+    padding: 5px;
+    margin: 0;
+}
+
+/* fix copybtn overflow problem in chromium (needed for 'sphinx_copybutton') */
+div.nbinput.container div.input_area > div[class^='highlight'],
+div.nboutput.container div.output_area > div[class^='highlight']{
+    overflow-y: hidden;
+}
+
+/* hide copybtn icon on prompts (needed for 'sphinx_copybutton') */
+.prompt .copybtn {
+    display: none;
+}
+
+/* Some additional styling taken form the Jupyter notebook CSS */
+.jp-RenderedHTMLCommon table,
+div.rendered_html table {
+  border: none;
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: black;
+  font-size: 12px;
+  table-layout: fixed;
+}
+.jp-RenderedHTMLCommon thead,
+div.rendered_html thead {
+  border-bottom: 1px solid black;
+  vertical-align: bottom;
+}
+.jp-RenderedHTMLCommon tr,
+.jp-RenderedHTMLCommon th,
+.jp-RenderedHTMLCommon td,
+div.rendered_html tr,
+div.rendered_html th,
+div.rendered_html td {
+  text-align: right;
+  vertical-align: middle;
+  padding: 0.5em 0.5em;
+  line-height: normal;
+  white-space: normal;
+  max-width: none;
+  border: none;
+}
+.jp-RenderedHTMLCommon th,
+div.rendered_html th {
+  font-weight: bold;
+}
+.jp-RenderedHTMLCommon tbody tr:nth-child(odd),
+div.rendered_html tbody tr:nth-child(odd) {
+  background: #f5f5f5;
+}
+.jp-RenderedHTMLCommon tbody tr:hover,
+div.rendered_html tbody tr:hover {
+  background: rgba(66, 165, 245, 0.2);
+}
+
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<div class="admonition note">
+    <p class="admonition-title">Note</p>
+    <p>
+        You can download this notebook
+        <a href="data_types_and_storage.ipynb" class="reference download internal"
+           download type="application/octet-stream">
+            <code class="xref download docutils literal notranslate">
+                <span class="pre">
+                    here
+                </span>
+            </code>
+        </a>
+    </p>
+</div><section id="Pipeline-data-type-and-storage">
+<h1>Pipeline data type and storage<a class="headerlink" href="#Pipeline-data-type-and-storage" title="Permalink to this heading"></a></h1>
+<p>In this tutorial the data types that are compatible with the pipeline API will be discussed. Some features of these data types, such as how to store them to disk and load them back, will also be explained.</p>
+<p>First, we will create a small 2D numpy array that will be used as data, generate a unique ID for each sample and assign label <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">psutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">talamo.utils.data</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">num_samples</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">num_samples</span><span class="p">)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">i</span> <span class="o">&gt;</span> <span class="n">num_samples</span> <span class="o">/</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_samples</span><span class="p">)])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data:&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;IDs:&quot;</span><span class="p">,</span> <span class="n">ids</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Labels:&quot;</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+(5, 3)
+Data: [[6 0 4]
+ [5 8 0]
+ [5 8 3]
+ [9 4 7]
+ [3 6 1]]
+IDs: [0 1 2 3 4]
+Labels: [0 0 0 1 1]
+</pre></div></div>
+</div>
+<section id="Dense-dataset">
+<h2>Dense dataset<a class="headerlink" href="#Dense-dataset" title="Permalink to this heading"></a></h2>
+<p>From this data, we can create a dense dataset as follows</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dataset</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">DenseDataset</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>The labels are optional, but the data and IDs are required. The number of samples in the dataset is equal to the length of the first dimension of the data.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;len(dataset) = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span><span class="si">}</span><span class="s2">, which equals equals data.shape[0] = </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+len(dataset) = 5, which equals equals data.shape[0] = 5
+</pre></div></div>
+</div>
+<section id="Accessing-the-data">
+<h3>Accessing the data<a class="headerlink" href="#Accessing-the-data" title="Permalink to this heading"></a></h3>
+<p>Next, we will show how to access the data that is stored in a dataset. This can be done in various ways:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># The first method is to retrieve a numpy array that contains all data that is stored in the dataset.</span>
+<span class="c1"># This method is often easy to use, but for large file-backed datasets (explained later) this might be inefficient, because the full dataset must be loaded into memory.</span>
+<span class="n">dataset</span><span class="o">.</span><span class="n">data_as_numpy</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+array([[6, 0, 4],
+       [5, 8, 0],
+       [5, 8, 3],
+       [9, 4, 7],
+       [3, 6, 1]])
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Data can be retrieved by ID</span>
+<span class="n">dataset</span><span class="o">.</span><span class="n">data_by_id</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]))</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+array([[6, 0, 4],
+       [9, 4, 7],
+       [3, 6, 1]])
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Data can be retrieved in batches. This can be useful for large file-backed datasets that don&#39;t entirely fit into memory.</span>
+<span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="p">(</span><span class="n">batch_data</span><span class="p">,</span> <span class="n">batch_ids</span><span class="p">)</span> <span class="ow">in</span> <span class="n">dataset</span><span class="o">.</span><span class="n">batch_iterator</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;---&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Batch&quot;</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data:&quot;</span><span class="p">,</span> <span class="n">batch_data</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;IDs:&quot;</span><span class="p">,</span> <span class="n">batch_ids</span><span class="p">)</span>
+    <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+---
+Batch 0
+Data: [[6 0 4]
+ [5 8 0]]
+IDs: [0 1]
+---
+Batch 1
+Data: [[5 8 3]
+ [9 4 7]]
+IDs: [2 3]
+---
+Batch 2
+Data: [[3 6 1]]
+IDs: [4]
+</pre></div></div>
+</div>
+</section>
+<section id="Accessing-the-labels">
+<h3>Accessing the labels<a class="headerlink" href="#Accessing-the-labels" title="Permalink to this heading"></a></h3>
+<p>Similar methods exist to access the labels of a dataset</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Retrieve a numpy array with the labels of all samples</span>
+<span class="n">dataset</span><span class="o">.</span><span class="n">labels</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+array([0, 0, 0, 1, 1])
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Retrieve the label of a sample by its ID</span>
+<span class="n">dataset</span><span class="o">.</span><span class="n">labels_by_id</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]))</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+array([0, 1, 1])
+</pre></div></div>
+</div>
+</section>
+<section id="Creating-subsets">
+<h3>Creating subsets<a class="headerlink" href="#Creating-subsets" title="Permalink to this heading"></a></h3>
+<p>There is also a useful function to create a subset of a dataset. This works by either slicing, extracting samples at specific indices, or extracting the first <code class="docutils literal notranslate"><span class="pre">n</span></code> samples.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">subset1</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">subset</span><span class="p">(</span><span class="nb">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">subset1</span><span class="o">.</span><span class="n">ids</span><span class="p">())</span>
+
+<span class="n">subset2</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">subset</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">subset2</span><span class="o">.</span><span class="n">ids</span><span class="p">())</span>
+
+<span class="n">subset3</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">subset</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">subset3</span><span class="o">.</span><span class="n">ids</span><span class="p">())</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[0 1 2]
+[0 3 4]
+[0 1 2]
+</pre></div></div>
+</div>
+</section>
+<section id="Storing-datasets-to-disk">
+<h3>Storing datasets to disk<a class="headerlink" href="#Storing-datasets-to-disk" title="Permalink to this heading"></a></h3>
+<p>Finally, datasets can also be stored to a file and loaded from a file.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">file_path</span> <span class="o">=</span> <span class="s2">&quot;temp_dataset_file.h5&quot;</span>
+<span class="n">dataset</span><span class="o">.</span><span class="n">save_to_file</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
+<span class="n">loaded_dataset</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">Dataset</span><span class="o">.</span><span class="n">load_from_file</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>When a large dataset is loaded from disk, the contents will not fully be read into main memory. Instead, the dataset will read the samples from disk whenever they are accessed. Thus, a dataset that is loaded from disk should be closed once it’s no longer needed:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">loaded_dataset</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<span class="c1"># Or simply use the Python `with` statement to automatically close the dataset when it&#39;s no longer used:</span>
+<span class="k">with</span> <span class="n">talamo</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">Dataset</span><span class="o">.</span><span class="n">load_from_file</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">loaded_dataset</span><span class="p">:</span>
+    <span class="k">pass</span>  <span class="c1"># Use the dataset</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Cleanup the temporary file</span>
+<span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+</section>
+<section id="Storing-large-datasets-to-disk">
+<h3>Storing large datasets to disk<a class="headerlink" href="#Storing-large-datasets-to-disk" title="Permalink to this heading"></a></h3>
+<p>When loading a large dataset, it is kept on disk and only the samples that are accessed are loaded into memory. The <code class="docutils literal notranslate"><span class="pre">dataset.batch_iterator()</span></code> method can be useful to loop over all data without loading everything into memory.</p>
+<p>Being able to load a large dataset into memory is nice, but it must also be possible to create such datasets and store them to disk without running into memory issues. To make this possible, there is a method to iteratively write to a dataset:</p>
+<p><strong>WARNING</strong>: writing output datasets in batches is not supported when executing a pipeline yet. The data classes do support writing in batches, but it’s not supported yet when running a full pipeline.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># First, we will have to create a data writer. The shape of the data, IDs, and optionally the labels, need to be known in advance.</span>
+<span class="c1"># Here we create a dataset with shape (1_000_000, 32, 64), which will store 64-bit floating point numbers.</span>
+<span class="n">ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1_000_000</span><span class="p">)</span>
+<span class="n">data_shape</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1_000_000</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">talamo</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">DenseDataset</span><span class="o">.</span><span class="n">create_memmap_data_writer</span><span class="p">(</span>
+        <span class="n">file_path</span><span class="p">,</span> <span class="n">ids</span><span class="o">=</span><span class="n">ids</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="n">data_shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="k">as</span> <span class="n">data_writer</span><span class="p">:</span>
+    <span class="c1"># Now either one sample can be written at a time, or a batch of samples can be written all at once. Here we will write batches of size 100</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100_000</span><span class="p">):</span>
+        <span class="n">batch_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">))</span>
+        <span class="n">data_writer</span><span class="o">.</span><span class="n">write_batch</span><span class="p">(</span><span class="n">batch_data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>This has created a file of approximately 16GB. The following code fragment shows how to iterate over all this data and sum all entries, without running out of memory:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">program_memory_usage</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">process</span> <span class="o">=</span> <span class="n">psutil</span><span class="o">.</span><span class="n">Process</span><span class="p">()</span>
+    <span class="n">memory_usage</span> <span class="o">=</span> <span class="n">process</span><span class="o">.</span><span class="n">memory_info</span><span class="p">()</span><span class="o">.</span><span class="n">rss</span> <span class="o">/</span> <span class="mi">1024</span><span class="o">**</span><span class="mi">3</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">memory_usage</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> GB&quot;</span>
+
+<span class="c1"># Load the dataset</span>
+<span class="k">with</span> <span class="n">talamo</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">DenseDataset</span><span class="o">.</span><span class="n">load_from_file</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">large_dataset</span><span class="p">:</span>
+    <span class="c1"># The memory usage of the program is much smaller than 16GB, because not all data is loaded into memory:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Memory usage after loading dataset:&quot;</span><span class="p">,</span> <span class="n">program_memory_usage</span><span class="p">())</span>
+
+    <span class="c1"># Now we iterate over the data in the dataset in small batches:</span>
+    <span class="nb">sum</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">data</span><span class="p">,</span> <span class="n">ids</span> <span class="ow">in</span> <span class="n">large_dataset</span><span class="o">.</span><span class="n">batch_iterator</span><span class="p">():</span>
+        <span class="nb">sum</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data sum:&quot;</span><span class="p">,</span> <span class="nb">sum</span><span class="p">)</span>
+
+    <span class="c1"># After iterating over all data, the memory usage is still low.</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Memory usage after iterating over all data:&quot;</span><span class="p">,</span> <span class="n">program_memory_usage</span><span class="p">())</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Memory usage after loading dataset: 0.543 GB
+Data sum: 9215835077.0
+Memory usage after iterating over all data: 0.535 GB
+</pre></div></div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Cleanup the temporary file</span>
+<span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="(Advanced)-Custom-datasets">
+<h2>(Advanced) Custom datasets<a class="headerlink" href="#(Advanced)-Custom-datasets" title="Permalink to this heading"></a></h2>
+<p>Besides the <code class="docutils literal notranslate"><span class="pre">DenseDataset</span></code> and <code class="docutils literal notranslate"><span class="pre">SparseDataset</span></code>, the pipeline API also supports datasets that implement the <code class="docutils literal notranslate"><span class="pre">CustomDatasetProtocol</span></code> protocol, defined in <code class="docutils literal notranslate"><span class="pre">talamo.utils.data.CustomDatasetProtocol</span></code>. This is a Python Protocol class, which means that a dataset does not need to inherit from <code class="docutils literal notranslate"><span class="pre">CustomDatasetProtocol</span></code>, but only needs to implement the same functions to satisfy this interface. This means that any class that implements the following two functions can be used as dataset with the
+pipeline API:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">save_to_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file</span><span class="p">:</span> <span class="n">h5py</span><span class="o">.</span><span class="n">File</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+<span class="nd">@staticmethod</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_from_file</span><span class="p">(</span><span class="n">file</span><span class="p">:</span> <span class="n">h5py</span><span class="o">.</span><span class="n">File</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_CustomDatasetType</span><span class="p">:</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+<p>This is, for example, used in the <code class="docutils literal notranslate"><span class="pre">talamo.utils.data.SpikeDataset</span></code> class to make the spike dataset classes compatible with the pipeline API.</p>
+<p>It’s also possible to instead create a custom dataset that inherits from <code class="docutils literal notranslate"><span class="pre">talamo.utils.data.Dataset</span></code>, but this will require implementing all abstract functions of the <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> class, which might not be worth the effort.</p>
+</section>
+<section id="Dataset-guidelines">
+<h2>Dataset guidelines<a class="headerlink" href="#Dataset-guidelines" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p>Accept a <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> as input and produce a <code class="docutils literal notranslate"><span class="pre">(Dense)Dataset</span></code> as output whenever possible.</p></li>
+<li><p>The encoders in Talamo will produce a <code class="docutils literal notranslate"><span class="pre">SpikeDataset</span></code>. The network and decoder in a pipeline should receive an spike dataset as argument, so their <code class="docutils literal notranslate"><span class="pre">__call__</span></code> function should have the signature <code class="docutils literal notranslate"><span class="pre">__call__(self,</span> <span class="pre">dataset:</span> <span class="pre">SpikeDataset)</span> <span class="pre">-&gt;</span> <span class="pre">Dataset</span></code>.</p></li>
+<li><p>Only for advanced use-cases, you might have to implement a custom dataset type that inherits from <code class="docutils literal notranslate"><span class="pre">Dataset</span></code>, or implements the <code class="docutils literal notranslate"><span class="pre">CustomDatasetProtocol</span></code>.</p></li>
+<li><p>Prefer to accept a <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> as argument in the <code class="docutils literal notranslate"><span class="pre">__call__</span></code> function whenever possible, as this makes the pipeline easier to configure than when using explicit or custom datatypes. When two pipeline steps have the same <code class="docutils literal notranslate"><span class="pre">__call__</span></code> function signature (i.e. receive the same type and produce the same type), they can be swapped around or excluded from the pipeline. If each pipeline step has different custom input/output types, the pipeline becomes inflexible and difficult to modify.</p></li>
+</ul>
+</section>
+<section id="In-this-tutorial-you-have-learned:">
+<h2>In this tutorial you have learned:<a class="headerlink" href="#In-this-tutorial-you-have-learned:" title="Permalink to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>How to use a <code class="docutils literal notranslate"><span class="pre">Dataset</span></code></p></li>
+<li><p>How to create a <code class="docutils literal notranslate"><span class="pre">DenseDataset</span></code></p></li>
+<li><p>How to create a custom dataset type that are compatible the pipeline API</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="training_pipeline.html" class="btn btn-neutral float-left" title="Training a pipeline" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="data_flow_and_config.html" class="btn btn-neutral float-right" title="Data flow" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

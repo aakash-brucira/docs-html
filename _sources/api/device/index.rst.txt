@@ -1,0 +1,47 @@
+
+.. _api_device:
+
+talamo.device
+===================
+
+.. automodule:: talamo.device
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+
+   t1
+   c1
+
+Interfaces to access different devices for deployment, training, or evaluation purpose.
+
+===========================  =============================
+Module name                  Description
+===========================  =============================
+:ref:`device_t1`             Defines T1 deployment utilities.
+:ref:`device_c1`             Defines C1 deployment utilities.
+===========================  =============================
+
+Classes
+-------
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    InputType
+    OutputType
+
+Legacy Classes
+--------------
+
+The following classes are provided for backward compatibility with older versions of Talamo. It is recommended to use the
+new :ref:`Soc<device_c1>` classes defined above for new projects.
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    T1AnalogSimulator
+    T1Analog
+    T1Digital
+    C1

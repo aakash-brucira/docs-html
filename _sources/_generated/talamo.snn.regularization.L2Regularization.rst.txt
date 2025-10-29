@@ -1,0 +1,8 @@
+﻿L2Regularization
+==========================================
+
+.. currentmodule:: talamo.snn.regularization
+
+.. autoclass:: L2Regularization
+    :show-inheritance:
+    :members:

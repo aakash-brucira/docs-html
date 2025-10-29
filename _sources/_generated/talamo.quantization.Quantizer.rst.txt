@@ -1,0 +1,8 @@
+﻿Quantizer
+=============================
+
+.. currentmodule:: talamo.quantization
+
+.. autoclass:: Quantizer
+    :show-inheritance:
+    :members:

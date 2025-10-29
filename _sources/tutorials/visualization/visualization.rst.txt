@@ -1,0 +1,310 @@
+***************************
+Explanation of Metric Plots
+***************************
+
+Talamo provides built-in visualizations and recordings of Spiking Neural Network activity and metrics such as accuracy, loss, gradients, etc..
+Talamo uses the interactive GUI visualization tool `Tensorboard`_, which is part of the `Tensorflow`_ framework.
+You need to use Talamo's :doc:`Tensorboard callback <../../_generated/talamo.callbacks.Tensorboard>`, to enable the logging of these visualizations
+during training or evaluation. It's recommended to take a look at the tutorial :doc:`tensorboard` on how to use this callback API.
+
+This page will dive deeper in what each plot means in the Tensorboard GUI and how they can aid in developing/debugging a Spiking Neural Network model.
+
+.. _Tensorboard: https://www.tensorflow.org/tensorboard/
+.. _Tensorflow: https://www.tensorflow.org/
+
+.. note::
+   Some plots do not have axis labeling, this is due to Tensorboard's default style of plotting.
+   When reading values in plots, make sure that you are looking at the correct/proper axis.
+
+Tensorboard automatically groups different types of visualizations together in the categories: *scalars*, *images*, *histograms*, *graphs*, and *embedding*.
+Additionally, to avoid bloating the Tensorboard GUI, Talamo groups plots together within the previous mentioned categories,
+by naming them hierarchically e.g. "Training/Accuracy" and "Training/Loss" will be in the same group.
+
+========
+Training
+========
+
+Training accuracy, loss and learning rate are shown in the *Training* section. It shows the change of these metrics across epochs.
+This a standard way of looking at the performance of your model during training.
+
+.. note::
+   **Accuracy** and **loss** are always logged by default during training. If you also want to log the **learning rate** you need to
+   specifically enable it in the ``record_data`` argument while creating ``Recorder`` object.
+
+
+**Axis labels**
+
+- x-axis: epochs (steps)
+- y-axis: the float value of the respective metric/hyperparameter
+
+.. figure:: ../../_static/plots_docs/talamo_training.png
+   :scale: 80 %
+   :align: center
+
+   Classification accuracy, loss and learning rate for one experiment
+
+|
+
+==========
+Evaluation
+==========
+
+When using Tensorboard logging during ``evaluate()``, it will log the accuracy on the provided dataset, as well as the `confusion matrix`_.
+It's possible to record multiple ``evaluate()`` calls with the same :doc:`Tensorboard callback <../../_generated/talamo.callbacks.Tensorboard>`.
+Make sure to provide a **tag** in order to prevent overwriting previous loggings. The format of the tag in the tensorboard files is
+*Evaluation*/<evaluate tag>/*accuracy* and *Evaluation*/<evaluate tag>/*confusion_matrix*, for the accuracy and confusion matrix recording respectively.
+
+.. _confusion matrix: https://en.wikipedia.org/wiki/Confusion_matrix
+
+
+**Axis labels**
+
+- y-axis: the float value of the evaluation accuracy
+
+
+.. figure:: ../../_static/plots_docs/talamo_eval_1.png
+   :scale: 80 %
+   :align: center
+
+   Classification accuracy on two different datasets
+
+
+.. figure:: ../../_static/plots_docs/talamo_eval_2.png
+   :align: center
+
+   Confusion matrix for two different datasets
+
+================
+Spiking Activity
+================
+
+As spikes are injected into a spiking neural network, neurons will start to fire and propagate spikes into subsequent layers. This behavior is
+similar to activations that are triggered during the forward pass of data into an artificial neural network. Without knowing the spike activity of the network,
+it might feel like a black box where spikes go in and out. Especially when debugging the network, the classification accuracy alone will not be
+enough to figure out what is going wrong.
+
+.. note::
+   Due to runtime performance impact, these metrics are **not** logged by default. You need to
+   specifically enable it in the ``record_data`` argument while creating ``Recorder`` object.
+
+------------------------
+Average spikes per layer
+------------------------
+
+These plots can be found in the *Scalars* tab. For each layer in your model, it shows the sum of all spikes fired by all neurons
+in that layer averaged over all the training samples. This shows the average activity when you present a training example to the network.
+
+**Axis labels**
+
+- x-axis: epochs (steps)
+- y-axis: number of spikes
+
+.. figure:: ../../_static/plots_docs/talamo_average_spike_per_layer.png
+   :scale: 80 %
+   :align: center
+
+   Average spikes for two layers
+
+---------------------------
+Average spikes distribution
+---------------------------
+
+Instead of taking the sum of all spikes in a layer, it is also possible to look at the distribution of the spiking activity.
+By taking the average number of spikes per neuron and plotting it in a histogram, showing how many neurons fire how many times on average.
+This can be helpful to spot outlining behavior e.g. many neurons firing a lot or many neurons that are silent.
+
+This results in a 3D histogram as well as a 2D distribution plot, that shows the ranges of the distribution,
+the distance between the horizontal lines should give an indication how many values are in that range.
+
+
+**Axis labels**
+
+3D histogram
+
+- x-axis: epochs (steps)
+- y-axis: number of spikes
+- z-axis: number of neurons
+
+2D distribution
+
+- x-axis: epochs (steps)
+- y-axis: number of spikes
+
+
+.. figure:: ../../_static/plots_docs/talamo_average_spike_per_layer_hist.png
+   :align: center
+
+   Histogram of average spikes per neuron for two layers
+
+.. figure:: ../../_static/plots_docs/talamo_average_spike_per_layer_dist.png
+   :align: center
+
+   Distribution of average spikes per neuron for two layers
+
+---------------------
+Average output spikes
+---------------------
+
+For spiking neural network classifiers, the output layer is of special interest, since it makes the prediction on the class label.
+If a model has a low classification performance, this is always traced back to the output layer. The plot below shows for each output neuron,
+the total number of spikes averaged over all the training samples used in that epoch. By looking at this figure it becomes easier to spot if one or more
+output neurons are reducing the classification performance due to too low or high spiking activity.
+
+.. figure:: ../../_static/plots_docs/talamo_output_spikes_per_sample.png
+   :scale: 60 %
+   :align: center
+
+   Total output spikes per neuron, per training example
+
+------------
+Spike raster
+------------
+
+In all the spike activity plots discussed before, the total number of spikes were counted either across a layer or per neuron.
+Since the spikes are summed over time, all the timing information is lost. To see this spike activity over time, Talamo provides **spike raster** plots
+as shown below. Logging the spike rasters for every example in the train dataset for multiple epochs is infeasible, as it would slow down training
+and evaluation significantly, also memory usage would explode. Therefore by default, Talamo will **only** log the spike rasters of the first 10 samples
+in the **first batch** of the train dataset.
+
+Spikes from all layers are shown in the same spike raster plot, with each layer gets it own color. This plotting comes with a slider, which you can use
+to see the spike raster at different epochs (steps).
+
+.. figure:: ../../_static/plots_docs/talamo_spike_raster.png
+   :align: center
+
+   Spike rasters of a two layer network
+
+=========
+Gradients
+=========
+
+The gradients provide a trace about how the weights have been updated at each epoch. This is particularly useful to detect problems like `vanishing gradients`_ or exploding gradients.
+In Talamo, gradients are shown as 3D histogram and as 2D distribution plot, see the figures below.
+
+.. _vanishing gradients: https://en.wikipedia.org/wiki/Vanishing_gradient_problem
+
+.. note::
+   Due to runtime performance, these loggings are **not** done by default. You need to
+   specifically enable it in the ``record_data`` argument while creating ``Recorder`` object.
+
+
+**Axis labels**
+
+3D histogram
+
+- x-axis: epochs (steps)
+- y-axis: gradient values
+- z-axis: number of gradients
+
+2D distribution
+
+- x-axis: epochs (steps)
+- y-axis: gradient values
+
+
+.. figure:: ../../_static/plots_docs/talamo_grads_hist.png
+   :scale: 80%
+   :align: center
+
+   Histogram of gradients for two different layers
+
+
+.. figure:: ../../_static/plots_docs/talamo_grads_dist.png
+   :scale: 80%
+   :align: center
+
+   Distribution of gradients for two different layers
+
+=======
+Weights
+=======
+
+The distribution of the weights for each layer are plotted as 3D histograms, similar to the gradient plots discussed in the previous section.
+These distributions can give a clear picture of the change in the weights and if they are converging or not.
+
+.. note::
+   Due to runtime performance, these loggings are **not** done by default. you need to
+   specifically enable it in the ``record_data`` argument while creating ``Recorder`` object.
+
+
+**Axis labels**
+
+3D histogram
+
+- x-axis: epochs (steps)
+- y-axis: weight values
+- z-axis: number of weights
+
+2D distribution
+
+- x-axis: epochs (steps)
+- y-axis: weight values
+
+
+.. figure:: ../../_static/plots_docs/talamo_weights_hist.png
+   :scale: 80%
+   :align: center
+
+   Histogram of weights for two different layers
+
+.. figure:: ../../_static/plots_docs/talamo_weights_dist.png
+   :scale: 80%
+   :align: center
+
+   Distribution of weights for two different layers
+
+There's also a plot that shows the change in weight for each layer at each epoch, including the mean weight change for the respective layer.
+This can be useful to see any outliers in and if the training is stable.
+
+.. warning::
+   Be careful when enabling this recording for large networks with many weights, as it can take a long time to create this plot.
+
+.. figure:: ../../_static/plots_docs/talamo_change_weights.png
+   :scale: 80%
+   :align: center
+
+   Change in every weight per layer
+
+=========
+Meta data
+=========
+
+Often it's desirable to reproduce experiments. To facilitate this, Talamo by default logs all kind of metadata
+including *Python* and *PyTorch* version used, which hardware target was used and more. In the GUI you can view this metadata under the *Text* tab.
+
+.. figure:: ../../_static/plots_docs/talamo_metadata.png
+   :scale: 50%
+   :align: center
+
+   Metadata of training experiment in Talamo
+
+===============
+Hyperparameters
+===============
+
+Comparing many experiments with different hyperparameters can be challenging. Especially when running many experiments in a row.
+In the *hparams* tab you can see a table overview of experiments and their respective hyperparameters, as well as the metrics *accuracy* and *loss*.
+Furthermore, a *parallel coordinate plot* and a *scatter matrix plot* is available for comparing these experiments against each other based on their hyperparameters and metrics.
+
+For more details on these plots see this `Tensorflow tutorial`_.
+
+.. _Tensorflow tutorial: https://www.tensorflow.org/tensorboard/hyperparameter_tuning_with_hparams
+
+.. figure:: ../../_static/plots_docs/talamo_hyperparameters.png
+   :align: center
+
+   Table overview of hyperparameters for various experiments
+
+
+.. figure:: ../../_static/plots_docs/talamo_hyperparameters_pcv.png
+   :align: center
+
+   Parallel coordinates plot of hyperparameters for various experiments
+
+
+.. figure:: ../../_static/plots_docs/talamo_hyperparameters_spmv.png
+   :align: center
+
+   Scatter matrix plot of hyperparameters for various experiments
+
+

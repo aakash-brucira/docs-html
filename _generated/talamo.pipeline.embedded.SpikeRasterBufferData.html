@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpikeRasterBufferData &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="EmbeddedKernelInfo" href="talamo.pipeline.embedded.EmbeddedKernelInfo.html" />
+    <link rel="prev" title="SpikeEventBufferData" href="talamo.pipeline.embedded.SpikeEventBufferData.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api/index.html">Modules</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../api/pytorch_ext/index.html">talamo.snn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/callbacks/index.html">talamo.callbacks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/encoders/index.html">talamo.encoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/decoders/index.html">talamo.decoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/device/index.html">talamo.device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/initializers/index.html">talamo.initializers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/quantization/index.html">talamo.quantization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../api/pipeline/index.html">talamo.pipeline</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../api/pipeline/elements.html">talamo.pipeline.elements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/pipeline/util.html">talamo.pipeline.util</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../api/pipeline/embedded.html">talamo.pipeline.embedded</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.embedded.DataConstraint.html">DataConstraint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.embedded.DenseDataConstraint.html">DenseDataConstraint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.embedded.BufferData.html">BufferData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.embedded.DenseBufferData.html">DenseBufferData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.embedded.SpikeEventBufferData.html">SpikeEventBufferData</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">SpikeRasterBufferData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.embedded.EmbeddedKernelInfo.html">EmbeddedKernelInfo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.embedded.EmbeddedKernelParam.html">EmbeddedKernelParam</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/mapper/index.html">talamo.mapper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hardware/index.html">talamo.hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/training/index.html">talamo.training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utils/index.html">talamo.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/topologyzoo/index.html">talamo.topologyzoo</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api/index.html">Modules</a></li>
+          <li class="breadcrumb-item"><a href="../api/pipeline/index.html">talamo.pipeline</a></li>
+          <li class="breadcrumb-item"><a href="../api/pipeline/embedded.html">talamo.pipeline.embedded</a></li>
+      <li class="breadcrumb-item active">SpikeRasterBufferData</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/_generated/talamo.pipeline.embedded.SpikeRasterBufferData.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<section id="spikerasterbufferdata">
+<h1>SpikeRasterBufferData<a class="headerlink" href="#spikerasterbufferdata" title="Permalink to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="talamo.pipeline.embedded.SpikeRasterBufferData">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">talamo.pipeline.embedded.</span></span><span class="sig-name descname"><span class="pre">SpikeRasterBufferData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_neurons</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_timesteps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raster_timestep</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stream_info</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.embedded.SpikeRasterBufferData" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="talamo.pipeline.embedded.BufferData.html#talamo.pipeline.embedded.BufferData" title="talamo.pipeline.embedded.datatypes.buffer_data.BufferData"><code class="xref py py-class docutils literal notranslate"><span class="pre">BufferData</span></code></a></p>
+<p>The embedded application data format for spike raster data.</p>
+<p>Initializes the data format.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_neurons</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – The number of neurons that can fire a spike.</p></li>
+<li><p><strong>num_timesteps</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – The number of timesteps for which data is available.</p></li>
+<li><p><strong>raster_timestep</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The time difference between two timesteps, in seconds.</p></li>
+<li><p><strong>stream_info</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<code class="xref py py-class docutils literal notranslate"><span class="pre">SpikeRasterBufferDataStreamInfo</span></code>]) – The description is missing.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.embedded.SpikeRasterBufferData.__eq__">
+<span class="sig-name descname"><span class="pre">__eq__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.embedded.SpikeRasterBufferData.__eq__" title="Permalink to this definition"></a></dt>
+<dd><p>Return self==value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> – The description is missing.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.embedded.SpikeRasterBufferData.__repr__">
+<span class="sig-name descname"><span class="pre">__repr__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.embedded.SpikeRasterBufferData.__repr__" title="Permalink to this definition"></a></dt>
+<dd><p>Return repr(self).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.embedded.SpikeRasterBufferData.create_dummy_dataset">
+<span class="sig-name descname"><span class="pre">create_dummy_dataset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.embedded.SpikeRasterBufferData.create_dummy_dataset" title="Permalink to this definition"></a></dt>
+<dd><p>Creates a dummy dataset with one sample that has the correct shape..</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="talamo.utils.data.SpikeRasterDataset.html#talamo.utils.data.SpikeRasterDataset" title="talamo.utils.data.spike_dataset.SpikeRasterDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpikeRasterDataset</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A dummy dataset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.embedded.SpikeRasterBufferData.get_hw_data_type">
+<span class="sig-name descname"><span class="pre">get_hw_data_type</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.embedded.SpikeRasterBufferData.get_hw_data_type" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>“uint32_t”).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>The data type that should be used in the generated embedded code (example</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.embedded.SpikeRasterBufferData.get_hw_element_size">
+<span class="sig-name descname"><span class="pre">get_hw_element_size</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.embedded.SpikeRasterBufferData.get_hw_element_size" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">get_hw_num_elements()*get_hw_element_size()</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>The number of bytes per element. The total buffer size in bytes is equal to</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.embedded.SpikeRasterBufferData.get_hw_num_elements">
+<span class="sig-name descname"><span class="pre">get_hw_num_elements</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.embedded.SpikeRasterBufferData.get_hw_num_elements" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Gets the number of elements. For example, in case of dense data with shape (20, 30), the size is
+<cite>20*30 = 600</cite>. In case <cite>is_variable_size()</cite> returns True, the size instead represents the maximum number of
+elements.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.embedded.SpikeRasterBufferData.get_hw_num_streamed_chunks_per_sample">
+<span class="sig-name descname"><span class="pre">get_hw_num_streamed_chunks_per_sample</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.embedded.SpikeRasterBufferData.get_hw_num_streamed_chunks_per_sample" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Gets the number of chunks that a sample is split into. Large samples can be streamed as small chunks, which
+results in multiple chunks per sample.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.embedded.SpikeRasterBufferData.hw_data_to_py">
+<span class="sig-name descname"><span class="pre">hw_data_to_py</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hw_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_ids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_labels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.embedded.SpikeRasterBufferData.hw_data_to_py" title="Permalink to this definition"></a></dt>
+<dd><p>Converts binary data received from the embedded application to python data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>hw_data</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iterator</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#bytes" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bytes</span></code></a>], <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iterator</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#bytes" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bytes</span></code></a>]]]) – The binary that is received from the embedded application, which contains the data samples.</p></li>
+<li><p><strong>sample_ids</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>) – The IDs of the samples that were received from the embedded application.</p></li>
+<li><p><strong>sample_labels</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>]) – The labels of the samples that were received from the embedded application.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="talamo.utils.data.SpikeDataset.html#talamo.utils.data.SpikeDataset" title="talamo.utils.data.spike_dataset.SpikeDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpikeDataset</span></code></a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A dataset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.embedded.SpikeRasterBufferData.is_variable_size">
+<span class="sig-name descname"><span class="pre">is_variable_size</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.embedded.SpikeRasterBufferData.is_variable_size" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Returns True in case the data doesn’t have a fixed size.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.embedded.SpikeRasterBufferData.num_bitmaps_per_timestep">
+<span class="sig-name descname"><span class="pre">num_bitmaps_per_timestep</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.embedded.SpikeRasterBufferData.num_bitmaps_per_timestep" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The number of uint32 bitmaps that is produced per timestep.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.embedded.SpikeRasterBufferData.py_data_to_hw">
+<span class="sig-name descname"><span class="pre">py_data_to_hw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.embedded.SpikeRasterBufferData.py_data_to_hw" title="Permalink to this definition"></a></dt>
+<dd><p>Converts python data to a binary format that the embedded application understands.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dataset</strong> (<a class="reference internal" href="talamo.utils.data.SpikeDataset.html#talamo.utils.data.SpikeDataset" title="talamo.utils.data.spike_dataset.SpikeDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpikeDataset</span></code></a>) – The input dataset.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iterator</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#bytes" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bytes</span></code></a>]]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The binary representation of the dataset that can be sent to the embedded application. Each element returned
+by the iterator corresponds to a list of binary data of a sample from the dataset. Each element in the list
+should be sent separately.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="talamo.pipeline.embedded.SpikeEventBufferData.html" class="btn btn-neutral float-left" title="SpikeEventBufferData" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="talamo.pipeline.embedded.EmbeddedKernelInfo.html" class="btn btn-neutral float-right" title="EmbeddedKernelInfo" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

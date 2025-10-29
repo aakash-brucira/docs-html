@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpikeCountRegularizer &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+        <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="MinActivityThresholdRegularizer" href="talamo.snn.regularization.MinActivityThresholdRegularizer.html" />
+    <link rel="prev" title="L2Regularization" href="talamo.snn.regularization.L2Regularization.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api/index.html">Modules</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../api/pytorch_ext/index.html">talamo.snn</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../api/pytorch_ext/container.html">talamo.snn.containers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/pytorch_ext/gradient.html">talamo.snn.gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/pytorch_ext/layer.html">talamo.snn.layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/pytorch_ext/loss.html">talamo.snn.loss</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/pytorch_ext/module.html">talamo.snn.module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/pytorch_ext/neuron/index.html">talamo.snn.neuron</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../api/pytorch_ext/regularization.html">talamo.snn.regularization</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="talamo.snn.regularization.Regularizer.html">Regularizer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.snn.regularization.L1Regularization.html">L1Regularization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.snn.regularization.L2Regularization.html">L2Regularization</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">SpikeCountRegularizer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.snn.regularization.MinActivityThresholdRegularizer.html">MinActivityThresholdRegularizer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.snn.regularization.winning_neuron_decoder.html">winning_neuron_decoder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.snn.regularization.top2diff_decoder.html">top2diff_decoder</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../api/pytorch_ext/synapse/index.html">talamo.snn.synapse</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/callbacks/index.html">talamo.callbacks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/encoders/index.html">talamo.encoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/decoders/index.html">talamo.decoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/device/index.html">talamo.device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/initializers/index.html">talamo.initializers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/quantization/index.html">talamo.quantization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/pipeline/index.html">talamo.pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/mapper/index.html">talamo.mapper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hardware/index.html">talamo.hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/training/index.html">talamo.training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utils/index.html">talamo.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/topologyzoo/index.html">talamo.topologyzoo</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api/index.html">Modules</a></li>
+          <li class="breadcrumb-item"><a href="../api/pytorch_ext/index.html">talamo.snn</a></li>
+          <li class="breadcrumb-item"><a href="../api/pytorch_ext/regularization.html">talamo.snn.regularization</a></li>
+      <li class="breadcrumb-item active">SpikeCountRegularizer</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/_generated/talamo.snn.regularization.SpikeCountRegularizer.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<section id="spikecountregularizer">
+<h1>SpikeCountRegularizer<a class="headerlink" href="#spikecountregularizer" title="Permalink to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="talamo.snn.regularization.SpikeCountRegularizer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">talamo.snn.regularization.</span></span><span class="sig-name descname"><span class="pre">SpikeCountRegularizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">all_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">std</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decoder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.snn.regularization.SpikeCountRegularizer" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="talamo.snn.regularization.Regularizer.html#talamo.snn.regularization.Regularizer" title="talamo.snn.regularization.regularize.Regularizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regularizer</span></code></a></p>
+<p>A kind of activity regularizer, that aims to penalize spike counts that are not in the vicinity of a
+prescribed spike count target.</p>
+<div class="math notranslate nohighlight">
+\[penalty = \alpha \cdot \frac{1}{N} \sum_{i=1}^{N} \left(1 - \frac{\exp(\mathcal{N}(\mu,
+\sigma).log\_prob(x_i))}{\exp(\mathcal{N}(\mu, \sigma).log\_prob(\mu))}\right)\]</div>
+<p>where:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\alpha\)</span> is a scaling factor.</p></li>
+<li><p><span class="math notranslate nohighlight">\(N\)</span> is the number of parameters.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x_i\)</span> is the decoded value of the i-th parameter.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mu\)</span> is the target value.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\sigma\)</span> is the standard deviation.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathcal{N}(\mu, \sigma)\)</span> is the normal distribution with mean <span class="math notranslate nohighlight">\(\mu\)</span> and standard
+deviation <span class="math notranslate nohighlight">\(\sigma\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\exp(\mathcal{N}(\mu, \sigma).log\_prob(x_i))\)</span> is the probability density function (PDF)
+of <span class="math notranslate nohighlight">\(x_i\)</span> under the normal distribution.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\exp(\mathcal{N}(\mu, \sigma).log\_prob(\mu))\)</span> is the PDF value at the target <span class="math notranslate nohighlight">\(\mu\)</span>.</p></li>
+</ul>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>all_params</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code></a>[<a class="reference internal" href="talamo.utils.ParameterReference.html#talamo.utils.ParameterReference" title="talamo.utils.misc.parameter_reference.ParameterReference"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterReference</span></code></a>]) – Parameters that should be regularized.</p></li>
+<li><p><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The mean value of the normal distribution, that is also the spike count target
+that needs to be achieved.</p></li>
+<li><p><strong>std</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The standard deviation of the normal distribution, that can be used to control the
+loss change during regularization. A bigger value would result in a slower decrease of the loss.</p></li>
+<li><p><strong>alpha</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Scaling factor for the loss.</p></li>
+<li><p><strong>decoder</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a>], <a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a>]]) – A callable that returns the count that should be regularized. There are two implemented types of
+decoders: <code class="docutils literal notranslate"><span class="pre">winning_neuron_decoder</span></code> and <code class="docutils literal notranslate"><span class="pre">top2diff_decoder</span></code>, but can also be a custom
+<code class="docutils literal notranslate"><span class="pre">Callable</span></code>. By default it will regularize the winning neuron spikes count.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">talamo.snn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">snn</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">talamo.snn.containers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Snn</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">talamo.pipeline.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">synapse_model</span> <span class="o">=</span> <span class="n">snn</span><span class="o">.</span><span class="n">synapse</span><span class="o">.</span><span class="n">t1</span><span class="o">.</span><span class="n">analog_synapse</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">neuron_model</span> <span class="o">=</span> <span class="n">snn</span><span class="o">.</span><span class="n">neuron</span><span class="o">.</span><span class="n">t1</span><span class="o">.</span><span class="n">analog_neuron</span><span class="p">()</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">snn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">snn</span><span class="o">.</span><span class="n">layer</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">synapse_model</span><span class="p">,</span> <span class="n">neuron_model</span><span class="p">),</span>
+<span class="gp">... </span>                       <span class="n">snn</span><span class="o">.</span><span class="n">layer</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">synapse_model</span><span class="p">,</span> <span class="n">neuron_model</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># Wrap model in a Pipeline</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pipe</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">([</span><span class="n">Snn</span><span class="p">(</span><span class="n">model</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># To get all existing parameters you can use pipe.list_all_torch_params()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># In this case we select the `output_spikes` from the output layer (index 1)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">reg_params</span> <span class="o">=</span> <span class="n">pipe</span><span class="o">.</span><span class="n">query_torch_params</span><span class="p">(</span><span class="s2">&quot;1.output_spikes&quot;</span><span class="p">)</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">regularizer</span> <span class="o">=</span> <span class="n">snn</span><span class="o">.</span><span class="n">regularization</span><span class="o">.</span><span class="n">SpikeCountRegularizer</span><span class="p">(</span><span class="n">all_params</span><span class="o">=</span><span class="n">reg_params</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fn</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">NLLLoss</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">loss</span> <span class="o">=</span> <span class="n">snn</span><span class="o">.</span><span class="n">loss</span><span class="o">.</span><span class="n">Loss</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="p">[</span><span class="n">regularizer</span><span class="p">])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="talamo.snn.regularization.L2Regularization.html" class="btn btn-neutral float-left" title="L2Regularization" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="talamo.snn.regularization.MinActivityThresholdRegularizer.html" class="btn btn-neutral float-right" title="MinActivityThresholdRegularizer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

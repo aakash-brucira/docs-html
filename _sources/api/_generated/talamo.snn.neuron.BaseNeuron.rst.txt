@@ -1,0 +1,8 @@
+﻿BaseNeuron
+============================
+
+.. currentmodule:: talamo.snn.neuron
+
+.. autoclass:: BaseNeuron
+    :show-inheritance:
+    :members:

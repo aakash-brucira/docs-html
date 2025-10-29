@@ -1,0 +1,51 @@
+.. _mapper_api:
+
+=============
+talamo.mapper
+=============
+
+Mapper is a module that compiles the user's Spiking Neural Network(SNN) model, by placing the neurons
+and synapses inside the network onto the optimal location of Innatera
+processor, and then generates a binary containing the mapped configuration of the network. This binary can be
+sent to either hardware or simulator target to run the network.
+
+The mapper module provides an interface to receive the analog characterization data of a specific chip, and with this information,
+it is able to generate the optimal mapping of the network for different chips.
+
+To be able to map a network onto hardware, the mapper has an internal representation of the hardware architecture, and it is configured
+by a high-level archtecture description file. By tweaking the architecture description, the mapper can be easily retargeted to a different
+processor architecture.
+
+
+
+Usage Example
+-------------
+
+This example shows how to use the API to create a mapper instance and map a network on to hardware. For most of the users, it is not
+necessary to directly invoke the low-level mapper API. The device class in :ref:`talamo.device` module will take
+care the usage of mapper. In order to create a mapper instance of :ref:`Mapper` class, user needs to specify the architecture code
+such as "C1". Subsequently, the network model should be converted to the mapper input model format, and then pass to
+the `map_network()` method.
+
+.. code-block:: python
+
+    from talamo.mapper import Mapper
+    from talamo.snn.utils.conversion_utils import convert_to_mapper_input_model_c1
+    from talamo.topologyzoo import Feedforward2Layer
+
+    model = Feedforward2Layer(input_size=64, output_size=10)
+    input_model, _ = convert_to_mapper_input_model_c1(model)
+
+    mapper = Mapper(arch_code="C1")
+    map_config = mapper.map_network(input_model)
+
+
+.. automodule:: talamo.mapper
+
+Classes
+-------
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    Mapper

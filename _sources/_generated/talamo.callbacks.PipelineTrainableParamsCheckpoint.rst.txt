@@ -1,0 +1,8 @@
+﻿PipelineTrainableParamsCheckpoint
+==================================================
+
+.. currentmodule:: talamo.callbacks
+
+.. autoclass:: PipelineTrainableParamsCheckpoint
+    :show-inheritance:
+    :members:

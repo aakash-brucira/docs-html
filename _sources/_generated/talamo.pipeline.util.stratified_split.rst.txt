@@ -1,0 +1,8 @@
+﻿stratified_split
+=====================================
+
+.. currentmodule:: talamo.pipeline.util
+
+.. autofunction:: stratified_split
+
+

@@ -1,0 +1,8 @@
+﻿EmbeddedKernelParam
+============================================
+
+.. currentmodule:: talamo.pipeline.embedded
+
+.. autoclass:: EmbeddedKernelParam
+    :show-inheritance:
+    :members:

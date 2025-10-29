@@ -1,0 +1,8 @@
+﻿DataConstraint
+=======================================
+
+.. currentmodule:: talamo.pipeline.embedded
+
+.. autoclass:: DataConstraint
+    :show-inheritance:
+    :members:

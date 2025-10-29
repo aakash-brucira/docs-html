@@ -1,0 +1,8 @@
+﻿digital_neuron
+===================================
+
+.. currentmodule:: talamo.snn.neuron.c1
+
+.. autofunction:: digital_neuron
+
+

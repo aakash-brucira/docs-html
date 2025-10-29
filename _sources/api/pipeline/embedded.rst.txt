@@ -1,0 +1,25 @@
+.. _pipeline_embedded:
+
+talamo.pipeline.embedded
+===========================
+
+.. automodule:: talamo.pipeline.embedded
+
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    DataConstraint
+    DenseDataConstraint
+
+    BufferData
+    DenseBufferData
+    SpikeEventBufferData
+    SpikeRasterBufferData
+
+    EmbeddedKernelInfo
+    EmbeddedKernelParam

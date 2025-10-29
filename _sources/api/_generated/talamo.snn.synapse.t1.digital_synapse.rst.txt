@@ -1,0 +1,8 @@
+﻿digital_synapse
+=====================================
+
+.. currentmodule:: talamo.snn.synapse.t1
+
+.. autofunction:: digital_synapse
+
+

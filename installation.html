@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="SNN Overview" href="overview/spiking_neural_networks.html" />
+    <link rel="prev" title="Introduction" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Introduction</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">Modules</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Installation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/installation.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<section id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Permalink to this heading"></a></h1>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Permalink to this heading"></a></h2>
+<section id="supported-linux-distributions">
+<h3>Supported Linux Distributions<a class="headerlink" href="#supported-linux-distributions" title="Permalink to this heading"></a></h3>
+<p>Currently, the Talamo SDK package is built and tested for the following Linux Distributions</p>
+<ul class="simple">
+<li><p>Ubuntu 20.04</p></li>
+<li><p>Ubuntu 22.04</p></li>
+<li><p>Debian 11</p></li>
+</ul>
+<p>Other Linux distributions e.g. Fedora, CentOS might also work if all the dependencies are met.</p>
+</section>
+<section id="supported-python-versions">
+<h3>Supported Python Versions<a class="headerlink" href="#supported-python-versions" title="Permalink to this heading"></a></h3>
+<p>Talamo SDK package is built and tested for the following Python versions:</p>
+<ul class="simple">
+<li><p>Python 3.8</p></li>
+<li><p>Python 3.9</p></li>
+<li><p>Python 3.10</p></li>
+<li><p>Python 3.11</p></li>
+<li><p>Python 3.12</p></li>
+</ul>
+<p>The use of a virtual environment is recommended either with <cite>virtualenv</cite> or anaconda.</p>
+</section>
+<section id="required-setup-for-pulsar-evk-igniscore-board-usage">
+<h3>Required setup for Pulsar EVK (IgnisCore) board usage<a class="headerlink" href="#required-setup-for-pulsar-evk-igniscore-board-usage" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>The libusb 1.0 library is used to communicate with the IgnisCore board</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>libusb-1.0-0
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>A <cite>udev</cite> configuration file is required to modify the USB device permissions. The following file should be written to <code class="docutils literal notranslate"><span class="pre">/etc/udev/rules.d/12-talamo-sdk.rules</span></code>:</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># /etc/udev/rules.d/12-talamo-sdk.rules</span>
+
+<span class="n">SUBSYSTEM</span><span class="o">==</span><span class="s2">&quot;usb&quot;</span><span class="p">,</span> <span class="n">ATTR</span><span class="p">{</span><span class="n">idVendor</span><span class="p">}</span><span class="o">==</span><span class="s2">&quot;0403&quot;</span><span class="p">,</span> <span class="n">ATTR</span><span class="p">{</span><span class="n">idProduct</span><span class="p">}</span><span class="o">==</span><span class="s2">&quot;6011&quot;</span><span class="p">,</span> <span class="n">GROUP</span><span class="o">=</span><span class="s2">&quot;plugdev&quot;</span><span class="p">,</span> <span class="n">MODE</span><span class="o">=</span><span class="s2">&quot;0664&quot;</span><span class="p">,</span> <span class="n">TAG</span><span class="o">+=</span><span class="s2">&quot;uaccess&quot;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Once the file is written, the <cite>udev</cite> daemon must be instructed to refresh its rules</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>udevadm<span class="w"> </span>control<span class="w"> </span>--reload-rules
+sudo<span class="w"> </span>udevadm<span class="w"> </span>trigger
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Users of the IgnisCore board must be added to both the <cite>plugdev</cite> and <cite>dialout</cite> groups:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>adduser<span class="w"> </span><span class="nv">$USER</span><span class="w"> </span>plugdev
+sudo<span class="w"> </span>adduser<span class="w"> </span><span class="nv">$USER</span><span class="w"> </span>dialout
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the group membership of the current logged in user is modified then that user must log out and back in again before attempting to use the Talamo SDK package.</p>
+</div>
+</section>
+</section>
+<section id="install-the-package">
+<h2>Install the Package<a class="headerlink" href="#install-the-package" title="Permalink to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Create a new virtual environment with a selected Python version (using Python 3.10 as example)</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>virtualenv
+virtualenv<span class="w"> </span>-p<span class="w"> </span>python3.10<span class="w"> </span>myenv
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Activate the virtual environment</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>myenv/bin/activate
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>Install the Talamo SDK package</p></li>
+</ol>
+<pre class="literal-block">pip install talamo-3.0.1-cp310-cp310-linux_x86_64.whl</pre>
+<ol class="arabic simple" start="4">
+<li><p>Install the snp_interface dependency (only required for IgnisCore board usage)</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip3</span> <span class="n">install</span> <span class="n">snp_interface</span><span class="o">-|</span><span class="n">snp_interface_release</span><span class="o">|-</span><span class="n">py3</span><span class="o">-</span><span class="n">none</span><span class="o">-</span><span class="nb">any</span><span class="o">.</span><span class="n">whl</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="5">
+<li><p>Install the sensortools dependency (only required to read data from sensors)</p></li>
+</ol>
+<pre class="literal-block">pip3 install sensortools-0.1.0-py3-none-any.whl</pre>
+</section>
+<section id="verify-the-installation">
+<h2>Verify the Installation<a class="headerlink" href="#verify-the-installation" title="Permalink to this heading"></a></h2>
+<p>To make sure the Talamo SDK package has been installed correctly, run this command</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import talamo; print(talamo.__version__)&quot;</span>
+</pre></div>
+</div>
+<p>It should return the version number if the Talamo SDK package has been installed correctly.</p>
+</section>
+<section id="connect-the-igniscore-board">
+<h2>Connect the IgnisCore Board<a class="headerlink" href="#connect-the-igniscore-board" title="Permalink to this heading"></a></h2>
+<p>Before deploying to the IgnisCore using the Talamo SDK, the board must be
+connected to the PC using a USB-C cable. Contact with components and
+connectors should be limited when handling the board.</p>
+<p>Either a USB2 or USB3 port can be used, and it is recommended that the Igniscore
+board is connected directly to the PC rather than via a USB hub.</p>
+<p>When connected, the power indicator LEDs will be lit as shown below. Once the
+Talamo SDK package is communicating with the board, the USB activity LED will
+also flash.</p>
+<img alt="_images/igniscore_board-leds.png" class="align-center" src="_images/igniscore_board-leds.png" />
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Introduction" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="overview/spiking_neural_networks.html" class="btn btn-neutral float-right" title="SNN Overview" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

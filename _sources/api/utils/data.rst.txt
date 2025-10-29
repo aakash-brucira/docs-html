@@ -1,0 +1,26 @@
+.. _utils_data:
+
+talamo.utils.data
+==========================
+
+.. automodule:: talamo.utils.data
+
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    Dataset
+    DenseDataset
+    SparseDataset
+    MultiDataset
+
+    SpikeDataset
+    SpikeRasterDataset
+    SpikeEventDataset
+    SpikeDataLoader
+
+    MultiDataset

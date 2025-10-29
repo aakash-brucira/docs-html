@@ -1,0 +1,38 @@
+.. _pytorch_snn:
+
+==========
+talamo.snn
+==========
+
+.. toctree::
+   :maxdepth: 3
+   :hidden:
+
+   container
+   gradient
+   layer
+   loss
+   module
+   neuron/index
+   regularization
+   synapse/index
+
+This module provides all the required interfaces for user to create a spiking neuron network(SNN). The implementation is based on PyTorch
+framework with additional SNN features. It has the following submodules and methods:
+
+Modules
+-------
+=========================    =============================
+Module name                  Description
+=========================    =============================
+:ref:`api_containers`        Customized container for SNN
+:ref:`api_gradient`          Gradient approximations for spikes
+:ref:`api_layer`             Various spiking layers
+:ref:`api_loss`              Class of custom loss functions
+:ref:`api_module`            Customized module for SNN
+:ref:`api_neuron`            Neuron model library
+:ref:`api_regularization`    Regularization for network parameters
+:ref:`api_synapse`           Synapse model library
+=========================    =============================
+
+.. automodule:: talamo.snn

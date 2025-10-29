@@ -1,0 +1,8 @@
+﻿T1DigitalHardware
+=================================
+
+.. currentmodule:: talamo.hardware
+
+.. autoclass:: T1DigitalHardware
+    :show-inheritance:
+    :members:

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quickstart &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Tutorials" href="tutorials/index.html" />
+    <link rel="prev" title="SNN Overview" href="overview/spiking_neural_networks.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">Modules</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Quickstart</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/quickstart.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<section id="quickstart">
+<span id="id1"></span><h1>Quickstart<a class="headerlink" href="#quickstart" title="Permalink to this heading"></a></h1>
+<p>In this short tutorial you will use Pytorch and Talamo to achieve the following tasks:</p>
+<ul class="simple">
+<li><p>Load the MNIST dataset</p></li>
+<li><p>Build a spiking neural network model for image classification</p></li>
+<li><p>Train &amp; evaluate the spiking neural network</p></li>
+</ul>
+<p>First we will define each processing stage independently, then we will show how to integrate all the individual
+stages in to an application pipeline, and explain how to train and evaluate the complete pipeline.</p>
+<p>A complete embedded application often involves more processing than a single neural network. Innatera’s C1 chip is a complete SoC
+with a RISCV processor and multiple hardware accelerators. It enables the user to build and run an end-to-end application pipeline
+comprising multiple processing stages, with SNN being one of them. The pipeline API inside Talamo SDK is specifically designed for this
+purpose. A pipeline facilitates the easy concatenation of individual stages, allowing user to develop and test the complete application
+easily instead of individual stages. It is also plausible that multiple stages in the pipeline have trainable parameters. The pipeline
+will enable user to train all the stages collectively. Furthermore, it provides more customization options for the training process.</p>
+<p>The example on this page can be downloaded here <a class="reference download internal" download="" href="_downloads/eb6f0a02724eb70b93555a5122d137e0/mnist_pipeline.py"><code class="xref download docutils literal notranslate"><span class="pre">MNIST</span> <span class="pre">pipeline</span> <span class="pre">example</span></code></a>
+For a deeper dive into Talamo’s API and Spiking Neural Networks in general, have a look at the <a class="reference internal" href="tutorials/index.html#tutorials"><span class="std std-ref">Tutorials</span></a>.</p>
+<section id="setting-up-talamo-and-pytorch">
+<h2>Setting up Talamo and Pytorch<a class="headerlink" href="#setting-up-talamo-and-pytorch" title="Permalink to this heading"></a></h2>
+<p>Start by importing Talamo and Pytorch into your program.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">talamo</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">talamo.topologyzoo</span><span class="w"> </span><span class="kn">import</span> <span class="n">Feedforward2Layer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">talamo.snn.containers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Snn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">talamo.pipeline.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span><span class="p">,</span> <span class="n">PreprocessingStep</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">talamo.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParameterType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">talamo.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span><span class="p">,</span> <span class="n">DenseDataset</span>
+</pre></div>
+</div>
+<p>We can also fix the random seed for reproducibility.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">seed</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Pytorch has multiple libraries with domain-specific datasets. Here we use the <a class="reference external" href="http://yann.lecun.com/exdb/mnist/">MNIST</a> dataset from <a class="reference external" href="https://pytorch.org/vision/stable/index.html">TorchVision</a>, which consists of 28x28 grayscale images of
+handwritten digits. We will subsample the data to be able to feed it to a small network.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">train_data</span> <span class="o">=</span> <span class="n">torchvision</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">MNIST</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="s2">&quot;dataset&quot;</span><span class="p">,</span> <span class="n">train</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">download</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">train_labels</span> <span class="o">=</span> <span class="n">train_data</span><span class="o">.</span><span class="n">targets</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+<span class="n">train_dataset</span> <span class="o">=</span> <span class="n">DenseDataset</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">train_data</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">labels</span><span class="o">=</span><span class="n">train_labels</span><span class="p">)</span>
+
+<span class="n">test_data</span> <span class="o">=</span> <span class="n">torchvision</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">MNIST</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="s2">&quot;dataset&quot;</span><span class="p">,</span> <span class="n">train</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">download</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">test_labels</span> <span class="o">=</span> <span class="n">test_data</span><span class="o">.</span><span class="n">targets</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+<span class="n">test_dataset</span> <span class="o">=</span> <span class="n">DenseDataset</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">test_data</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">labels</span><span class="o">=</span><span class="n">test_labels</span><span class="p">)</span>
+
+<span class="c1"># Define the subsampling as a preprocessing step</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Subsample</span><span class="p">(</span><span class="n">PreprocessingStep</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_data</span><span class="p">:</span> <span class="n">Dataset</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DenseDataset</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">input_data</span><span class="o">.</span><span class="n">data_as_numpy</span><span class="p">()</span>
+
+        <span class="c1"># Cutout border of images</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="c1"># Subsampling of MNIST</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">5</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="p">[:,</span> <span class="n">idx</span><span class="p">]</span>
+
+        <span class="k">return</span> <span class="n">DenseDataset</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">input_data</span><span class="o">.</span><span class="n">ids</span><span class="p">(),</span> <span class="n">input_data</span><span class="o">.</span><span class="n">labels</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+<section id="build-a-spiking-neural-network-model-and-the-pipeline">
+<h2>Build a Spiking Neural Network model and the pipeline<a class="headerlink" href="#build-a-spiking-neural-network-model-and-the-pipeline" title="Permalink to this heading"></a></h2>
+<p>The model definition in Talamo typically starts with defining the neuron and synapse model which will be used in the network model. In this example we’ll use
+the <a class="reference internal" href="api/_generated/talamo.snn.neuron.t1.digital_neuron.html#digital-neuron"><span class="std std-ref">digital_neuron</span></a> and the <a class="reference internal" href="api/_generated/talamo.snn.synapse.t1.digital_synapse.html#digital-synapse"><span class="std std-ref">digital_synapse</span></a> as the neuron and synapse types, respectively. They are the models that are compatible to the hardware
+implementation.
+We also pass <a class="reference internal" href="_generated/talamo.snn.gradient.fast_sigmoid_surrogate_gradient_descent.html#fast-sigmoid-surrogate-gradient-descent"><span class="std std-ref">fast_sigmoid_surrogate_gradient_descent</span></a> to the neuron, which is the gradient model used for the spike, during backpropagation. Then
+we will choose a simple two layer feedforward network topology from the <a class="reference internal" href="api/topologyzoo/index.html#topology-zoo"><span class="std std-ref">topology zoo</span></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gradient_func</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">gradient</span><span class="o">.</span><span class="n">fast_sigmoid_surrogate_gradient_descent</span><span class="p">()</span>
+<span class="n">neuron_model</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">neuron</span><span class="o">.</span><span class="n">c1</span><span class="o">.</span><span class="n">digital_neuron</span><span class="p">(</span><span class="n">spike_gradient</span><span class="o">=</span><span class="n">gradient_func</span><span class="p">)</span>
+<span class="n">synapse_model</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">synapse</span><span class="o">.</span><span class="n">c1</span><span class="o">.</span><span class="n">digital_synapse</span><span class="p">()</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">Feedforward2Layer</span><span class="p">(</span><span class="n">input_size</span><span class="o">=</span><span class="mi">116</span><span class="p">,</span> <span class="n">output_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">neuron</span><span class="o">=</span><span class="n">neuron_model</span><span class="p">,</span> <span class="n">synapse</span><span class="o">=</span><span class="n">synapse_model</span><span class="p">,</span> <span class="n">autoresolve</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Recall that the MNIST dataset contains grayscale images. However, SNN expects to receive spikes as input, so we need to convert the values
+in the MNIST image into a sequence of input spikes to the network. This conversion process is typically called encoding. Here we use the <a class="reference internal" href="_generated/talamo.encoders.t1.PeriodicRateEncoder.html#periodicrateencoder"><span class="std std-ref">PeriodicRateEncoder</span></a>,
+which encodes each pixel value into a series of spikes. The rate of these spikes depends on the corresponding
+pixel value. The output of the network is again a sequence of spikes from neurons. In order to predict the class label of a data sample, we need to
+convert the spike sequence back to values through decoding process. Here we’ll use the <a class="reference internal" href="_generated/talamo.decoders.MaxRateDecoder.html#maxratedecoder"><span class="std std-ref">MaxRateDecoder</span></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">encoder</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">encoders</span><span class="o">.</span><span class="n">c1</span><span class="o">.</span><span class="n">PeriodicRateEncoder</span><span class="p">(</span>
+    <span class="n">f_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">f_max</span><span class="o">=</span><span class="mf">2e05</span><span class="p">,</span> <span class="n">data_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">data_max</span><span class="o">=</span><span class="mi">255</span><span class="p">,</span> <span class="n">t_max</span><span class="o">=</span><span class="mf">100e-06</span><span class="p">)</span>
+<span class="n">decoder</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">decoders</span><span class="o">.</span><span class="n">MaxRateDecoder</span><span class="p">()</span>
+<span class="n">snn_step</span> <span class="o">=</span> <span class="n">Snn</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Now we can concatenate all the individual steps to create a pipeline.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pipe</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">([</span><span class="n">Subsample</span><span class="p">(),</span> <span class="n">encoder</span><span class="p">,</span> <span class="n">snn_step</span><span class="p">,</span> <span class="n">decoder</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+<section id="train-your-pipeline">
+<h2>Train your pipeline<a class="headerlink" href="#train-your-pipeline" title="Permalink to this heading"></a></h2>
+<p>Before the pipeline can be trained, we need to define an <a class="reference external" href="https://pytorch.org/docs/stable/optim.html">optimizer</a> and loss function.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># get all the parameters in the pipeline, in this case, only the SNN model</span>
+<span class="c1"># has parameter, so it is also possible to use `torch_params = model.parameters()`</span>
+<span class="n">torch_params</span> <span class="o">=</span> <span class="n">pipe</span><span class="o">.</span><span class="n">query_torch_params</span><span class="p">(</span><span class="s2">&quot;*&quot;</span><span class="p">,</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">PARAMETER</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+<span class="c1"># we also define a quantizer for the weights of the SNN model</span>
+<span class="n">weight_quantizer</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">quantization</span><span class="o">.</span><span class="n">RoundAndClamp</span><span class="p">(</span><span class="n">all_params</span><span class="o">=</span><span class="n">torch_params</span><span class="p">,</span>
+                                                     <span class="n">lower_limit</span><span class="o">=-</span><span class="mi">128</span><span class="p">,</span>
+                                                     <span class="n">upper_limit</span><span class="o">=</span><span class="mi">127</span><span class="p">,</span>
+                                                     <span class="n">add_remainder</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adamax</span><span class="p">(</span><span class="n">params</span><span class="o">=</span><span class="n">torch_params</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">betas</span><span class="o">=</span><span class="p">(</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">))</span>
+<span class="n">loss_fn</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">NLLLoss</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Talamo supports to train the pipeline on either CPU or GPU. To select the target device, we can add the following code.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">&quot;cuda:0&quot;</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">&quot;cpu&quot;</span><span class="p">)</span>
+<span class="n">pipe</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Now we have everything ready to train the pipeline. Using <a class="reference internal" href="_generated/talamo.pipeline.elements.Pipeline.html#talamo.pipeline.elements.Pipeline.fit" title="talamo.pipeline.elements.Pipeline.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">talamo.pipeline.elements.Pipeline.fit()</span></code></a> the model weights will automatically be
+adjusted to minimize the loss.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pipe</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span>
+    <span class="n">dataset</span><span class="o">=</span><span class="n">train_dataset</span><span class="p">,</span>
+    <span class="n">dataloader_args</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;batch_size&quot;</span><span class="p">:</span> <span class="mi">128</span><span class="p">,</span> <span class="s2">&quot;shuffle&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+    <span class="n">epochs</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+    <span class="n">optimizer</span><span class="o">=</span><span class="n">optimizer</span><span class="p">,</span>
+    <span class="n">loss_function</span><span class="o">=</span><span class="n">loss_fn</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="evaluate-your-pipeline">
+<h2>Evaluate your pipeline<a class="headerlink" href="#evaluate-your-pipeline" title="Permalink to this heading"></a></h2>
+<p>Now that the training has finished we can check the pipeline’s performance with the <a class="reference internal" href="_generated/talamo.pipeline.elements.Pipeline.html#talamo.pipeline.elements.Pipeline.evaluate" title="talamo.pipeline.elements.Pipeline.evaluate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">talamo.pipeline.elements.Pipeline.evaluate()</span></code></a> function.
+Here we check the final accuracy in software and also in our chip.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Evaluate the pipeline in pytorch</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;evaluate in pytorch&quot;</span><span class="p">)</span>
+<span class="n">pipe</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">test_dataset</span><span class="p">)</span>
+
+<span class="c1"># Apply post-training quantization</span>
+<span class="n">pipe</span><span class="o">.</span><span class="n">quantize</span><span class="p">(</span><span class="n">quantizers</span><span class="o">=</span><span class="p">[</span><span class="n">weight_quantizer</span><span class="p">])</span>
+
+<span class="c1"># Evaluate the pipeline in hardware</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;evaluate in hardware&quot;</span><span class="p">)</span>
+<span class="c1"># create the hardware device object</span>
+<span class="n">soc</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">c1</span><span class="o">.</span><span class="n">Soc</span><span class="p">()</span>
+<span class="c1"># move the SNN step to hardware for execution</span>
+<span class="n">snn_step</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">soc</span><span class="p">)</span>
+<span class="n">hw_eval_rec</span> <span class="o">=</span> <span class="n">pipe</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="n">test_dataset</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="conclusion">
+<h2>Conclusion<a class="headerlink" href="#conclusion" title="Permalink to this heading"></a></h2>
+<p>You’ve reached the end of this quickstart tutorial! For more examples on how to use Talamo go to <a class="reference internal" href="tutorials/index.html#tutorials"><span class="std std-ref">Tutorials</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="overview/spiking_neural_networks.html" class="btn btn-neutral float-left" title="SNN Overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tutorials/index.html" class="btn btn-neutral float-right" title="Tutorials" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+﻿RandomInitializer
+=====================================
+
+.. currentmodule:: talamo.initializers
+
+.. autoclass:: RandomInitializer
+    :show-inheritance:
+    :members:

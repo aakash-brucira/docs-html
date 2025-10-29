@@ -1,0 +1,8 @@
+﻿BaseIFEncoder
+=============================
+
+.. currentmodule:: talamo.encoders
+
+.. autoclass:: BaseIFEncoder
+    :show-inheritance:
+    :members:

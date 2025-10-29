@@ -1,0 +1,26 @@
+.. _neuron_c1:
+
+talamo.snn.neuron.c1
+===========================
+
+.. automodule:: talamo.snn.neuron.c1
+
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    AnalogNeuron
+    DigitalNeuron
+
+Methods
+-------
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    analog_neuron
+    digital_neuron

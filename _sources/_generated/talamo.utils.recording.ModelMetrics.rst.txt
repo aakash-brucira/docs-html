@@ -1,0 +1,8 @@
+﻿ModelMetrics
+===================================
+
+.. currentmodule:: talamo.utils.recording
+
+.. autoclass:: ModelMetrics
+    :show-inheritance:
+    :members:

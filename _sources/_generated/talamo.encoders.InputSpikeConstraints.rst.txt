@@ -1,0 +1,8 @@
+﻿InputSpikeConstraints
+=====================================
+
+.. currentmodule:: talamo.encoders
+
+.. autoclass:: InputSpikeConstraints
+    :show-inheritance:
+    :members:

@@ -1,0 +1,15 @@
+.. _api_quantization:
+
+talamo.quantization
+=======================
+.. automodule:: talamo.quantization
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    Quantizer
+    RoundAndClamp

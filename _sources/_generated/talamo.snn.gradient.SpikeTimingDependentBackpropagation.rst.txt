@@ -1,0 +1,8 @@
+﻿SpikeTimingDependentBackpropagation
+=======================================================
+
+.. currentmodule:: talamo.snn.gradient
+
+.. autoclass:: SpikeTimingDependentBackpropagation
+    :show-inheritance:
+    :members:

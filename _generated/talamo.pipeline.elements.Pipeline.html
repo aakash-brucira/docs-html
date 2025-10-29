@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pipeline &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PreprocessingStep" href="talamo.pipeline.elements.PreprocessingStep.html" />
+    <link rel="prev" title="PipelineStep" href="talamo.pipeline.elements.PipelineStep.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api/index.html">Modules</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../api/pytorch_ext/index.html">talamo.snn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/callbacks/index.html">talamo.callbacks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/encoders/index.html">talamo.encoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/decoders/index.html">talamo.decoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/device/index.html">talamo.device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/initializers/index.html">talamo.initializers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/quantization/index.html">talamo.quantization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../api/pipeline/index.html">talamo.pipeline</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../api/pipeline/elements.html">talamo.pipeline.elements</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.PipelineStep.html">PipelineStep</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.PreprocessingStep.html">PreprocessingStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.EncoderStep.html">EncoderStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.NetworkStep.html">NetworkStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.DecoderStep.html">DecoderStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.PostprocessingStep.html">PostprocessingStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Backpropagatable.html">Backpropagatable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.BackpropTrainable.html">BackpropTrainable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.PipelineStepSequence.html">PipelineStepSequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Parallel.html">Parallel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Branch.html">Branch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.DiscardData.html">DiscardData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.PassThrough.html">PassThrough</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Cnn.html">Cnn</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.MFCC.html">MFCC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Merge.html">Merge</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Display.html">Display</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.HostInput.html">HostInput</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.HostOutput.html">HostOutput</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../api/pipeline/util.html">talamo.pipeline.util</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/pipeline/embedded.html">talamo.pipeline.embedded</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/mapper/index.html">talamo.mapper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hardware/index.html">talamo.hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/training/index.html">talamo.training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utils/index.html">talamo.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/topologyzoo/index.html">talamo.topologyzoo</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api/index.html">Modules</a></li>
+          <li class="breadcrumb-item"><a href="../api/pipeline/index.html">talamo.pipeline</a></li>
+          <li class="breadcrumb-item"><a href="../api/pipeline/elements.html">talamo.pipeline.elements</a></li>
+      <li class="breadcrumb-item active">Pipeline</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/_generated/talamo.pipeline.elements.Pipeline.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<section id="pipeline">
+<h1>Pipeline<a class="headerlink" href="#pipeline" title="Permalink to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">talamo.pipeline.elements.</span></span><span class="sig-name descname"><span class="pre">Pipeline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trainable_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">custom_kernel_dirs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Defines a pipeline, which is a sequence of processing steps through which data can be passed.</p>
+<p>Creates a pipeline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>steps</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference internal" href="talamo.pipeline.elements.PipelineStepSequence.html#talamo.pipeline.elements.PipelineStepSequence" title="talamo.pipeline.elements.steps.pipeline_step_sequence.PipelineStepSequence"><code class="xref py py-class docutils literal notranslate"><span class="pre">PipelineStepSequence</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="talamo.pipeline.elements.PipelineStep.html#talamo.pipeline.elements.PipelineStep" title="talamo.pipeline.elements.steps.pipeline_step.PipelineStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">PipelineStep</span></code></a>], <a class="reference internal" href="talamo.pipeline.elements.PipelineStep.html#talamo.pipeline.elements.PipelineStep" title="talamo.pipeline.elements.steps.pipeline_step.PipelineStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">PipelineStep</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]) – The steps to add to the pipeline. Creates an empty pipeline in case None is provided as argument.
+Defaults to None.</p></li>
+<li><p><strong>trainable_params</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference internal" href="talamo.utils.TrainableParamDict.html#talamo.utils.TrainableParamDict" title="talamo.utils.trainable_param_dict.TrainableParamDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">TrainableParamDict</span></code></a>]) – Parameters that should be used while executing the pipeline. This can be a prior trained
+checkpoint. In case <code class="docutils literal notranslate"><span class="pre">None</span></code> is provided, a new empty dictionary will be created.</p></li>
+<li><p><strong>custom_kernel_dirs</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>]]]) – Directories that contain custom kernel implementations. Can also be added by calling:
+<code class="docutils literal notranslate"><span class="pre">pipe.register_custom_kernels(...)</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>A pipeline without any steps is created as follows:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pipe</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">steps</span><span class="o">=</span><span class="p">[])</span>
+</pre></div>
+</div>
+<p>In case steps in the pipeline have been trained (such as an SNN), the trained parameters can be stored in a
+checkpoint:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pipe</span><span class="o">.</span><span class="n">trainable_params</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;path_to_checkpoint.json&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A pipeline can be initialized with a checkpoint like this:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pipe</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">steps</span><span class="o">=</span><span class="p">[],</span> <span class="n">trainable_params</span><span class="o">=</span><span class="n">TrainableParamDict</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;path_to_checkpoint.json&quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Alternatively, parameters can be loaded into an existing pipeline:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pipe</span><span class="o">.</span><span class="n">trainable_params</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;path_to_checkpoint.json&quot;</span><span class="p">)</span>  
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">test_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">embedded_application_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probe_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recorder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.__call__" title="Permalink to this definition"></a></dt>
+<dd><p>Passes the data through the full pipeline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>test_data</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference internal" href="talamo.utils.data.Dataset.html#talamo.utils.data.Dataset" title="talamo.utils.data.dataset.Dataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">CustomDatasetProtocol</span></code>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[PIPELINE_INPUT_TYPE], <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]) – Optional test dataset.</p></li>
+<li><p><strong>train_data</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference internal" href="talamo.utils.data.Dataset.html#talamo.utils.data.Dataset" title="talamo.utils.data.dataset.Dataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">CustomDatasetProtocol</span></code>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[PIPELINE_INPUT_TYPE], <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]) – Optional train dataset. Note: this will not train any steps (such as SNNs) that require training
+with backpropagation.</p></li>
+<li><p><strong>embedded_application_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]) – Optional. In case an embedded application that has been generated in a specific
+directory should be used, specify the path to the directory with this argument. When an embedded
+application path is specified, the pipeline must have been moved to soc using the <code class="docutils literal notranslate"><span class="pre">pipe.to()</span></code>
+function. The app is assumed to have been compiled before calling this function. In case the app fails
+to run, an attempt is made to compile and re-execute it.</p></li>
+<li><p><strong>probe_dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]) – The path to the directory where to record the output of all (intermediate) steps in the pipeline
+that are configured with <code class="docutils literal notranslate"><span class="pre">probe()</span></code>. When set to <code class="docutils literal notranslate"><span class="pre">None</span></code>, the output will not be stored to disk.</p></li>
+<li><p><strong>recorder</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference internal" href="talamo.utils.recording.Recorder.html#talamo.utils.recording.Recorder" title="talamo.utils.recording.recorder.Recorder"><code class="xref py py-class docutils literal notranslate"><span class="pre">Recorder</span></code></a>]) – A recorder object to record metrics data and other SNN activity.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference internal" href="talamo.utils.data.Dataset.html#talamo.utils.data.Dataset" title="talamo.utils.data.dataset.Dataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">CustomDatasetProtocol</span></code>, <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference internal" href="talamo.utils.data.Dataset.html#talamo.utils.data.Dataset" title="talamo.utils.data.dataset.Dataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">CustomDatasetProtocol</span></code>, <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>], <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference internal" href="talamo.utils.data.Dataset.html#talamo.utils.data.Dataset" title="talamo.utils.data.dataset.Dataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">CustomDatasetProtocol</span></code>, <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]]]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The resulting output of the pipeline.</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">talamo.pipeline.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span><span class="p">,</span> <span class="n">PipelineStep</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">talamo.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span><span class="p">,</span> <span class="n">DenseDataset</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">Multiply</span><span class="p">(</span><span class="n">PipelineStep</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">factor</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">factor</span> <span class="o">=</span> <span class="n">factor</span>
+<span class="gp">...</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Dataset</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dataset</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="k">return</span> <span class="n">DenseDataset</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">factor</span> <span class="o">*</span> <span class="n">data</span><span class="o">.</span><span class="n">data_as_numpy</span><span class="p">(),</span> <span class="n">data</span><span class="o">.</span><span class="n">ids</span><span class="p">())</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">step_a</span> <span class="o">=</span> <span class="n">Multiply</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">step_b</span> <span class="o">=</span> <span class="n">Multiply</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pipe</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">()</span> <span class="o">&gt;&gt;</span> <span class="n">step_a</span> <span class="o">&gt;&gt;</span> <span class="n">step_b</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dataset</span> <span class="o">=</span> <span class="n">DenseDataset</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ids</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Pass some data through the pipeline:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">pipe</span><span class="p">(</span><span class="n">train_data</span><span class="o">=</span><span class="n">dataset</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="o">.</span><span class="n">data_by_id</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>  
+<span class="go">array([ 0, 60, 120])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.__rshift__">
+<span class="sig-name descname"><span class="pre">__rshift__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">next_processing_step</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.__rshift__" title="Permalink to this definition"></a></dt>
+<dd><p>Appends the given pipeline step at the end of this pipeline.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This pipeline is mutated.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>next_processing_step</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference internal" href="talamo.pipeline.elements.PipelineStep.html#talamo.pipeline.elements.PipelineStep" title="talamo.pipeline.elements.steps.pipeline_step.PipelineStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">PipelineStep</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="talamo.pipeline.elements.PipelineStep.html#talamo.pipeline.elements.PipelineStep" title="talamo.pipeline.elements.steps.pipeline_step.PipelineStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">PipelineStep</span></code></a>]]) – The processing step to add to this pipeline. When the argument is of type
+<cite>list[PipelineStep]</cite>, it is interpreted as a <cite>Parallel</cite> step.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#talamo.pipeline.elements.Pipeline" title="talamo.pipeline.elements.pipeline.Pipeline"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pipeline</span></code></a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This pipeline, with the given step added.</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">talamo.pipeline.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span><span class="p">,</span> <span class="n">PipelineStep</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">talamo.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">SamplePipelineStep</span><span class="p">(</span><span class="n">PipelineStep</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_data</span><span class="p">:</span> <span class="n">Dataset</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dataset</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="k">return</span> <span class="n">input_data</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">step_a</span> <span class="o">=</span> <span class="n">SamplePipelineStep</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">step_b</span> <span class="o">=</span> <span class="n">SamplePipelineStep</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>A pipeline can be constructed that first applies step A to the data and after that applies step B</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pipe</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">()</span> <span class="o">&gt;&gt;</span> <span class="n">step_a</span> <span class="o">&gt;&gt;</span> <span class="n">step_b</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.accept">
+<span class="sig-name descname"><span class="pre">accept</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">visitor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.accept" title="Permalink to this definition"></a></dt>
+<dd><p>This method is similar to the <cite>accept</cite> method of the visitor design pattern.</p>
+<p>The given callable <cite>visitor</cite> is called for every step in this pipeline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>visitor</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference internal" href="talamo.pipeline.elements.PipelineStep.html#talamo.pipeline.elements.PipelineStep" title="talamo.pipeline.elements.steps.pipeline_step.PipelineStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">PipelineStep</span></code></a>], <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]) – The visitor to call for all pipeline steps.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.build_embedded_application">
+<span class="sig-name descname"><span class="pre">build_embedded_application</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.build_embedded_application" title="Permalink to this definition"></a></dt>
+<dd><p>Build the embedded application.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>app_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>]) – The path where the application was generated using the <cite>Pipeline.generate_embedded_application</cite>
+function.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.cpu_context">
+<span class="sig-name descname"><span class="pre">cpu_context</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.cpu_context" title="Permalink to this definition"></a></dt>
+<dd><p>Retrieves a context manager that can be used to execute the pipeline on CPU.</p>
+<p>When the context is exited, the pipeline will be moved back to the original device.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/contextlib.html#contextlib.AbstractContextManager" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractContextManager</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A context manager.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.deploy">
+<span class="sig-name descname"><span class="pre">deploy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">embedded_application_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_host_output</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.deploy" title="Permalink to this definition"></a></dt>
+<dd><p>Create an object used to boot the embedded application and interact with the board and receive data from it.
+:type embedded_application_path: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]
+:param embedded_application_path: In case an embedded application that has been generated in a specific</p>
+<blockquote>
+<div><p>directory should be used, specify the path to the directory with this argument.</p>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>exclude_host_output</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>) – When set to <code class="docutils literal notranslate"><span class="pre">True</span></code>, the generated application will not contain a HostOutput step.</p></li>
+<li><p><strong>embedded_application_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.13)"><em>Path</em></a><em> | </em><em>None</em>) – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">EmbeddedAppManager</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.evaluate">
+<span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DecoderStep</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">callbacks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recorder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tag</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">embedded_application_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probe_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.evaluate" title="Permalink to this definition"></a></dt>
+<dd><p>Evaluate the performance of a pipeline on the supplied dataset.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dataset</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference internal" href="talamo.utils.data.Dataset.html#talamo.utils.data.Dataset" title="talamo.utils.data.dataset.Dataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">CustomDatasetProtocol</span></code>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[PIPELINE_INPUT_TYPE]]) – Data to be used for evaluation of the model.</p></li>
+<li><p><strong>output_step</strong> (<a class="reference internal" href="talamo.pipeline.elements.PipelineStep.html#talamo.pipeline.elements.PipelineStep" title="talamo.pipeline.elements.steps.pipeline_step.PipelineStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">PipelineStep</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/functions.html#type" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">type</span></code></a>) – The step of the network that produces the output predictions.</p></li>
+<li><p><strong>callbacks</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Callback</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">CallbackList</span></code>, <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]) – List of <code class="docutils literal notranslate"><span class="pre">Callback</span></code> or <code class="docutils literal notranslate"><span class="pre">CallbacksList</span></code> that will be used during evaluation.</p></li>
+<li><p><strong>recorder</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference internal" href="talamo.utils.recording.Recorder.html#talamo.utils.recording.Recorder" title="talamo.utils.recording.recorder.Recorder"><code class="xref py py-class docutils literal notranslate"><span class="pre">Recorder</span></code></a>]) – A recorder object to record metrics data and other SNN activity. By default, loss and accuracy
+will always be recorded even when recorder is <cite>None</cite>.</p></li>
+<li><p><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – The verbosity of the logging: 0 = silent, 1 = print accuracy, 2 = also print progress bar,
+3 = also print confusion matrix and metrics table.</p></li>
+<li><p><strong>tag</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]) – A tag to give the recording done by <code class="docutils literal notranslate"><span class="pre">talamo.callbacks.Tensorboard</span></code> a unique label.</p></li>
+<li><p><strong>batch_size</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Batch size for evaluation data. Defaults to <code class="docutils literal notranslate"><span class="pre">64</span></code>.</p></li>
+<li><p><strong>embedded_application_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]) – Optional. In case an embedded application that has been generated in a specific
+directory should be used, specify the path to the directory with this argument. When an embedded
+application path is specified, the pipeline must have been moved to soc using the <code class="docutils literal notranslate"><span class="pre">pipe.to()</span></code>
+function. The app is assumed to have been compiled before calling this function. In case the app fails
+to run, an attempt is made to compile and re-execute it. Note: when this parameter is provided, the
+generated application must return class predictions. A pipeline with postprocessing is not supported!</p></li>
+<li><p><strong>probe_dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]) – The path to the directory where to record the output of all (intermediate) steps in the pipeline
+that are configured with <code class="docutils literal notranslate"><span class="pre">probe()</span></code>. When set to <code class="docutils literal notranslate"><span class="pre">None</span></code>, the output will not be stored to disk.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A <code class="docutils literal notranslate"><span class="pre">Recorder</span></code> object that records loss, performance metrics and SNN activity per epoch. The
+<code class="docutils literal notranslate"><span class="pre">Recorder.data_log</span></code> attribute holds the recordings.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="talamo.utils.recording.Recorder.html#talamo.utils.recording.Recorder" title="talamo.utils.recording.Recorder">Recorder</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.export_application_config">
+<span class="sig-name descname"><span class="pre">export_application_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.export_application_config" title="Permalink to this definition"></a></dt>
+<dd><p>Function to dump the device configuration to a file for embedded application.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>]) – Path to dump the device configuration file</p></li>
+<li><p><strong>suffix</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]) – Optional suffix to append to the exported file names. If not provided, no suffix is added.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">talamo</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">topologyzoo</span><span class="o">.</span><span class="n">Feedforward2Layer</span><span class="p">(</span><span class="n">input_size</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">output_size</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pipe</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">([</span><span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">containers</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">Snn</span><span class="p">(</span><span class="n">model</span><span class="p">)])</span>
+<span class="gp">... </span>
+<span class="gp">... </span><span class="n">device_target</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">T1Digital</span><span class="p">()</span>
+<span class="gp">... </span><span class="n">device_target</span><span class="o">.</span><span class="n">configure_io_method</span><span class="p">(</span><span class="n">talamo</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">InputType</span><span class="o">.</span><span class="n">BITMAP</span><span class="p">,</span> <span class="n">talamo</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">OutputType</span><span class="o">.</span><span class="n">BITMAP</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="gp">... </span><span class="n">pipe</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device_target</span><span class="p">)</span>
+<span class="gp">... </span><span class="c1"># call the next line after pipe.to() to ensure pipeline is switched to the target device</span>
+<span class="gp">... </span><span class="n">pipe</span><span class="o">.</span><span class="n">export_application_config</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">&quot;/target_device_config&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.filter_steps">
+<span class="sig-name descname"><span class="pre">filter_steps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.filter_steps" title="Permalink to this definition"></a></dt>
+<dd><p>Gets the steps of this pipeline that match the given type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>step_type</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#type" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">type</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeVar" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TypeVar</span></code></a>(<code class="docutils literal notranslate"><span class="pre">T</span></code>)]) – The type of step to find.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeVar" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TypeVar</span></code></a>(<code class="docutils literal notranslate"><span class="pre">T</span></code>)]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The found pipeline steps.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataloader_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataloader_args</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DecoderStep</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimizer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss_function</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantizers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate_scheduler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">callbacks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recorder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fast_training</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_dataset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.fit" title="Permalink to this definition"></a></dt>
+<dd><p>Trains this pipeline, using the default <code class="docutils literal notranslate"><span class="pre">PipelineTrainer</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dataset</strong> – The dataset to train on. Note: the dataset must contain labels!</p></li>
+<li><p><strong>epochs</strong> – Number of epochs the model will be trained for</p></li>
+<li><p><strong>dataloader_type</strong> – The type of dataloader to create for the pytorch training loop. When set to <code class="docutils literal notranslate"><span class="pre">None</span></code>, a
+<code class="docutils literal notranslate"><span class="pre">SpikeDataLoader</span></code> will be used in case the dataset is a <code class="docutils literal notranslate"><span class="pre">SpikeDataset</span></code> and a torch <code class="docutils literal notranslate"><span class="pre">DataLoader</span></code>
+will be used in all other cases.</p></li>
+<li><p><strong>dataloader_args</strong> – Keyword arguments to use when creating the dataloader.</p></li>
+<li><p><strong>output_step</strong> – The step, or type of step, that produces the predicted output (to compare the labels to, such
+that the loss can be calculated).</p></li>
+<li><p><strong>optimizer</strong> – Optimizer used during training. If it is <code class="docutils literal notranslate"><span class="pre">None</span></code>, by default <code class="docutils literal notranslate"><span class="pre">torch.optim.Adam</span></code> will be used.</p></li>
+<li><p><strong>loss_function</strong> – Loss function to use during training. If it is <code class="docutils literal notranslate"><span class="pre">None</span></code>, the default one
+<code class="docutils literal notranslate"><span class="pre">nn.CrossEntropyLoss</span></code> will be used.</p></li>
+<li><p><strong>quantizers</strong> – Applies quantization to the parameters of the pipeline.</p></li>
+<li><p><strong>learning_rate_scheduler</strong> – Learning rate scheduler which decays the learning rate over epochs.</p></li>
+<li><p><strong>callbacks</strong> – List of <code class="docutils literal notranslate"><span class="pre">Callback</span></code> or <code class="docutils literal notranslate"><span class="pre">CallbacksList</span></code> that will be used during training.</p></li>
+<li><p><strong>recorder</strong> – A recorder object to record metrics data and other SNN activity. By default, loss and accuracy
+will always be recorded even when recorder is <cite>None</cite>.</p></li>
+<li><p><strong>fast_training</strong> – When true, the SNN model is converted to ANN, then trained and finally converted back to an
+SNN. This method of training is much faster but does not support all features. This is incompatible
+with quantization (<cite>quantizers</cite> must be set to None) and complex optimizers (at the moment at most 1
+optimizer group is supported). The SNN must be preceded by a rate encoder and followed by a max rate
+decoder. The SNN may only contain linear layers.</p></li>
+<li><p><strong>verbose</strong> – The verbosity of the logging: 0 = silent, 1 = progress bar, 2 = progress bar and statistics per
+epoch, 3 = statistics per batch.</p></li>
+<li><p><strong>validation_dataset</strong> – Optional. Dataset to use for validation during training. If not provided, no validation
+will be performed.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="talamo.utils.recording.Recorder.html#talamo.utils.recording.Recorder" title="talamo.utils.recording.Recorder">Recorder</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If a list of datasets is provided, then also the <code class="docutils literal notranslate"><span class="pre">dataloader_type</span></code> must be a list of dataloader types. The
+same applies to the <code class="docutils literal notranslate"><span class="pre">dataloader_args</span></code> argument. The datasets and dataloaders must be in the same order.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A <code class="docutils literal notranslate"><span class="pre">Recorder</span></code> object that records loss, performance metrics and SNN activity per epoch. The
+<code class="docutils literal notranslate"><span class="pre">Recorder.data_log</span></code> attribute holds the recordings.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>dataset</strong> (<em>PIPELINE_INPUT_TYPE</em>) – </p></li>
+<li><p><strong>epochs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – </p></li>
+<li><p><strong>dataloader_type</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>DATA_LOADER_TYPE</em><em>, </em><em>List</em><em>[</em><em>DATA_LOADER_TYPE</em><em>]</em><em>]</em><em>]</em>) – </p></li>
+<li><p><strong>dataloader_args</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>Dict</em><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a><em>, </em><em>Any</em><em>]</em><em>, </em><em>List</em><em>[</em><em>Dict</em><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a><em>, </em><em>Any</em><em>]</em><em>]</em><em>]</em><em>]</em>) – </p></li>
+<li><p><strong>output_step</strong> (<em>Union</em><em>[</em><a class="reference internal" href="talamo.pipeline.elements.PipelineStep.html#talamo.pipeline.elements.PipelineStep" title="talamo.pipeline.elements.PipelineStep"><em>PipelineStep</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#type" title="(in Python v3.13)"><em>type</em></a><em>]</em>) – </p></li>
+<li><p><strong>optimizer</strong> (<em>Optional</em><em>[</em><a class="reference external" href="https://docs.pytorch.org/docs/stable/optim.html#torch.optim.Optimizer" title="(in PyTorch v2.8)"><em>torch.optim.Optimizer</em></a><em>]</em>) – </p></li>
+<li><p><strong>loss_function</strong> (<em>Optional</em><em>[</em><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="(in PyTorch v2.8)"><em>torch.nn.Module</em></a><em>]</em>) – </p></li>
+<li><p><strong>quantizers</strong> (<em>Optional</em><em>[</em><em>List</em><em>[</em><a class="reference internal" href="talamo.quantization.Quantizer.html#talamo.quantization.Quantizer" title="talamo.quantization.Quantizer"><em>Quantizer</em></a><em>]</em><em>]</em>) – </p></li>
+<li><p><strong>learning_rate_scheduler</strong> (<em>torch.optim.lr_scheduler</em>) – </p></li>
+<li><p><strong>callbacks</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>List</em><em>[</em><em>Callback</em><em>]</em><em>, </em><em>CallbackList</em><em>]</em><em>]</em>) – </p></li>
+<li><p><strong>recorder</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="talamo.utils.recording.Recorder.html#talamo.utils.recording.Recorder" title="talamo.utils.recording.Recorder"><em>Recorder</em></a><em>]</em>) – </p></li>
+<li><p><strong>fast_training</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><em>bool</em></a>) – </p></li>
+<li><p><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – </p></li>
+<li><p><strong>validation_dataset</strong> (<em>Optional</em><em>[</em><em>DATASET_TYPE</em><em>]</em>) – </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="talamo.utils.recording.Recorder.html#talamo.utils.recording.Recorder" title="talamo.utils.recording.Recorder">Recorder</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.generate_embedded_application">
+<span class="sig-name descname"><span class="pre">generate_embedded_application</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_host_output</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.generate_embedded_application" title="Permalink to this definition"></a></dt>
+<dd><p>Generate an embedded application that matches this pipeline.</p>
+<p>The embedded application can be executed on a chip.</p>
+<p>In case the pipeline contains steps for which no kernel implementation is found, several template files will be
+generated. The generated <cite>kernel_&lt;kernel name&gt;_core.c</cite> file must be implemented! The other generated files
+should not be modified.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>app_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>]) – Directory where the application files will be generated.</p></li>
+<li><p><strong>dataset</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference internal" href="talamo.utils.data.Dataset.html#talamo.utils.data.Dataset" title="talamo.utils.data.dataset.Dataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">CustomDatasetProtocol</span></code>, <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]) – A dataset which is used to derive the input data type.</p></li>
+<li><p><strong>exclude_host_io</strong> – When set to True, the HostOutput steps will not be added to the pipeline.</p></li>
+<li><p><strong>exclude_host_output</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><em>bool</em></a>) – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.is_empty">
+<span class="sig-name descname"><span class="pre">is_empty</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.is_empty" title="Permalink to this definition"></a></dt>
+<dd><p>Checks whether the pipeline is empty.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.list_all_torch_params">
+<span class="sig-name descname"><span class="pre">list_all_torch_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">param_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ParameterType.BUFFER</span> <span class="pre">|</span> <span class="pre">ParameterType.PARAMETER</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">references</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.list_all_torch_params" title="Permalink to this definition"></a></dt>
+<dd><p>Lists all Pytorch parameters and buffers that are present in this pipeline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>param_type</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterType</span></code>) – The type of parameter to query.</p></li>
+<li><p><strong>references</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>) – When true, returns a list of parameter references, otherwise returns the parameter values.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="talamo.utils.ParameterReference.html#talamo.utils.ParameterReference" title="talamo.utils.misc.parameter_reference.ParameterReference"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterReference</span></code></a>], <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.partial_pipeline">
+<span class="sig-name descname"><span class="pre">partial_pipeline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">first_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">last_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">first_step_inclusive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">last_step_inclusive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">branch_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">BranchSubstitutionStrategy.Remove</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.partial_pipeline" title="Permalink to this definition"></a></dt>
+<dd><p>Constructs a partial pipeline from this pipeline.</p>
+<p>A partial pipeline is a subset of the steps in a pipeline. A partial pipeline can be used to pass data through a
+part of the pipeline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>first_step</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference internal" href="talamo.pipeline.elements.PipelineStep.html#talamo.pipeline.elements.PipelineStep" title="talamo.pipeline.elements.steps.pipeline_step.PipelineStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">PipelineStep</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#type" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">type</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]) – The first step of the partial pipeline. When None is provided as argument, the first step of the
+partial pipeline will be equal to the first step of the original pipeline. Defaults to None.</p></li>
+<li><p><strong>last_step</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference internal" href="talamo.pipeline.elements.PipelineStep.html#talamo.pipeline.elements.PipelineStep" title="talamo.pipeline.elements.steps.pipeline_step.PipelineStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">PipelineStep</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#type" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">type</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]) – The last step of the partial pipeline. When None is provided as argument, the last step of the
+partial pipeline will be equal to the last step of the original pipeline. Defaults to None.</p></li>
+<li><p><strong>first_step_inclusive</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>) – Whether to include the <cite>first_step</cite> in the partial pipeline. If False, the
+<cite>first_step</cite> will not be part of the partial pipeline, but the steps after it will be. Defaults to True.</p></li>
+<li><p><strong>last_step_inclusive</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>) – Whether to include the <cite>last_step</cite> in the partial pipeline. If False, the <cite>last_step</cite>
+will not be part of the partial pipeline, but the steps before it will be. Defaults to True.</p></li>
+<li><p><strong>branch_strategy</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">BranchSubstitutionStrategy</span></code>) – The strategy to use when substituting a branch in the pipeline. See
+<cite>BranchSubstitutionStrategy</cite> for more information. Defaults to <cite>BranchSubstitutionStrategy.Remove</cite>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.13)"><strong>ValueError</strong></a> – When either the <cite>first_step</cite> or <cite>last_step</cite> could not be found.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#talamo.pipeline.elements.Pipeline" title="talamo.pipeline.elements.pipeline.Pipeline"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pipeline</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The partial pipeline.</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">talamo.pipeline.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span><span class="p">,</span> <span class="n">PipelineStep</span><span class="p">,</span> <span class="n">Branch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">talamo.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">SamplePipelineStep</span><span class="p">(</span><span class="n">PipelineStep</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_data</span><span class="p">:</span> <span class="n">Dataset</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dataset</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="k">return</span> <span class="n">input_data</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">SampleCondition</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_data</span><span class="p">:</span> <span class="n">Dataset</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">]:</span>
+<span class="gp">... </span>        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">])</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">step_a</span> <span class="o">=</span> <span class="n">SamplePipelineStep</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">step_b</span> <span class="o">=</span> <span class="n">SamplePipelineStep</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">step_c</span> <span class="o">=</span> <span class="n">SamplePipelineStep</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">preprocess</span> <span class="o">=</span> <span class="n">SamplePipelineStep</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">network</span> <span class="o">=</span> <span class="n">SamplePipelineStep</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">decoder</span> <span class="o">=</span> <span class="n">SamplePipelineStep</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">postprocess_a</span> <span class="o">=</span> <span class="n">SamplePipelineStep</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">postprocess_b</span> <span class="o">=</span> <span class="n">SamplePipelineStep</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Create a simple pipeline that consists of 3 steps: A, B and C</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pipe</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">()</span> <span class="o">&gt;&gt;</span> <span class="n">step_a</span> <span class="o">&gt;&gt;</span> <span class="n">step_b</span> <span class="o">&gt;&gt;</span> <span class="n">step_c</span>
+</pre></div>
+</div>
+<p>Create a pipeline that stops after executing step B</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">partial_pipe</span> <span class="o">=</span> <span class="n">pipe</span><span class="o">.</span><span class="n">partial_pipeline</span><span class="p">(</span><span class="n">last_step</span><span class="o">=</span><span class="n">step_b</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For simple pipelines like the one above, creating a partial pipeline does not have any significant benefits
+over creating it manually. It becomes more interesting for complicated pipelines, such as in the example
+below.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pipe</span> <span class="o">=</span> <span class="p">(</span><span class="n">Pipeline</span><span class="p">()</span>
+<span class="gp">... </span>        <span class="o">&gt;&gt;</span> <span class="n">preprocess</span>
+<span class="gp">... </span>        <span class="o">&gt;&gt;</span> <span class="n">Branch</span><span class="p">(</span>
+<span class="gp">... </span>               <span class="n">condition</span><span class="o">=</span><span class="n">SampleCondition</span><span class="p">(),</span>
+<span class="gp">... </span>               <span class="n">true_case</span><span class="o">=</span><span class="n">network</span> <span class="o">&gt;&gt;</span> <span class="n">decoder</span> <span class="o">&gt;&gt;</span> <span class="n">postprocess_a</span><span class="p">,</span>
+<span class="gp">... </span>               <span class="n">false_case</span><span class="o">=</span><span class="n">postprocess_b</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">partial_pipe</span> <span class="o">=</span> <span class="n">pipe</span><span class="o">.</span><span class="n">partial_pipeline</span><span class="p">(</span><span class="n">first_step</span><span class="o">=</span><span class="n">network</span><span class="p">,</span> <span class="n">last_step</span><span class="o">=</span><span class="n">postprocess_a</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.probe">
+<span class="sig-name descname"><span class="pre">probe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">configure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.probe" title="Permalink to this definition"></a></dt>
+<dd><p>Configures the probe for all steps in the pipeline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>configure</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>) – When set to true: configures all steps in the pipeline with a probe, else the probe is removed
+from all steps. Steps configured with probe will log their output to disk while the pipeline is
+executed. Note that the <code class="docutils literal notranslate"><span class="pre">probe_dir</span></code> must be specified while executing the pipeline (see example)!</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">dataset</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pipe</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">steps</span><span class="o">=</span><span class="p">[])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pipe</span><span class="o">.</span><span class="n">probe</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pipe</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">probe_dir</span><span class="o">=</span><span class="s2">&quot;path/to/output/dir&quot;</span><span class="p">)</span>  
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.quantize">
+<span class="sig-name descname"><span class="pre">quantize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantizers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">snn_quant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cnn_quant_dataset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.quantize" title="Permalink to this definition"></a></dt>
+<dd><p>Post-training quantization for all steps inside pipeline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>quantizers</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="talamo.quantization.Quantizer.html#talamo.quantization.Quantizer" title="talamo.quantization.quantize.Quantizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quantizer</span></code></a>]]) – A list of quantizers that will be called on their specified parameters.</p></li>
+<li><p><strong>snn_quant</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<code class="xref py py-class docutils literal notranslate"><span class="pre">BaseSoc</span></code>]) – The soc to use for hardware-aware quantization of the analog SNN steps.</p></li>
+<li><p><strong>cnn_quant_dataset</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference internal" href="talamo.utils.data.DenseDataset.html#talamo.utils.data.DenseDataset" title="talamo.utils.data.dense_dataset.DenseDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">DenseDataset</span></code></a>]) – A dataset object that will be used for quantization of CNN steps.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.query_torch_params">
+<span class="sig-name descname"><span class="pre">query_torch_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ParameterType.BUFFER</span> <span class="pre">|</span> <span class="pre">ParameterType.PARAMETER</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">references</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.query_torch_params" title="Permalink to this definition"></a></dt>
+<dd><p>Query a Pytorch parameters or buffer from this pipeline based on the given query string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>query</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – The parameter name to find. This string may contain a ‘*’ as wildcard, or any other pattern supported
+by fnmatch (see <a class="reference external" href="https://docs.python.org/3/library/fnmatch.html">https://docs.python.org/3/library/fnmatch.html</a>).</p></li>
+<li><p><strong>param_type</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterType</span></code>) – The type of parameter to query.</p></li>
+<li><p><strong>references</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>) – When true, returns a list of parameter references, otherwise returns the parameter values.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="talamo.utils.ParameterReference.html#talamo.utils.ParameterReference" title="talamo.utils.misc.parameter_reference.ParameterReference"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterReference</span></code></a>], <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a>]]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A list of parameters that match the given query.</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>query_torch_params(”<em>.neurons.membrane_potential”)
+query_torch_params(“snn_step.2.synapses.weight”)
+query_torch_params(“snn_step.</em>.synapses.weight”)</p>
+<p>NOTE: the parameters / buffers that are available and their names depend on your specific pipeline. Use the
+<cite>list_all_torch_params_and_buffers()</cite> to list all available parameters and buffers in your pipeline.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.register_custom_kernels">
+<span class="sig-name descname"><span class="pre">register_custom_kernels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">custom_kernel_dir</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.register_custom_kernels" title="Permalink to this definition"></a></dt>
+<dd><p>Register a directory that contains custom kernel implementations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>custom_kernel_dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>]]]) – The directory to register.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.root">
+<span class="sig-name descname"><span class="pre">root</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.root" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="talamo.pipeline.elements.PipelineStepSequence.html#talamo.pipeline.elements.PipelineStepSequence" title="talamo.pipeline.elements.steps.pipeline_step_sequence.PipelineStepSequence"><code class="xref py py-class docutils literal notranslate"><span class="pre">PipelineStepSequence</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The root pipeline step of this pipeline.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.to">
+<span class="sig-name descname"><span class="pre">to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.to" title="Permalink to this definition"></a></dt>
+<dd><p>Configures the device that should be used to execute this pipeline on.</p>
+<p>When configuring a stage with an unsupported device (example: selecting hardware for a stage that only has a
+software implementation), the stage will default to being executed on software (torch.device(“cpu”)).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>device</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensor_attributes.html#torch.device" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">device</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">InnateraChip</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ArchSimulator</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseSoc</span></code>]) – The device to execute the step on. Only software (torch CPU / GPU) or the simulator can be used for
+training. By default, torch.device(“cpu”) will be used.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#talamo.pipeline.elements.Pipeline" title="talamo.pipeline.elements.pipeline.Pipeline"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pipeline</span></code></a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>self.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Pipeline.verify">
+<span class="sig-name descname"><span class="pre">verify</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Pipeline.verify" title="Permalink to this definition"></a></dt>
+<dd><p>Verifies whether the pipeline is configured correctly and can be executed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="talamo.pipeline.elements.PipelineStep.html" class="btn btn-neutral float-left" title="PipelineStep" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="talamo.pipeline.elements.PreprocessingStep.html" class="btn btn-neutral float-right" title="PreprocessingStep" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

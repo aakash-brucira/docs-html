@@ -1,0 +1,30 @@
+.. _topology_zoo:
+
+==================
+talamo.topologyzoo
+==================
+
+.. toctree::
+   :maxdepth: 2
+
+Topology zoo provides a few frequently used networks that have been tested to work on Innatera hardware. They are pre-defined and pre-optimized
+networks which utilize the hardware resource in the most efficient way to solve real-life problems. It is the most convinient way for users
+to start building Spiking Neural Network(SNN) applications on Innatera processor. Currently there are three different networks in the topology zoo, including feedforward network
+and recurrent network. It is possible for user to customize the size of the network under the resource limit.
+
+
+
+.. automodule:: talamo.topologyzoo
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    Feedforward2Layer
+    Feedforward3Layer
+    RNN
+    RNNS
+

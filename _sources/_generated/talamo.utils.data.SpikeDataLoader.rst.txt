@@ -1,0 +1,8 @@
+﻿SpikeDataLoader
+=================================
+
+.. currentmodule:: talamo.utils.data
+
+.. autoclass:: SpikeDataLoader
+    :show-inheritance:
+    :members:

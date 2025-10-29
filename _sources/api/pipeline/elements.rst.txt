@@ -1,0 +1,46 @@
+.. _pipeline_elements:
+
+talamo.pipeline.elements
+===========================
+
+.. automodule:: talamo.pipeline.elements
+
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    PipelineStep
+    Pipeline
+
+    PreprocessingStep
+    EncoderStep
+    NetworkStep
+    DecoderStep
+    PostprocessingStep
+
+    Backpropagatable
+    BackpropTrainable
+
+    PipelineStepSequence
+    Parallel
+    Branch
+    DiscardData
+    PassThrough
+
+    Cnn
+    MFCC
+    Merge
+    Display
+    HostInput
+    HostOutput
+
+    AccelerometerSensor
+    GyroscopeSensor
+    MicrophoneSensor
+    IRSensor
+    TemperatureSensor
+    BuzzerSensor

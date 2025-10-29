@@ -1,0 +1,112 @@
+{
+    "version": "0.2.0",
+    "compounds": [
+        {
+            "name": "Simultaneous Debugging",
+            "configurations": [
+                "<HIDDEN> Debug Simulator While Debugging RISC-V Program",
+                "Remote Debug RISC-V Program in Simulator"
+            ]
+        }
+    ],
+    "inputs": [
+        {
+            "id": "riscvExecutablePath",
+            "type": "pickString",
+            "description": "Select the RISC-V executable",
+            "options": [
+                "<Add your executable path>",
+            ],
+            "default": "",
+        },
+    ],
+    "configurations": [
+        {
+            "name": "(ctest) Launch",
+            "type": "cppdbg",
+            "request": "launch",
+            // Resolved by CMake Tools:
+            "cwd": "${cmake.testWorkingDirectory}",
+            "program": "${cmake.testProgram}",
+            "args": [
+                "${cmake.testArgs}"
+            ],
+            "setupCommands": [
+                {
+                    "description": "Test",
+                    "text": "python import sys;sys.path.insert(0, '/usr/share/gcc/python');from libstdcxx.v6.printers import register_libstdcxx_printers;register_libstdcxx_printers(None)",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            // This can be used to attach to a running/debugging simulator
+            "name": "Remote Debug RISC-V Program in Simulator",
+            "type": "gdb",
+            "request": "attach",
+            "remote": true,
+            "cwd": "${workspaceRoot}/riscv-debug/",
+            "target": "localhost:3333",
+            "executable": "${input:riscvExecutablePath}",
+            "gdbpath": "<RISCV_GDB_INSTALL_DIR>/bin/riscv32-corev-elf-gdb",
+            "preLaunchTask": "waitToStart",
+            "debugger_args": [
+                "--command=spike.gdb.cfg",
+            ]
+        },
+        {
+            // If you make any changes to this,
+            // consider updating the next configuration as well,
+            // since they only differ in the `args` field.
+            "name": "Debug Simulator While Running RISC-V Program",
+            "type": "cppdbg",
+            "request": "launch",
+            "cwd": "${command:cmake.buildDirectory}",
+            "program": "${command:cmake.launchTargetPath}",
+            "args": [
+                "--binary=${input:riscvExecutablePath}",
+            ],
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+            ],
+        },
+        {
+            // If you make any changes to this,
+            // consider updating the previous configuration as well,
+            // since they only differ in the `args` field.
+            "name": "<HIDDEN> Debug Simulator While Debugging RISC-V Program",
+            "type": "cppdbg",
+            "request": "launch",
+            "cwd": "${command:cmake.buildDirectory}",
+            "program": "${command:cmake.launchTargetPath}",
+            "args": [
+                "--binary=${input:riscvExecutablePath}",
+                "--debugGdb",
+            ],
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+            ],
+            "presentation": {
+                "hidden": true,
+            }
+        },
+    ],
+}

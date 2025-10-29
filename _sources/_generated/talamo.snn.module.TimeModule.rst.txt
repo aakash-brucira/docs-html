@@ -1,0 +1,8 @@
+﻿TimeModule
+============================
+
+.. currentmodule:: talamo.snn.module
+
+.. autoclass:: TimeModule
+    :show-inheritance:
+    :members:

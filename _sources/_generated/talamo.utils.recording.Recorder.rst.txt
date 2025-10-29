@@ -1,0 +1,8 @@
+﻿Recorder
+===============================
+
+.. currentmodule:: talamo.utils.recording
+
+.. autoclass:: Recorder
+    :show-inheritance:
+    :members:

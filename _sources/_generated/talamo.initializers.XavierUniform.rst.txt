@@ -1,0 +1,8 @@
+﻿XavierUniform
+=================================
+
+.. currentmodule:: talamo.initializers
+
+.. autoclass:: XavierUniform
+    :show-inheritance:
+    :members:

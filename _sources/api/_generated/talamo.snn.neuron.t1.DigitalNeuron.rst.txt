@@ -1,0 +1,8 @@
+﻿DigitalNeuron
+==================================
+
+.. currentmodule:: talamo.snn.neuron.t1
+
+.. autoclass:: DigitalNeuron
+    :show-inheritance:
+    :members:

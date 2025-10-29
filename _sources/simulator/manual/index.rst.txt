@@ -1,0 +1,87 @@
+
+SoC Simulator Manual
+====================
+
+There are two ways to run the simulator:
+
+    - Using :ref:`command line interface <Command Line Interface>`
+    - Using the :ref:`Python API <Python API>`
+
+Command Line Interface
+----------------------
+
+The command line interface of the SoC simulator is a standalone executable that can be used to run firmware binaries on the virtual C1 SoC chip.
+The simulator can be started with the ``talamo-soc-sim`` command. It will be available after the talamo SDK package is installed. It accepts
+the following flags to control the execution:
+
+**\-\-binary**
+    Specifies the path to the firmware binary (ELF files compiled with Spine) to be loaded and executed in the simulator.
+
+**\-\-characterization**
+    Configure simulated chip according to the values specified in characterization file.
+
+**\-\-cnn-model**
+    Load model from a specified ONNX file. Firmware can perform inference using `void network(void* input, void* output)` function.
+
+**\-\-debugGdb**
+    Enable the remote GDB server in the simulator. This is required to be able to attach the GDB debugger to the simulator and will result
+    in the simulator waiting for the debugger to attach before starting the firmware execution.
+
+    The remote GDB debugger allows closer inspection of the RISC-V firmware loaded into the simulator to help with development.
+    It can be attached to the simulator, and the execution can be controlled with breakpoints, stepping, and variable inspection.
+    Regular remote GDB commands can be used to control the execution of the firmware.
+
+**\-\-trace**
+    The trace logs are organized into topics, which can be selectively enabled.
+    The topics are mainly organized around device types.
+    Multiple topics can be enabled at the same time in a comma separated list and the current set of selections is the following:
+
+    - ``bus``
+    - ``cpu``
+    - ``memory``
+    - ``scheduler``
+    - ``emu``
+    - ``clint``
+    - ``uart``
+    - ``spikein``
+    - ``spikeout``
+    - ``anr``
+    - ``dnr``
+    - ``test``
+    - ``verbose``
+
+    The trace logs are printed to the standard output or the path specified by ``--trace-output``.
+
+**\-\-trace-output**
+    Specifies the path of the output file to store the trace output, or stderr in case of ``-``.
+
+**-\-uart-port**
+    Specifies the port number to be used for the UART communication.
+    The hardware can communicate with the "host" environment via a UART port and it can be simulated in the SoC Simulator as well.
+
+
+Examples
+~~~~~~~~
+
+Simple execution of "my_firmware" binary:
+
+``talamo-soc-sim --binary my_firmware.elf``
+
+Logging some trace topics:
+
+``talamo-soc-sim --binary my_firmware.elf --trace=cpu,emu,uart --trace-output=logs.txt``
+
+Debugging the firmware with GDB:
+
+``talamo-soc-sim --binary my_firmware.elf --debugGdb``
+
+Please note that the GDB debugger needs to be started separately. For more information, see the :ref:`SocSimulatorDebugging` section.
+
+Python API
+----------
+
+It is very easy to access SoC simulator using Python API. You need to set ``simulate=True`` in :ref:`C1 SoC class <talamo.device.c1.Soc>`, then it will
+run the embdedded application in the simulator instead of the real hardware. The Python interface will set the value of flag ``--binary`` and
+``--uart-port`` automatically. You can pass the additional arguments as a string to the simulator using the ``simulate_extra`` parameter.
+
+For a detailed example of using SoC simulator via Python API in a real use case, please refer to the :ref:`embedded application tutorial <Embedded application example>`.

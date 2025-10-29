@@ -1,0 +1,8 @@
+﻿BackpropTrainable
+==========================================
+
+.. currentmodule:: talamo.pipeline.elements
+
+.. autoclass:: BackpropTrainable
+    :show-inheritance:
+    :members:

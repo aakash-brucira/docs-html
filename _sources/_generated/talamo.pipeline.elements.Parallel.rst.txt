@@ -1,0 +1,8 @@
+﻿Parallel
+=================================
+
+.. currentmodule:: talamo.pipeline.elements
+
+.. autoclass:: Parallel
+    :show-inheritance:
+    :members:

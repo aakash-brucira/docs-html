@@ -1,0 +1,8 @@
+﻿RandomUniform
+=================================
+
+.. currentmodule:: talamo.initializers
+
+.. autoclass:: RandomUniform
+    :show-inheritance:
+    :members:

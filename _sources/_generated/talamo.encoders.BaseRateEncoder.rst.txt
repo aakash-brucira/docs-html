@@ -1,0 +1,8 @@
+﻿BaseRateEncoder
+===============================
+
+.. currentmodule:: talamo.encoders
+
+.. autoclass:: BaseRateEncoder
+    :show-inheritance:
+    :members:

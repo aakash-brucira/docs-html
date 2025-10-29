@@ -1,0 +1,8 @@
+﻿Recurrent
+==========================
+
+.. currentmodule:: talamo.snn.layer
+
+.. autoclass:: Recurrent
+    :show-inheritance:
+    :members:

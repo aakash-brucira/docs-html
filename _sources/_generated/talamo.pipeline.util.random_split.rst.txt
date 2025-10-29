@@ -1,0 +1,8 @@
+﻿random_split
+=================================
+
+.. currentmodule:: talamo.pipeline.util
+
+.. autofunction:: random_split
+
+

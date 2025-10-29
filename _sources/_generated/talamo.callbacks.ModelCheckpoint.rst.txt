@@ -1,0 +1,8 @@
+﻿ModelCheckpoint
+================================
+
+.. currentmodule:: talamo.callbacks
+
+.. autoclass:: ModelCheckpoint
+    :show-inheritance:
+    :members:

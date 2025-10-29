@@ -1,0 +1,8 @@
+﻿PassThrough
+====================================
+
+.. currentmodule:: talamo.pipeline.elements
+
+.. autoclass:: PassThrough
+    :show-inheritance:
+    :members:

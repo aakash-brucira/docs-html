@@ -1,0 +1,8 @@
+﻿RoundAndClamp
+=================================
+
+.. currentmodule:: talamo.quantization
+
+.. autoclass:: RoundAndClamp
+    :show-inheritance:
+    :members:

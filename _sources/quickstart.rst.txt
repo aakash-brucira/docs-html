@@ -1,0 +1,191 @@
+.. _Quickstart:
+
+
+Quickstart
+==========
+
+In this short tutorial you will use Pytorch and Talamo to achieve the following tasks:
+
+* Load the MNIST dataset
+* Build a spiking neural network model for image classification
+* Train & evaluate the spiking neural network
+
+First we will define each processing stage independently, then we will show how to integrate all the individual
+stages in to an application pipeline, and explain how to train and evaluate the complete pipeline.
+
+A complete embedded application often involves more processing than a single neural network. Innatera's C1 chip is a complete SoC
+with a RISCV processor and multiple hardware accelerators. It enables the user to build and run an end-to-end application pipeline
+comprising multiple processing stages, with SNN being one of them. The pipeline API inside Talamo SDK is specifically designed for this
+purpose. A pipeline facilitates the easy concatenation of individual stages, allowing user to develop and test the complete application
+easily instead of individual stages. It is also plausible that multiple stages in the pipeline have trainable parameters. The pipeline
+will enable user to train all the stages collectively. Furthermore, it provides more customization options for the training process.
+
+
+The example on this page can be downloaded here :download:`MNIST pipeline example <../talamo/example/mnist_pipeline.py>`
+For a deeper dive into Talamo's API and Spiking Neural Networks in general, have a look at the :ref:`Tutorials <Tutorials>`.
+
+Setting up Talamo and Pytorch
+-----------------------------
+
+Start by importing Talamo and Pytorch into your program.
+
+.. code-block:: python
+
+    import numpy as np
+    import talamo
+    import torch
+    import torchvision
+
+    from talamo.topologyzoo import Feedforward2Layer
+    from talamo.snn.containers import Snn
+    from talamo.pipeline.elements import Pipeline, PreprocessingStep
+    from talamo.utils import ParameterType
+    from talamo.utils.data import Dataset, DenseDataset
+
+We can also fix the random seed for reproducibility.
+
+.. code-block:: python
+
+    seed = 0
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+
+Pytorch has multiple libraries with domain-specific datasets. Here we use the MNIST_ dataset from TorchVision_, which consists of 28x28 grayscale images of
+handwritten digits. We will subsample the data to be able to feed it to a small network.
+
+.. _TorchVision: https://pytorch.org/vision/stable/index.html
+.. _MNIST: http://yann.lecun.com/exdb/mnist/
+
+.. code-block:: python
+
+    train_data = torchvision.datasets.MNIST(root="dataset", train=True, download=True)
+    train_labels = train_data.targets.numpy()
+    train_dataset = DenseDataset(np.array(train_data.data, dtype=float), labels=train_labels)
+
+    test_data = torchvision.datasets.MNIST(root="dataset", train=False, download=True)
+    test_labels = test_data.targets.numpy()
+    test_dataset = DenseDataset(np.array(test_data.data, dtype=float), labels=test_labels)
+
+    # Define the subsampling as a preprocessing step
+    class Subsample(PreprocessingStep):
+
+        def __call__(self, input_data: Dataset) -> DenseDataset:
+            x = input_data.data_as_numpy()
+
+            # Cutout border of images
+            x = x[:, 2:-2, 2:-2]
+            x = x.reshape(x.shape[0], -1)
+
+            # Subsampling of MNIST
+            idx = np.arange(0, x.shape[1], 5)
+            x = x[:, idx]
+
+            return DenseDataset(x, input_data.ids(), input_data.labels())
+
+Build a Spiking Neural Network model and the pipeline
+-----------------------------------------------------
+
+The model definition in Talamo typically starts with defining the neuron and synapse model which will be used in the network model. In this example we'll use
+the :ref:`digital_neuron` and the :ref:`digital_synapse` as the neuron and synapse types, respectively. They are the models that are compatible to the hardware
+implementation.
+We also pass :ref:`fast_sigmoid_surrogate_gradient_descent` to the neuron, which is the gradient model used for the spike, during backpropagation. Then
+we will choose a simple two layer feedforward network topology from the :ref:`topology zoo<topology_zoo>`.
+
+
+.. code-block:: python
+
+    gradient_func = talamo.snn.gradient.fast_sigmoid_surrogate_gradient_descent()
+    neuron_model = talamo.snn.neuron.c1.digital_neuron(spike_gradient=gradient_func)
+    synapse_model = talamo.snn.synapse.c1.digital_synapse()
+    model = Feedforward2Layer(input_size=116, output_size=10, neuron=neuron_model, synapse=synapse_model, autoresolve=True)
+
+Recall that the MNIST dataset contains grayscale images. However, SNN expects to receive spikes as input, so we need to convert the values
+in the MNIST image into a sequence of input spikes to the network. This conversion process is typically called encoding. Here we use the :ref:`PeriodicRateEncoder`,
+which encodes each pixel value into a series of spikes. The rate of these spikes depends on the corresponding
+pixel value. The output of the network is again a sequence of spikes from neurons. In order to predict the class label of a data sample, we need to
+convert the spike sequence back to values through decoding process. Here we'll use the :ref:`MaxRateDecoder`.
+
+.. code-block:: python
+
+    encoder = talamo.encoders.c1.PeriodicRateEncoder(
+        f_min=0, f_max=2e05, data_min=0, data_max=255, t_max=100e-06)
+    decoder = talamo.decoders.MaxRateDecoder()
+    snn_step = Snn(model)
+
+Now we can concatenate all the individual steps to create a pipeline.
+
+.. code-block:: python
+
+    pipe = Pipeline([Subsample(), encoder, snn_step, decoder])
+
+
+Train your pipeline
+-------------------
+
+Before the pipeline can be trained, we need to define an optimizer_ and loss function.
+
+
+.. _optimizer: https://pytorch.org/docs/stable/optim.html
+
+
+.. code-block:: python
+
+    # get all the parameters in the pipeline, in this case, only the SNN model
+    # has parameter, so it is also possible to use `torch_params = model.parameters()`
+    torch_params = pipe.query_torch_params("*", ParameterType.PARAMETER, False)
+    # we also define a quantizer for the weights of the SNN model
+    weight_quantizer = talamo.quantization.RoundAndClamp(all_params=torch_params,
+                                                         lower_limit=-128,
+                                                         upper_limit=127,
+                                                         add_remainder=True)
+    optimizer = torch.optim.Adamax(params=torch_params, lr=0.6, betas=(0.9, 0.999))
+    loss_fn = torch.nn.NLLLoss()
+
+Talamo supports to train the pipeline on either CPU or GPU. To select the target device, we can add the following code.
+
+.. code-block:: python
+
+    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+    pipe.to(device)
+
+Now we have everything ready to train the pipeline. Using :meth:`talamo.pipeline.elements.Pipeline.fit` the model weights will automatically be
+adjusted to minimize the loss.
+
+.. code-block:: python
+
+    pipe.fit(
+        dataset=train_dataset,
+        dataloader_args={"batch_size": 128, "shuffle": True},
+        epochs=15,
+        optimizer=optimizer,
+        loss_function=loss_fn)
+
+
+Evaluate your pipeline
+----------------------
+
+Now that the training has finished we can check the pipeline's performance with the :meth:`talamo.pipeline.elements.Pipeline.evaluate` function.
+Here we check the final accuracy in software and also in our chip.
+
+.. code-block:: python
+
+    # Evaluate the pipeline in pytorch
+    print("evaluate in pytorch")
+    pipe.evaluate(test_dataset)
+
+    # Apply post-training quantization
+    pipe.quantize(quantizers=[weight_quantizer])
+
+    # Evaluate the pipeline in hardware
+    print("evaluate in hardware")
+    # create the hardware device object
+    soc = talamo.device.c1.Soc()
+    # move the SNN step to hardware for execution
+    snn_step.to(soc)
+    hw_eval_rec = pipe.evaluate(dataset=test_dataset)
+
+
+Conclusion
+-------------------
+
+You've reached the end of this quickstart tutorial! For more examples on how to use Talamo go to :ref:`Tutorials`.

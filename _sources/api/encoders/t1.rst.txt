@@ -1,0 +1,17 @@
+.. _encoders_t1:
+
+talamo.encoders.t1
+===========================
+
+.. automodule:: talamo.encoders.t1
+
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    IFEncoder
+    PeriodicRateEncoder

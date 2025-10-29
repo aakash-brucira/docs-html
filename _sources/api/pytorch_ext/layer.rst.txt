@@ -1,0 +1,15 @@
+.. _api_layer:
+
+talamo.snn.layer
+================
+.. automodule:: talamo.snn.layer
+
+Classes
+-------
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    Dense
+    Recurrent
+    Layer

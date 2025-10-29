@@ -1,0 +1,8 @@
+﻿AnalogNeuron
+=================================
+
+.. currentmodule:: talamo.snn.neuron.t1
+
+.. autoclass:: AnalogNeuron
+    :show-inheritance:
+    :members:

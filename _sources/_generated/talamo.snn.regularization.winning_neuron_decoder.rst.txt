@@ -1,0 +1,8 @@
+﻿winning_neuron_decoder
+================================================
+
+.. currentmodule:: talamo.snn.regularization
+
+.. autofunction:: winning_neuron_decoder
+
+

@@ -1,0 +1,8 @@
+﻿Backpropagatable
+=========================================
+
+.. currentmodule:: talamo.pipeline.elements
+
+.. autoclass:: Backpropagatable
+    :show-inheritance:
+    :members:

@@ -1,0 +1,13 @@
+.. include:: quantization.rst
+
+Quantization tutorials
+----------------------
+
+.. toctree::
+    :maxdepth: 3
+    :titlesonly:
+    :glob:
+
+    post_training_quantization
+    quantization_aware_training
+    hardware_aware_quantization

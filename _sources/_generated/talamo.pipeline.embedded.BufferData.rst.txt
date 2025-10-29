@@ -1,0 +1,8 @@
+﻿BufferData
+===================================
+
+.. currentmodule:: talamo.pipeline.embedded
+
+.. autoclass:: BufferData
+    :show-inheritance:
+    :members:

@@ -1,0 +1,8 @@
+﻿Layer
+======================
+
+.. currentmodule:: talamo.snn.layer
+
+.. autoclass:: Layer
+    :show-inheritance:
+    :members:

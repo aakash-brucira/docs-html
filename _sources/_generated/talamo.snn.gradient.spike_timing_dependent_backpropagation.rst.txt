@@ -1,0 +1,8 @@
+﻿spike_timing_dependent_backpropagation
+==========================================================
+
+.. currentmodule:: talamo.snn.gradient
+
+.. autofunction:: spike_timing_dependent_backpropagation
+
+

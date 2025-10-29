@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recorder &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ModelMetrics" href="talamo.utils.recording.ModelMetrics.html" />
+    <link rel="prev" title="talamo.utils.recording" href="../api/utils/recording.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api/index.html">Modules</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../api/pytorch_ext/index.html">talamo.snn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/callbacks/index.html">talamo.callbacks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/encoders/index.html">talamo.encoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/decoders/index.html">talamo.decoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/device/index.html">talamo.device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/initializers/index.html">talamo.initializers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/quantization/index.html">talamo.quantization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/pipeline/index.html">talamo.pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/mapper/index.html">talamo.mapper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hardware/index.html">talamo.hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/training/index.html">talamo.training</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../api/utils/index.html">talamo.utils</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../api/utils/data.html">talamo.utils.data</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../api/utils/recording.html">talamo.utils.recording</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Recorder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.utils.recording.ModelMetrics.html">ModelMetrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.utils.recording.LoggingContext.html">LoggingContext</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="talamo.utils.TrainableParamDict.html">TrainableParamDict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="talamo.utils.ParameterReference.html">ParameterReference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="talamo.utils.save_checkpoint.html">save_checkpoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="talamo.utils.load_checkpoint.html">load_checkpoint</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/topologyzoo/index.html">talamo.topologyzoo</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api/index.html">Modules</a></li>
+          <li class="breadcrumb-item"><a href="../api/utils/index.html">talamo.utils</a></li>
+          <li class="breadcrumb-item"><a href="../api/utils/recording.html">talamo.utils.recording</a></li>
+      <li class="breadcrumb-item active">Recorder</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/_generated/talamo.utils.recording.Recorder.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<section id="recorder">
+<h1>Recorder<a class="headerlink" href="#recorder" title="Permalink to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">talamo.utils.recording.</span></span><span class="sig-name descname"><span class="pre">Recorder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_performance_metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Recorder that collects metadata, training and evaluating metrics and network state and activity.</p>
+<p>All recorded data can be accessed through the function <cite>get_data_log()</cite>. This returns a dictionary with the recorded
+data. Which data is recorded is controlled through the <cite>record_data</cite> and <cite>model_performance_metrics</cite> arguments. When
+recording everything, the dictionary contains the following type of data:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;accuracy&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="c1"># The accuracy at the end of each epoch</span>
+        <span class="mf">0.21814671158790588</span><span class="p">,</span>
+        <span class="mf">0.22972972691059113</span><span class="p">,</span>
+        <span class="o">...</span>
+    <span class="p">],</span>
+
+    <span class="s2">&quot;predicted_class&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="c1"># The predicted class for each sample. Note: if the dataloader shuffles the data, then these predictions</span>
+        <span class="c1"># will be shuffled as well!</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="o">...</span>
+    <span class="p">],</span>
+
+    <span class="c1"># Note: `loss` is only available when training</span>
+    <span class="s2">&quot;loss&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="c1"># The loss at the end of each epoch</span>
+        <span class="mf">15.792746543884277</span><span class="p">,</span>
+        <span class="mf">7.603270053863525</span><span class="p">,</span>
+        <span class="o">...</span>
+    <span class="p">],</span>
+
+    <span class="c1"># Note: `learning_rate` is only available when training</span>
+    <span class="s2">&quot;learning_rate&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="c1"># The learning rate at the end of each epoch</span>
+        <span class="mf">0.2</span><span class="p">,</span>
+        <span class="mf">0.2</span><span class="p">,</span>
+        <span class="o">...</span>
+    <span class="p">],</span>
+
+    <span class="c1"># Note: `gradients` is only available when training</span>
+    <span class="s2">&quot;gradients&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span> <span class="c1"># Epoch 0</span>
+            <span class="c1"># Average gradients - averaged over all batches that were processed during the epoch</span>
+            <span class="s2">&quot;snn_step.0.synapses.weight&quot;</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">],</span>  <span class="c1"># Average gradients of the weight parameter of layer 0</span>
+            <span class="s2">&quot;snn_step.1.synapses.weight&quot;</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">],</span>  <span class="c1"># Average gradients of the weight parameter of layer 1</span>
+        <span class="p">},</span>
+        <span class="p">{</span> <span class="c1"># Epoch 1</span>
+            <span class="c1"># Average gradients</span>
+        <span class="p">},</span>
+        <span class="o">...</span>
+    <span class="p">],</span>
+
+    <span class="s2">&quot;average_spikes_per_layer&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span> <span class="c1"># Epoch 0</span>
+            <span class="s2">&quot;snn_step.0&quot;</span><span class="p">:</span> <span class="p">[],</span>  <span class="c1"># Average number of spikes produced by each neuron of layer 0</span>
+            <span class="s2">&quot;snn_step.1&quot;</span><span class="p">:</span> <span class="p">[],</span>  <span class="c1"># Average number of spikes produced by each neuron of layer 0</span>
+        <span class="p">},</span>
+        <span class="p">{</span> <span class="c1"># Epoch 1</span>
+            <span class="o">...</span>
+        <span class="p">},</span>
+        <span class="o">...</span>
+    <span class="p">],</span>
+
+    <span class="s2">&quot;spike_raster&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span> <span class="c1"># Epoch 0</span>
+            <span class="s2">&quot;snn_step.0&quot;</span><span class="p">:</span> <span class="p">[],</span>  <span class="c1"># The spikes produced by each neuron of layer 0 for the first batch</span>
+            <span class="s2">&quot;snn_step.1&quot;</span><span class="p">:</span> <span class="p">[],</span>  <span class="c1"># The spikes produced by each neuron of layer 1 for the first batch</span>
+        <span class="p">},</span>
+        <span class="p">{</span> <span class="c1"># Epoch 1</span>
+            <span class="o">...</span>
+        <span class="p">},</span>
+        <span class="o">...</span>
+    <span class="p">],</span>
+
+    <span class="s2">&quot;weights&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span> <span class="c1"># Epoch 0</span>
+            <span class="s2">&quot;snn_step.0.synapses.weight&quot;</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">],</span>  <span class="c1"># The weights of layer 0 at the end of the epoch</span>
+            <span class="s2">&quot;snn_step.1.synapses.weight&quot;</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">],</span>  <span class="c1"># The weights of layer 1 at the end of the epoch</span>
+        <span class="p">},</span>
+        <span class="p">{</span> <span class="c1"># Epoch 1</span>
+            <span class="o">...</span>
+        <span class="p">},</span>
+        <span class="o">...</span>
+    <span class="p">],</span>
+
+    <span class="c1"># Note: `weights_change` is only available when training</span>
+    <span class="s2">&quot;weights_change&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span> <span class="c1"># Epoch 0</span>
+            <span class="s2">&quot;snn_step.0.synapses.weight&quot;</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">],</span>  <span class="c1"># The weight change since the start of the epoch, for layer 0</span>
+            <span class="s2">&quot;snn_step.0.synapses.weight&quot;</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">],</span>  <span class="c1"># The weight change since the start of the epoch, for layer 1</span>
+        <span class="p">},</span>
+        <span class="p">{</span> <span class="c1"># Epoch 1</span>
+            <span class="o">...</span>
+        <span class="p">},</span>
+        <span class="o">...</span>
+    <span class="p">],</span>
+
+    <span class="s2">&quot;full_trace&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;full_spikes_trace&quot;</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span> <span class="c1"># Epoch 0</span>
+                <span class="s2">&quot;snn_step.0&quot;</span><span class="p">:</span> <span class="p">[],</span>  <span class="c1"># Spikes produced by layer 0 for each timestep for each sample in the dataset</span>
+                <span class="s2">&quot;snn_step.1&quot;</span><span class="p">:</span> <span class="p">[],</span>  <span class="c1"># Spikes produced by layer 1 for each timestep for each sample in the dataset</span>
+            <span class="p">},</span>
+            <span class="p">{</span> <span class="c1"># Epoch 1</span>
+                <span class="o">...</span>
+            <span class="p">},</span>
+            <span class="o">...</span>
+        <span class="p">],</span>
+        <span class="s2">&quot;full_membrane_potential_trace&quot;</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span> <span class="c1"># Epoch 0</span>
+                <span class="c1"># The membrane potential at the end of each timestep for all neurons in layer 0 for each sample</span>
+                <span class="s2">&quot;snn_step.0&quot;</span><span class="p">:</span> <span class="p">[],</span>
+
+                <span class="c1"># The membrane potential at the end of each timestep for all neurons in layer 1 for each sample</span>
+                <span class="s2">&quot;snn_step.1&quot;</span><span class="p">:</span> <span class="p">[],</span>
+            <span class="p">},</span>
+            <span class="p">{</span> <span class="c1"># Epoch 1</span>
+                <span class="o">...</span>
+            <span class="p">},</span>
+            <span class="o">...</span>
+        <span class="p">]</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Note that the names used in the example output data, such as <cite>“snn_step.0”</cite>, are just examples. <cite>“snn_step”</cite> is the
+unique name of the SNN, which you can customize (by passing a different <cite>unique_name</cite> to the <cite>__init__</cite> function of
+the <cite>Snn</cite> class). The number <cite>“0”</cite> is the name of the layer, which can also be changed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>record_data</strong> – <p>Specify which data or trace to record during training, these will be available in the <code class="docutils literal notranslate"><span class="pre">Recorder</span></code>
+object and the <code class="docutils literal notranslate"><span class="pre">Tensorboard</span></code> callback. Can be a singular string or a list of strings. Every recording will
+be done per epoch. By default, loss, accuracy and learning rate will always be recorded even when
+<code class="docutils literal notranslate"><span class="pre">record_data</span> <span class="pre">=</span> <span class="pre">None</span></code>.</p>
+<p>The following arguments are available:</p>
+<blockquote>
+<div><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>: all possible data and trace will be recorded. Be aware that this will slow down training
+time noticeably.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;probe&quot;</span></code>: records output data of each step in the pipeline that is configured with a probe.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;gradients&quot;</span></code>: the gradients of all trainable parameters in each layer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;learning_rate&quot;</span></code>: the learning rate used in each epoch.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;predicted_class&quot;</span></code>: all the predicted classes. Will only be recorded in the <code class="docutils literal notranslate"><span class="pre">Recorder</span></code> object.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;spike_raster&quot;</span></code>: spikes elicited by all neurons. To conserve runtime performance, only the first
+10 samples of the first batch will be recorded.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;average_output_spikes&quot;</span></code>: for each neuron in the output layer records the total number of spikes
+per training example.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;average_spikes_per_layer&quot;</span></code>: for each layer records the total number of spikes per training example</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;weights&quot;</span></code>: the weights of every layer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;weights_change&quot;</span></code>: the change in weights for every layer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;full_spikes_trace&quot;</span></code>: the spikes for all layers at single/different epochs given by the epoch
+parameter</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;full_membrane_potential_trace&quot;</span></code>: the membrane potential for all layers at single/different epochs
+given by the epoch parameter</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;full_trace&quot;</span></code>: both spikes and membrane potential for all layers at single/different epochs
+given by the epoch parameter</p></li>
+</ul>
+</div></blockquote>
+<p>The <code class="docutils literal notranslate"><span class="pre">full_trace</span></code>, <code class="docutils literal notranslate"><span class="pre">full_membrane_potential_trace</span></code> and <code class="docutils literal notranslate"><span class="pre">full_spikes_trace</span></code> are not supported
+by tensorboard, so they will not show up in tensorboard plots.</p>
+</p></li>
+<li><p><strong>epochs</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]]) – <p>Specify what epochs the trace data should be recorded for during the training.
+- If None provided, then trace data will be recorded for all epochs
+- If list of integers provided, then trace data will be recorded for only those epochs</p>
+<p><code class="docutils literal notranslate"><span class="pre">epochs</span></code> will only work for <code class="docutils literal notranslate"><span class="pre">full_spikes_trace</span></code>, <code class="docutils literal notranslate"><span class="pre">full_membrane_potential_trace</span></code> and <code class="docutils literal notranslate"><span class="pre">full_trace</span></code>.</p>
+</p></li>
+<li><p><strong>model_performance_metrics</strong> (<a class="reference internal" href="talamo.utils.recording.ModelMetrics.html#talamo.utils.recording.ModelMetrics" title="talamo.utils.recording.ModelMetrics"><em>ModelMetrics</em></a><em>, </em><em>optional</em>) – A metrics object which will have some metrics that
+can be stored in the recorder. Defaults to <cite>None</cite>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.data_log">
+<span class="sig-name descname"><span class="pre">data_log</span></span><a class="headerlink" href="#talamo.utils.recording.Recorder.data_log" title="Permalink to this definition"></a></dt>
+<dd><p>Data container for recorded variables</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.meta_data">
+<span class="sig-name descname"><span class="pre">meta_data</span></span><a class="headerlink" href="#talamo.utils.recording.Recorder.meta_data" title="Permalink to this definition"></a></dt>
+<dd><p>Data container for metadata</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.__repr__">
+<span class="sig-name descname"><span class="pre">__repr__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.__repr__" title="Permalink to this definition"></a></dt>
+<dd><p>Creates a string representation of the Recorder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A string representation of this object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.del_probabilities_recording">
+<span class="sig-name descname"><span class="pre">del_probabilities_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.del_probabilities_recording" title="Permalink to this definition"></a></dt>
+<dd><p>Removes the probabilities from the data log.
+:meta private:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_accuracy_recording">
+<span class="sig-name descname"><span class="pre">get_accuracy_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_accuracy_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of accuracy in a list. Length of list equal to the number of recordings</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_average_output_spikes_recording">
+<span class="sig-name descname"><span class="pre">get_average_output_spikes_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_average_output_spikes_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of average output spikes in a list. Length of list equal to the number of recordings</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_average_spikes_per_layer_recording">
+<span class="sig-name descname"><span class="pre">get_average_spikes_per_layer_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_average_spikes_per_layer_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of gradients in a list. Length of list equal to the number of recordings</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_confusion_matrix_recording">
+<span class="sig-name descname"><span class="pre">get_confusion_matrix_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_confusion_matrix_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of confusion matrix in a list. Length of list equal to the number of recordings</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_custom_log">
+<span class="sig-name descname"><span class="pre">get_custom_log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_custom_log" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the value of a custom log.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – The name of the log.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code></a>]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The value of the log.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_data_log">
+<span class="sig-name descname"><span class="pre">get_data_log</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_data_log" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The data log of all the recorded variables</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_gradients_recording">
+<span class="sig-name descname"><span class="pre">get_gradients_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_gradients_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of gradients in a list. Length of list equal to the number of recordings</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_hyperparameters">
+<span class="sig-name descname"><span class="pre">get_hyperparameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_hyperparameters" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A dictionary containing the hyperparameters.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_if_encoder_threshold_recording">
+<span class="sig-name descname"><span class="pre">get_if_encoder_threshold_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_if_encoder_threshold_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of encoder threshold in a list. Length of list equal to the number of recordings</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_learning_rate_recording">
+<span class="sig-name descname"><span class="pre">get_learning_rate_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_learning_rate_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of learning rate in a list. Length of list equal to the number of recordings</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_loss_recording">
+<span class="sig-name descname"><span class="pre">get_loss_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_loss_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of loss in a list. Length of list equal to the number of recordings</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_membrane_potential_trace">
+<span class="sig-name descname"><span class="pre">get_membrane_potential_trace</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_membrane_potential_trace" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of membrane potential stored in the form of dictionary</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)">dict</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_metadata">
+<span class="sig-name descname"><span class="pre">get_metadata</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_metadata" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The metadata as a dictionary</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_model_metrics_recording">
+<span class="sig-name descname"><span class="pre">get_model_metrics_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_model_metrics_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of metrics in a dictionary.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_neuron_bias_recording">
+<span class="sig-name descname"><span class="pre">get_neuron_bias_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_neuron_bias_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of neuron bias in a list. Length of list equal to the number of recordings</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_neuron_threshold_recording">
+<span class="sig-name descname"><span class="pre">get_neuron_threshold_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_neuron_threshold_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of neuron threshold in a list. Length of list equal to the number of recordings</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_predicted_class_recording">
+<span class="sig-name descname"><span class="pre">get_predicted_class_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_predicted_class_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of the predicted class labels. Length of list equal to the number of recordings.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_probabilities_recording">
+<span class="sig-name descname"><span class="pre">get_probabilities_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_probabilities_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Probabilities after evaluating the model.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)">torch.Tensor</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_probe">
+<span class="sig-name descname"><span class="pre">get_probe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_probe" title="Permalink to this definition"></a></dt>
+<dd><p>Get the recorder intermediate pipeline step outputs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Intermediate pipeline step outputs.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_spike_raster_recording">
+<span class="sig-name descname"><span class="pre">get_spike_raster_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_spike_raster_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of spike rasters in a list. Length of list equal to the number of recordings</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_spike_trace">
+<span class="sig-name descname"><span class="pre">get_spike_trace</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_spike_trace" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of spike raw data stored in the form of dictionary</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)">dict</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_true_class_recording">
+<span class="sig-name descname"><span class="pre">get_true_class_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_true_class_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of the true_class class labels. Length of list equal to the number of recordings.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_weights_change">
+<span class="sig-name descname"><span class="pre">get_weights_change</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_weights_change" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of change in weights in a list. Length of list equal to the number of recordings</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.get_weights_recording">
+<span class="sig-name descname"><span class="pre">get_weights_recording</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.get_weights_recording" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recordings of weights in a list. Length of list equal to the number of recordings</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.on_batch_end">
+<span class="sig-name descname"><span class="pre">on_batch_end</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.on_batch_end" title="Permalink to this definition"></a></dt>
+<dd><p>Aggregates data produced while executing the training step for a batch.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.on_epoch_end">
+<span class="sig-name descname"><span class="pre">on_epoch_end</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.on_epoch_end" title="Permalink to this definition"></a></dt>
+<dd><p>Aggregates data produced while executing the training loop for an epoch.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.on_epoch_start">
+<span class="sig-name descname"><span class="pre">on_epoch_start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">epoch</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.on_epoch_start" title="Permalink to this definition"></a></dt>
+<dd><p>Clears aggregated data from the previous epoch and record the epoch number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>epoch</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – The current epoch number.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.record_custom_log">
+<span class="sig-name descname"><span class="pre">record_custom_log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.record_custom_log" title="Permalink to this definition"></a></dt>
+<dd><p>Logs a single metric to the data log.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – The name of the log.</p></li>
+<li><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The value of the log.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.recording.Recorder.record_probe">
+<span class="sig-name descname"><span class="pre">record_probe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_output_dataset</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.recording.Recorder.record_probe" title="Permalink to this definition"></a></dt>
+<dd><p>Records output data of a specific step of the pipeline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>step_name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – The unique name of the step that produced the data.</p></li>
+<li><p><strong>step_output_dataset</strong> – The produced data.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../api/utils/recording.html" class="btn btn-neutral float-left" title="talamo.utils.recording" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="talamo.utils.recording.ModelMetrics.html" class="btn btn-neutral float-right" title="ModelMetrics" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

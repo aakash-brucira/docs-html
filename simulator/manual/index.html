@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoC Simulator Manual &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="SoC Simulator Debugging" href="../debugging/index.html" />
+    <link rel="prev" title="SoC Simulator Overview" href="../overview/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">SoC Simulator</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview/index.html">SoC Simulator Overview</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">SoC Simulator Manual</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/index.html">SoC Simulator Debugging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../limitations/index.html">SoC Simulator Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">Modules</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">SoC Simulator</a></li>
+      <li class="breadcrumb-item active">SoC Simulator Manual</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/simulator/manual/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<section id="soc-simulator-manual">
+<h1>SoC Simulator Manual<a class="headerlink" href="#soc-simulator-manual" title="Permalink to this heading"></a></h1>
+<p>There are two ways to run the simulator:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Using <a class="reference internal" href="#command-line-interface"><span class="std std-ref">command line interface</span></a></p></li>
+<li><p>Using the <a class="reference internal" href="#python-api"><span class="std std-ref">Python API</span></a></p></li>
+</ul>
+</div></blockquote>
+<section id="command-line-interface">
+<h2>Command Line Interface<a class="headerlink" href="#command-line-interface" title="Permalink to this heading"></a></h2>
+<p>The command line interface of the SoC simulator is a standalone executable that can be used to run firmware binaries on the virtual C1 SoC chip.
+The simulator can be started with the <code class="docutils literal notranslate"><span class="pre">talamo-soc-sim</span></code> command. It will be available after the talamo SDK package is installed. It accepts
+the following flags to control the execution:</p>
+<dl>
+<dt><strong>--binary</strong></dt><dd><p>Specifies the path to the firmware binary (ELF files compiled with Spine) to be loaded and executed in the simulator.</p>
+</dd>
+<dt><strong>--characterization</strong></dt><dd><p>Configure simulated chip according to the values specified in characterization file.</p>
+</dd>
+<dt><strong>--cnn-model</strong></dt><dd><p>Load model from a specified ONNX file. Firmware can perform inference using <cite>void network(void* input, void* output)</cite> function.</p>
+</dd>
+<dt><strong>--debugGdb</strong></dt><dd><p>Enable the remote GDB server in the simulator. This is required to be able to attach the GDB debugger to the simulator and will result
+in the simulator waiting for the debugger to attach before starting the firmware execution.</p>
+<p>The remote GDB debugger allows closer inspection of the RISC-V firmware loaded into the simulator to help with development.
+It can be attached to the simulator, and the execution can be controlled with breakpoints, stepping, and variable inspection.
+Regular remote GDB commands can be used to control the execution of the firmware.</p>
+</dd>
+<dt><strong>--trace</strong></dt><dd><p>The trace logs are organized into topics, which can be selectively enabled.
+The topics are mainly organized around device types.
+Multiple topics can be enabled at the same time in a comma separated list and the current set of selections is the following:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bus</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">memory</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scheduler</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">emu</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">clint</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">uart</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">spikein</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">spikeout</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">anr</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dnr</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verbose</span></code></p></li>
+</ul>
+<p>The trace logs are printed to the standard output or the path specified by <code class="docutils literal notranslate"><span class="pre">--trace-output</span></code>.</p>
+</dd>
+<dt><strong>--trace-output</strong></dt><dd><p>Specifies the path of the output file to store the trace output, or stderr in case of <code class="docutils literal notranslate"><span class="pre">-</span></code>.</p>
+</dd>
+<dt><strong>--uart-port</strong></dt><dd><p>Specifies the port number to be used for the UART communication.
+The hardware can communicate with the “host” environment via a UART port and it can be simulated in the SoC Simulator as well.</p>
+</dd>
+</dl>
+<section id="examples">
+<h3>Examples<a class="headerlink" href="#examples" title="Permalink to this heading"></a></h3>
+<p>Simple execution of “my_firmware” binary:</p>
+<p><code class="docutils literal notranslate"><span class="pre">talamo-soc-sim</span> <span class="pre">--binary</span> <span class="pre">my_firmware.elf</span></code></p>
+<p>Logging some trace topics:</p>
+<p><code class="docutils literal notranslate"><span class="pre">talamo-soc-sim</span> <span class="pre">--binary</span> <span class="pre">my_firmware.elf</span> <span class="pre">--trace=cpu,emu,uart</span> <span class="pre">--trace-output=logs.txt</span></code></p>
+<p>Debugging the firmware with GDB:</p>
+<p><code class="docutils literal notranslate"><span class="pre">talamo-soc-sim</span> <span class="pre">--binary</span> <span class="pre">my_firmware.elf</span> <span class="pre">--debugGdb</span></code></p>
+<p>Please note that the GDB debugger needs to be started separately. For more information, see the <a class="reference internal" href="../debugging/index.html#socsimulatordebugging"><span class="std std-ref">SoC Simulator Debugging</span></a> section.</p>
+</section>
+</section>
+<section id="python-api">
+<h2>Python API<a class="headerlink" href="#python-api" title="Permalink to this heading"></a></h2>
+<p>It is very easy to access SoC simulator using Python API. You need to set <code class="docutils literal notranslate"><span class="pre">simulate=True</span></code> in <span class="xref std std-ref">C1 SoC class</span>, then it will
+run the embdedded application in the simulator instead of the real hardware. The Python interface will set the value of flag <code class="docutils literal notranslate"><span class="pre">--binary</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--uart-port</span></code> automatically. You can pass the additional arguments as a string to the simulator using the <code class="docutils literal notranslate"><span class="pre">simulate_extra</span></code> parameter.</p>
+<p>For a detailed example of using SoC simulator via Python API in a real use case, please refer to the <a class="reference internal" href="../../tutorials/pipeline/embedded_pipeline_example.html#Embedded-application-example"><span class="std std-ref">embedded application tutorial</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../overview/index.html" class="btn btn-neutral float-left" title="SoC Simulator Overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../debugging/index.html" class="btn btn-neutral float-right" title="SoC Simulator Debugging" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+.. _SoCSimulatorLimitations:
+
+SoC Simulator Limitations
+=========================
+
+The precise timings and cycle counts might be different than the hardware, but we aim to keep the behavior the same, by estimating the latencies besides the transaction order.
+
+Some features are not completely implemented, such as: sDMA, DMA_filter, boot ROM, SPI, I2C, I2S, and watchdog timer.
+
+In our tests, simulation showed to be around 3x slower than the hardware, but it is still useful for interactive debugging and development.

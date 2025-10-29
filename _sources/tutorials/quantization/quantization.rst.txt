@@ -1,0 +1,56 @@
+.. _quantization:
+
+Quantization
+============
+
+Quantization is the process of mapping a set of high precision values to smaller set of value with less bits,
+to reduce storage space and improve computation efficiency. It's commonly used in
+digital signal processing and embedded computing to approximate a (real world) value with a digital representation
+that limits the range and precision of the value. The difference between the (real world) value and the quantized value is
+known as the **quantization error**, caused by operations such as **rounding** and **truncation**.
+
+
+.. figure:: ../../_static/quantization.png
+    :scale: 50 %
+    :align: center
+
+    Quantization of 32-bit floating point numbers to 8-bit integers
+
+
+
+Quantization in (Spiking) Neural Networks
+-----------------------------------------
+
+A (Spiking) Neural Network model can have many trainable parameters e.g. weights, biases.
+By default, most of the neural network frameworks store these parameters in 32-bit floating-point numbers in order to have higher
+precision. However, when the network model is deployed to resource-constraint embedded platforms, the floating-point parameters have
+a few issues:
+
+- The embedded platform is normally limited in memory size, so there might not be enough space to store the weights in 32-bit precision
+
+- The compute power of a embedded platform is normally limited, the floating-point operation may take longer time then cannot meet the real-time requirement
+
+- To reduce power and design complexity, some embedded system doesn't have floating-point computation unit
+
+Thus, to be able to deploy a model on embedded platform, quantization is required. During quantization, a model's parameters and activations are
+converted from 32-bit floating-point numbers to 8-bit integers. In some cases, it can be further reduced to 4-bit or even 1-bit integers. The loss of precision due to
+quantization may lead to certain amount of performance drop. In this tutorial, we will present a few common quantization method, and also explain how
+to minimize the performance drop of a network model running on our processor.
+
+
+In practice there are three ways of quantizing your (S)NN model parameters
+
+- **Post training quantization**:
+    Apply quantization on a pre-trained model with floating point parameters and convert them to 8-bit integers.
+
+- **Quantization aware training**:
+    Quantize the parameters during training of the model. The gradients are computed based on the quantized parameters.
+    This will often result in a better performing model compared to *post-training quantization*.
+
+- **Hardware aware training**:
+    Quantize the parameters during training of the model, and take the hardware characteristics into consideration. This could
+    further reduce the performance loss on a real processor. This is only useful when you train a network with analog neuron and
+    synapse.
+
+
+In the tutorials shown below we'll explore these three approaches and see how you can apply them to your models with Talamo's API.

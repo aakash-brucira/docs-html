@@ -1,0 +1,8 @@
+﻿top2diff_decoder
+==========================================
+
+.. currentmodule:: talamo.snn.regularization
+
+.. autofunction:: top2diff_decoder
+
+

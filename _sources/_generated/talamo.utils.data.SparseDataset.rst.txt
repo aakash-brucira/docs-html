@@ -1,0 +1,8 @@
+﻿SparseDataset
+===============================
+
+.. currentmodule:: talamo.utils.data
+
+.. autoclass:: SparseDataset
+    :show-inheritance:
+    :members:

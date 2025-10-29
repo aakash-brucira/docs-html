@@ -1,0 +1,8 @@
+﻿SpikeRasterDataset
+====================================
+
+.. currentmodule:: talamo.utils.data
+
+.. autoclass:: SpikeRasterDataset
+    :show-inheritance:
+    :members:

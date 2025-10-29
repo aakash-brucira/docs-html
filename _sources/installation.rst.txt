@@ -1,0 +1,131 @@
+************
+Installation
+************
+
+Prerequisites
+=============
+
+Supported Linux Distributions
+-----------------------------
+Currently, the Talamo SDK package is built and tested for the following Linux Distributions
+
+* Ubuntu 20.04
+* Ubuntu 22.04
+* Debian 11
+
+Other Linux distributions e.g. Fedora, CentOS might also work if all the dependencies are met.
+
+Supported Python Versions
+-------------------------
+Talamo SDK package is built and tested for the following Python versions:
+
+* Python 3.8
+* Python 3.9
+* Python 3.10
+* Python 3.11
+* Python 3.12
+
+The use of a virtual environment is recommended either with `virtualenv` or anaconda.
+
+Required setup for Pulsar EVK (IgnisCore) board usage
+-----------------------------------------------------
+
+* The libusb 1.0 library is used to communicate with the IgnisCore board
+
+.. code-block:: bash
+
+    sudo apt install libusb-1.0-0
+
+* A `udev` configuration file is required to modify the USB device permissions. The following file should be written to ``/etc/udev/rules.d/12-talamo-sdk.rules``:
+
+::
+
+     # /etc/udev/rules.d/12-talamo-sdk.rules
+
+     SUBSYSTEM=="usb", ATTR{idVendor}=="0403", ATTR{idProduct}=="6011", GROUP="plugdev", MODE="0664", TAG+="uaccess"
+
+* Once the file is written, the `udev` daemon must be instructed to refresh its rules
+
+.. code-block:: bash
+
+   sudo udevadm control --reload-rules
+   sudo udevadm trigger
+
+* Users of the IgnisCore board must be added to both the `plugdev` and `dialout` groups:
+
+.. code-block:: bash
+
+     sudo adduser $USER plugdev
+     sudo adduser $USER dialout
+
+.. note::
+
+   If the group membership of the current logged in user is modified then that user must log out and back in again before attempting to use the Talamo SDK package.
+
+
+
+
+Install the Package
+========================
+
+1. Create a new virtual environment with a selected Python version (using Python 3.10 as example)
+
+.. code-block:: bash
+
+    pip install virtualenv
+    virtualenv -p python3.10 myenv
+
+2. Activate the virtual environment
+
+.. code-block:: bash
+
+    source myenv/bin/activate
+
+3. Install the Talamo SDK package
+
+.. parsed-literal::
+
+    pip install talamo-|release|-cp310-cp310-linux_x86_64.whl
+
+4. Install the snp_interface dependency (only required for IgnisCore board usage)
+
+.. parsed-literal::
+
+   pip3 install snp_interface-|snp_interface_release|-py3-none-any.whl
+
+5. Install the sensortools dependency (only required to read data from sensors)
+
+.. parsed-literal::
+
+    pip3 install sensortools-|sensortools_release|-py3-none-any.whl
+
+
+Verify the Installation
+=======================
+
+To make sure the Talamo SDK package has been installed correctly, run this command
+
+.. code-block:: bash
+
+    python -c "import talamo; print(talamo.__version__)"
+
+It should return the version number if the Talamo SDK package has been installed correctly.
+
+
+Connect the IgnisCore Board
+===========================
+
+Before deploying to the IgnisCore using the Talamo SDK, the board must be
+connected to the PC using a USB-C cable. Contact with components and
+connectors should be limited when handling the board.
+
+Either a USB2 or USB3 port can be used, and it is recommended that the Igniscore
+board is connected directly to the PC rather than via a USB hub.
+
+When connected, the power indicator LEDs will be lit as shown below. Once the
+Talamo SDK package is communicating with the board, the USB activity LED will
+also flash.
+
+.. image:: _static/igniscore_board-leds.png
+   :align: center
+

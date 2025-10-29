@@ -1,0 +1,8 @@
+﻿fast_sigmoid_surrogate_gradient_descent
+===========================================================
+
+.. currentmodule:: talamo.snn.gradient
+
+.. autofunction:: fast_sigmoid_surrogate_gradient_descent
+
+

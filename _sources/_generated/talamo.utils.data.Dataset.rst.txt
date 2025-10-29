@@ -1,0 +1,8 @@
+﻿Dataset
+=========================
+
+.. currentmodule:: talamo.utils.data
+
+.. autoclass:: Dataset
+    :show-inheritance:
+    :members:

@@ -1,0 +1,17 @@
+.. _pipeline_util:
+
+talamo.pipeline.util
+=======================
+
+.. automodule:: talamo.pipeline.util
+
+
+Methods
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    random_split
+    stratified_split

@@ -1,0 +1,24 @@
+.. _api_initializers:
+
+talamo.initializers
+=======================
+
+.. automodule:: talamo.initializers
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    Initializer
+    RandomInitializer
+    RandomNormal
+    RandomUniform
+    XavierUniform
+    FluctuationDriven
+    Zeros
+    Ones
+    Constant
+    Copy

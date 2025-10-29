@@ -1,0 +1,8 @@
+﻿SpikeCountRegularizer
+===============================================
+
+.. currentmodule:: talamo.snn.regularization
+
+.. autoclass:: SpikeCountRegularizer
+    :show-inheritance:
+    :members:

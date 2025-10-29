@@ -1,0 +1,1613 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "vscode": {
+     "languageId": "raw"
+    }
+   },
+   "source": [
+    "# Embedded application example"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Contents\n",
+    "\n",
+    "[0. Terminology](#0.-Terminology)  \n",
+    "[1. Introduction](#1.-Introduction)  \n",
+    "[2. Simple Pipeline with Built-in Kernels](#2.-Simple-Pipeline-with-Built-in-Kernels)  \n",
+    "[3. Pipeline with Custom Kernels](#3.-Pipeline-with-Custom-Kernels)  \n",
+    "[4. Additional & advanced features](#4.-Additional-&-advanced-features)  \n",
+    "[5. Limitations](#5.-Limitations)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 0. Terminology\n",
+    "\n",
+    "### Kernel\n",
+    "A kernel is a computational logic that is represented by a pipeline step. It has a Python implementaton and an embedded C counterpart as well. In some cases, mutliple kernels may be grouped together inside the same pipeline step, for example, the processing logic and the necessary data type conversion.\n",
+    "\n",
+    "**Type of kernels**:\n",
+    "\n",
+    "* **Built-in Kernels**: Predefined kernels provided by the Pipeline API. The current built-in kernels include MFCC, SNN_ANR, SNN_DNR, CNN, I&F Encoder, Rate Decoder, Display, Host Input, Host Output. For more details please check the API reference of each [built-in kernel](../../api/pipeline/elements.rst).\n",
+    "* **Custom Kernels**: User-defined kernels that extend the pipeline by implementing specialized processing logic.\n",
+    "\n",
+    "### Host\n",
+    "The host refers to the system that runs the pipeline development environment. It is typically a computer (e.g., a PC or a workstation) where users:\n",
+    "\n",
+    "* Prototype the pipeline in Python.\n",
+    "* Generate embedded code for deployment.\n",
+    "* Communicate with the embedded system (e.g., sending input data, receiving results)."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 1. Introduction\n",
+    "\n",
+    "In this tutorial, we introduce a powerful pipeline generation feature that enables users to rapidly prototype application pipelines in Python. This approach allows for quick experimentation and performance evaluation before transitioning seamlessly to embedded application code. Once the user is satisfied with the pipeline’s behavior, our API provides an effortless way to generate optimized embedded code and deploy it on hardware—all within the Python environment.\n",
+    "\n",
+    "To support different application needs, we offer two key approaches for pipeline generation:\n",
+    "\n",
+    "* **Creating a pipeline with built-in kernels** – Utilize pre-defined, optimized kernels to quickly assemble and test a processing pipeline.\n",
+    "* **Creating a pipeline with custom kernels** – Define and integrate custom kernels for more specialized use cases, offering flexibility for unique application requirements.\n",
+    "\n",
+    "\n",
+    "In this example, we will demonstrate both use cases, guiding you through the steps to design, test, and deploy an embedded pipeline using our Python API. By the end, you will have a clear understanding of how to leverage this feature for efficient software-to-hardware development workflows.\n",
+    "\n",
+    "Before running this notebook we should set-up a few things:\n",
+    "\n",
+    "* Download latest version of `Spine` and `Spine tools`.\n",
+    "* Set the correct paths to `SPINE_DIR` and `SPINE_TOOLS` in the next cell.\n",
+    "\n",
+    "*(If you are using our release docker, these steps are configured already)*"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:53:58.645969Z",
+     "start_time": "2025-07-31T15:53:58.638905Z"
+    }
+   },
+   "outputs": [],
+   "source": [
+    "import os\n",
+    "\n",
+    "if \"SPINE_DIR\" not in os.environ:\n",
+    "    # This is a placeholder, you can set it to the actual path if needed\n",
+    "    SPINE_DIR = \"\"\n",
+    "    os.environ[\"SPINE_DIR\"] = SPINE_DIR\n",
+    "\n",
+    "if \"SPINE_TOOLS\" not in os.environ:\n",
+    "    # This is a placeholder, you can set it to the actual path if needed\n",
+    "    SPINE_TOOLS = \"\"\n",
+    "    os.environ[\"SPINE_TOOLS\"] = SPINE_TOOLS"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:54:03.641758Z",
+     "start_time": "2025-07-31T15:53:58.685322Z"
+    }
+   },
+   "outputs": [],
+   "source": [
+    "# Imports\n",
+    "\n",
+    "import librosa\n",
+    "import numpy as np\n",
+    "import torch\n",
+    "\n",
+    "from talamo.device.c1 import Soc\n",
+    "from talamo.pipeline.elements import MFCC\n",
+    "from talamo.pipeline.elements import Pipeline\n",
+    "from talamo.pipeline.elements import PreprocessingStep\n",
+    "from talamo.pipeline.embedded.data_constraint import DataConstraint, DenseDataConstraint\n",
+    "from talamo.pipeline.embedded.datatypes import BufferData, DenseBufferData\n",
+    "from talamo.pipeline.embedded.utils import EmbeddedKernelInfo, EmbeddedKernelParam\n",
+    "from talamo.utils import TrainableParamDict\n",
+    "from talamo.utils.data import Dataset, DenseDataset\n",
+    "from typing import List, Optional"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 2. Simple Pipeline with Built-in Kernels\n",
+    "\n",
+    "In this example, we will create a pipeline with a single step using the `MFCC` kernel and execute it on the embedded device.\n",
+    "\n",
+    "To begin, let's load an audio file and generate a dataset from it:\n",
+    "\n",
+    "*You can download the audio sample from [here](../../_static/embedded_pipeline_files/sample.wav).*"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:54:05.666368Z",
+     "start_time": "2025-07-31T15:54:03.862505Z"
+    }
+   },
+   "outputs": [],
+   "source": [
+    "SAMPLE_PATH = \"../../_static/embedded_pipeline_files/sample.wav\"\n",
+    "\n",
+    "sample, _ = librosa.load(SAMPLE_PATH)\n",
+    "dataset = DenseDataset(sample[None, :])"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "Next, we define the built-in `MFCC` step and encapsulate it within a `Pipeline` object."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:54:05.680683Z",
+     "start_time": "2025-07-31T15:54:05.678063Z"
+    }
+   },
+   "outputs": [],
+   "source": [
+    "mfcc = MFCC(n_mfcc=40, n_fft=512, hop_length=512, n_mels=128, sample_rate=22050)\n",
+    "\n",
+    "pipe = Pipeline([mfcc])"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "Our pipeline is now ready to be deployed on the board. To do this, we need to create a `Soc` object and move the entire pipeline to it.\n",
+    "\n",
+    "Once the pipeline is moved, we simply call it with the dataset. This process will build and launch the application on the board, followed by sending dataset samples to the board for processing."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:54:31.979695Z",
+     "start_time": "2025-07-31T15:54:05.733476Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "make -C /home/labuser01/Git/spine APP=__call__embedded_app mrproper\n",
+      "make[1]: Entering directory '/home/labuser01/Git/spine'\n",
+      "make[2]: Entering directory '/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj'\n",
+      "make[2]: Leaving directory '/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj'\n",
+      "make[1]: Leaving directory '/home/labuser01/Git/spine'\n",
+      "make -C /home/labuser01/Git/spine APP=__call__embedded_app defconfig\n",
+      "make[1]: Entering directory '/home/labuser01/Git/spine'\n",
+      "make[2]: Entering directory '/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj'\n",
+      "  HOSTCC  scripts/basic/fixdep\n",
+      "  GEN     ./Makefile\n",
+      "  HOSTCC  scripts/kconfig/conf.o\n",
+      "  SHIPPED scripts/kconfig/zconf.tab.c\n",
+      "  SHIPPED scripts/kconfig/zconf.lex.c\n",
+      "  SHIPPED scripts/kconfig/zconf.hash.c\n",
+      "  HOSTCC  scripts/kconfig/zconf.tab.o\n",
+      "  HOSTLD  scripts/kconfig/conf\n",
+      "*** Default configuration is based on 'app_c1_defconfig'\n",
+      "#\n",
+      "# configuration written to /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/.config\n",
+      "#\n",
+      "make[2]: Leaving directory '/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj'\n",
+      "make[1]: Leaving directory '/home/labuser01/Git/spine'\n",
+      "make -C /home/labuser01/Git/spine APP=__call__embedded_app\n",
+      "make[1]: Entering directory '/home/labuser01/Git/spine'\n",
+      "make[2]: Entering directory '/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj'\n",
+      "  GEN     ./Makefile\n",
+      "scripts/kconfig/conf  --silentoldconfig -e /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/Kconfig -e /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/Kconfig -e /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/Kconfig Kconfig\n",
+      "  Using /home/labuser01/Git/spine as source for Spine\n",
+      "  GEN     ./Makefile\n",
+      "  CHK     include/generated/version.h\n",
+      "  UPD     include/generated/version.h\n",
+      "  CC      /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.o\n",
+      "  LD      /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/built-in.o\n",
+      "  LD      drivers/adc/built-in.o\n",
+      "  LD      drivers/adv_timer/built-in.o\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.c: In function 'input_done_cb':\n",
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:84:40: warning: statement with no effect [-Wunused-value]\n",
+      "   84 | #define input_sink_buffer_refinc(x, n) (x)\n",
+      "      |                                        ^\n",
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:366:9: note: in expansion of macro 'input_sink_buffer_refinc'\n",
+      "  366 |         input_sink_buffer_refinc(out_buf_sink, input_sink_NUM_CONNECTIONS);\n",
+      "      |         ^~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.c: In function 'mfcc_done_cb':\n",
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:109:39: warning: statement with no effect [-Wunused-value]\n",
+      "  109 | #define mfcc_sink_buffer_refinc(x, n) (x)\n",
+      "      |                                       ^\n",
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:436:9: note: in expansion of macro 'mfcc_sink_buffer_refinc'\n",
+      "  436 |         mfcc_sink_buffer_refinc(out_buf_sink, mfcc_sink_NUM_CONNECTIONS);\n",
+      "      |         ^~~~~~~~~~~~~~~~~~~~~~~\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "  CC      drivers/anr_cfg_bias/inn_anr_cfg_bias.o\n",
+      "  LD      drivers/anr_cfg_bias/built-in.o\n",
+      "  LD      drivers/barrier/built-in.o\n",
+      "  LD      drivers/cif/built-in.o\n",
+      "  CC      drivers/cpr/inn_cpr.o\n",
+      "  LD      drivers/cpr/built-in.o\n",
+      "  LD      drivers/ctx/built-in.o\n",
+      "  CC      drivers/cycle_counter/inn_cycle_counter_cv32e40p.o\n",
+      "  LD      drivers/cycle_counter/built-in.o\n",
+      "  LD      drivers/dma_filter/built-in.o\n",
+      "  LD      drivers/dmic/built-in.o\n",
+      "  LD      drivers/dnr/built-in.o\n",
+      "  CC      drivers/event_manager/inn_emu.o\n",
+      "  LD      drivers/event_manager/built-in.o\n",
+      "  CC      drivers/fft/inn_fft.o\n",
+      "  LD      drivers/fft/built-in.o\n",
+      "  LD      drivers/gp_timer/built-in.o\n",
+      "  CC      drivers/gpio/inn_gpio.o\n",
+      "  LD      drivers/gpio/built-in.o\n",
+      "  CC      drivers/hal/inn_hal_t1.o\n",
+      "  CC      drivers/hal/inn_hal_common.o\n",
+      "  LD      drivers/hal/built-in.o\n",
+      "  LD      drivers/i2c/built-in.o\n",
+      "  LD      drivers/i2s/built-in.o\n",
+      "  LD      drivers/nma/built-in.o\n",
+      "  LD      drivers/otp/built-in.o\n",
+      "  CC      drivers/pmu/inn_pmu.o\n",
+      "  LD      drivers/pmu/built-in.o\n",
+      "  LD      drivers/pwm/built-in.o\n",
+      "  CC      drivers/sdma/inn_sdma.o\n",
+      "  LD      drivers/sdma/built-in.o\n",
+      "  LD      drivers/sgdma/built-in.o\n",
+      "  LD      drivers/snn/built-in.o\n",
+      "  LD      drivers/spi/built-in.o\n",
+      "  LD      drivers/spikein_ifencoder/built-in.o\n",
+      "  CC      drivers/uart/inn_uart.o\n",
+      "  LD      drivers/uart/built-in.o\n",
+      "  LD      drivers/vulture/built-in.o\n",
+      "  LD      drivers/wdt/built-in.o\n",
+      "  LD      drivers/built-in.o\n",
+      "  CC      lib/task/task.o\n",
+      "  AS      lib/task/task_dispatch.o\n",
+      "  LD      lib/task/built-in.o\n",
+      "  LD      lib/built-in.o\n",
+      "  CC      utils/codegen/codegen_riscv_jump.o\n",
+      "  LD      utils/codegen/built-in.o\n",
+      "  CC      utils/console_io/console_uart.o\n",
+      "  LD      utils/console_io/built-in.o\n",
+      "  LD      utils/built-in.o\n",
+      "  CC      core/common/system_init.o\n",
+      "  CC      core/common/irq_handlers.o\n",
+      "  AS      core/common/vectors.o\n",
+      "  AS      core/common/external_handler.o\n",
+      "  CC      core/common/event_handler.o\n",
+      "  CC      core/common/event_model.o\n",
+      "  AS      core/common/event_model_dispatch.o\n",
+      "  LD      core/common/built-in.o\n",
+      "  LD      core/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/aggregate/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/cnn/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/cnn_input_quantization/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/convert_numeric_type/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/display/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostinput/kernel_hostinput_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostinput/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostoutput/kernel_hostoutput_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostoutput/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/ifencoder_sw/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/imu_c1_sensor/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/imu_t1_sensor/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/mfcc/kernel_mfcc_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/mfcc/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/ping/kernel_ping_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/ping/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/rate_decoder_sw/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/reset_internal_state/kernel_reset_internal_state_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/reset_internal_state/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/sliding_window/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog_ifenc/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog_spike_bitmap/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog_spike_event/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital_bitmap/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital_ifenc/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_digital/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_digital_ifenc/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_digital_spike/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/mocktcp_dev.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/uart/mocktcp_arch.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/uart/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/dot_prod/kernels/dd_dot_prod_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/dot_prod/dd_dot_prod_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/log/kernels/dd_log10_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/log/dd_log10_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/mult/kernels/dd_mult_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/mult/dd_mult_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/scale/kernels/dd_scale_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/scale/dd_scale_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/complex_math_functions/kernels/dd_cmplx_mag_squared_f32_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/complex_math_functions/dd_cmplx_mag_squared_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/matrix_functions/kernels/dd_mat_mult_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/matrix_functions/dd_mat_mult_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/kernels/dd_fft_helper.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/kernels/dd_rfftfast_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/kernels/dd_cfft_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/dd_cfft_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/dd_rfftfast_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/dd_mfcc_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/common_tables/dd_const_structs.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/common_tables/dd_common_tables.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/src/inn_mfcc.o\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "INFO:talamo.pipeline.elements.pipeline:Build completed successfully. The binary file can be found in the /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/t1/release/app.elf\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/src/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/built-in.o\n",
+      "  GEN     /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/.autogen_task_list.ld\n",
+      "  LD      /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.elf\n",
+      "Memory region         Used Size  Region Size  %age Used\n",
+      "             ram:      171584 B       384 KB     43.64%\n",
+      "             tls:          12 B         1 KB      1.17%\n",
+      "  BOOT IMAGE /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.c1boot\n",
+      "  OBJCOPY /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.bin\n",
+      "  OBJDUMP /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.disass\n",
+      "  STRIP /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.elf\n",
+      "###### ELF SIZE (SYS-V FORMAT)######\n",
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app_stripped.elf  :\n",
+      "section                              size         addr\n",
+      ".vectors                             0x80   0x10000000\n",
+      ".init                                0x14   0x10000080\n",
+      ".text                              0x50e2   0x10000094\n",
+      ".rodata                             0x570   0x10005178\n",
+      ".data                               0x414   0x100056e8\n",
+      ".bss                              0x23738   0x10005b00\n",
+      ".noinit.bss                         0x800   0x10029238\n",
+      ".stack                              0x400   0x10029a40\n",
+      ".tbss.hostinput_work                  0xc          0x0\n",
+      ".tbss.hostoutput_work                 0x8          0x0\n",
+      ".tbss.ping_work                       0x8          0x0\n",
+      ".tbss.reset_internal_state_work       0x5          0x0\n",
+      ".comment                             0x35          0x0\n",
+      ".riscv.attributes                    0x93          0x0\n",
+      "Total                             0x29f1b\n",
+      "\n",
+      "\n",
+      "###### ELF SIZE (BERKELEY FORMAT)######\n",
+      "   text\t   data\t    bss\t    dec\t    hex\tfilename\n",
+      "  22246\t   1044\t 148313\t 171603\t  29e53\t/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app_stripped.elf\n",
+      "  CHECK   ISR register check\n",
+      "make[2]: Leaving directory '/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj'\n",
+      "make[1]: Leaving directory '/home/labuser01/Git/spine'\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "100%|██████████| 64/64 [00:01<00:00, 37.04it/s]"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "[[[-3.6916309e+02 -6.5312271e+01 -5.1192986e+01 ...  6.8060040e+00\n",
+      "   -8.4546633e-02  5.9182644e+00]\n",
+      "  [-6.3150476e+02 -3.4098015e+01 -3.1014927e+01 ... -2.4388592e+00\n",
+      "   -2.4388592e+00  4.0954428e+00]\n",
+      "  [-6.4782617e+02 -1.4405755e+01 -3.8812626e+01 ... -1.7100356e+00\n",
+      "   -8.9647322e+00 -3.0055172e+00]\n",
+      "  ...\n",
+      "  [-7.3782458e+02  1.5311775e+01  1.2804272e+00 ... -1.1203738e+00\n",
+      "   -1.2804272e+01 -1.7072363e+00]\n",
+      "  [-7.4605157e+02  1.5219953e+01  2.8146489e+00 ... -2.6061562e-01\n",
+      "    3.1273875e-01  1.0216132e+01]\n",
+      "  [-4.4869702e+02 -3.4409595e+01 -9.8674574e+00 ...  7.7590261e+00\n",
+      "   -5.4819208e-01  3.7951758e+00]]]\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "soc = Soc()\n",
+    "# uncomment the next line to use SoC simulator\n",
+    "# soc = Soc(simulated=True)\n",
+    "pipe.to(soc)\n",
+    "\n",
+    "result = pipe(dataset)\n",
+    "\n",
+    "print(result.data_as_numpy())"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 3. Pipeline with Custom Kernels\n",
+    "\n",
+    "If our pipeline contains custom kernels that lack a built-in embedded implementation, we need to define specific methods and configurations in Python. These definitions will allow us to later generate the corresponding embedded kernel code, where we will implement the core functionality.\n",
+    "\n",
+    "Below is the template for defining a custom kernel:\n",
+    "\n",
+    "```python\n",
+    "class CustomKernel(PipelineStep):\n",
+    "\n",
+    "    def __init__(self):\n",
+    "        super().__init__()\n",
+    "        # Add your custom parameters here\n",
+    "        ...\n",
+    "\n",
+    "    def __call__(self, dataset: Dataset):\n",
+    "        # Add your custom code here\n",
+    "        ...\n",
+    "\n",
+    "    def generate_embedded_info(self, trainable_params: TrainableParamDict,\n",
+    "                               input_type: BufferData,\n",
+    "                               output_constraint: Optional[DataConstraint]) -> List[EmbeddedKernelInfo]:\n",
+    "        \"\"\"Generates the embedded kernel info for this pipeline step, in case this step supports execution on chip.\n",
+    "\n",
+    "        Args:\n",
+    "            trainable_params: The trained parameters.\n",
+    "            input_type: The input data type.\n",
+    "            output_constraint: Optional output data constraint. This can be used to determine the correct configuration\n",
+    "                    of the current step. It contains shape and type constrains of the output buffer.\n",
+    "\n",
+    "        Returns:\n",
+    "            A list of embedded kernel info.\n",
+    "        \"\"\"\n",
+    "        ...\n",
+    "    \n",
+    "    def embedded_input_data_constraint(self) -> DataConstraint:\n",
+    "        \"\"\"Retrieves the input data constraint for the embedded kernel.\n",
+    "\n",
+    "        Returns:\n",
+    "            The input data constraint of this step when it's used as part of an embedded application.\n",
+    "        \"\"\"\n",
+    "        ...\n",
+    "```"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "* `__init__` – Initializes the pipeline step by defining its parameters.\n",
+    "* `__call__` – Processes input data within Python.\n",
+    "* `generate_embedded_info` – Provides metadata required for embedded code generation. This is essential for integrating the step into an embedded application. It should return a list of embedded kernel info, including:\n",
+    "    * `params` – A list of `EmbeddedKernelParam` instances, which define parameters that will be used and initialized in the embedded application.\n",
+    "    * `output_type` – Specifies the output shape and data type of the kernel. This is crucial for allocating the buffer in the embedded application.\n",
+    "    * `input_type` – Defines the expected input data type for the kernel.\n",
+    "    * `kernel_type` – A string identifier representing the kernel type, used in the embedded application to generate the corresponding custom kernel code.\n",
+    "* *(optional)* `embedded_input_data_constraint` – This method is optional but highly useful. It ensures that data types and shapes are validated before compilation, providing more user-friendly error messages compared to compiler errors. \n",
+    "    * For example, if one step produced `int32_t` data and the next step expects `uint16_t` data, the data will be converted appropriately between the two kernels.\n",
+    "    \n",
+    "Now, let’s implement a custom kernel, `DataNormalization`, that will scale the input data to the [0, 1] range."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:54:32.011408Z",
+     "start_time": "2025-07-31T15:54:32.005284Z"
+    }
+   },
+   "outputs": [],
+   "source": [
+    "# `PreprocessingStep` is a subclass of `PipelineStep` that is used to define a preprocessing step in the pipeline\n",
+    "class DataNormalization(PreprocessingStep):\n",
+    "    \"\"\"\n",
+    "    This class is used to normalize the data in a dataset.\n",
+    "    \"\"\"\n",
+    "    def __init__(self, min_val: float, max_val: float):\n",
+    "        \"\"\"\n",
+    "        Args:\n",
+    "            min_val: The minimum value of the data.\n",
+    "            max_val: The maximum value of the data.\n",
+    "        \"\"\"\n",
+    "        super().__init__()\n",
+    "        self.min_val = min_val\n",
+    "        self.max_val = max_val\n",
+    "\n",
+    "    def __call__(self, dataset: Dataset):\n",
+    "        data = dataset.data_as_numpy()\n",
+    "\n",
+    "        result = (data - self.min_val) / (self.max_val - self.min_val)\n",
+    "\n",
+    "        return DenseDataset(result, dataset.ids(), dataset.labels())\n",
+    "\n",
+    "    def generate_embedded_info(self, trainable_params: TrainableParamDict,\n",
+    "                               input_type: BufferData,\n",
+    "                               output_constraint: Optional[DataConstraint]) -> List[EmbeddedKernelInfo]:\n",
+    "\n",
+    "        assert isinstance(input_type, DenseBufferData)\n",
+    "\n",
+    "        return [\n",
+    "            EmbeddedKernelInfo(\n",
+    "                params=[\n",
+    "                    EmbeddedKernelParam(\"min_val\", self.min_val, np.float32),\n",
+    "                    EmbeddedKernelParam(\"max_val\", self.max_val, np.float32),\n",
+    "                    EmbeddedKernelParam(\"input_size\", input_type.get_hw_num_elements(), np.int32),\n",
+    "                ],\n",
+    "                output_type=DenseBufferData(shape=input_type.shape, dtype=np.float32,\n",
+    "                                            stream_info=input_type.stream_info),\n",
+    "                input_type=input_type,\n",
+    "                kernel_type=\"data_normalization\",\n",
+    "            )\n",
+    "        ]\n",
+    "\n",
+    "    # This method is optional\n",
+    "    def embedded_input_data_constraint(self) -> DataConstraint:\n",
+    "        return DenseDataConstraint(\n",
+    "            shape=None,  # The shape of the input data is unconstrained\n",
+    "            dtype=np.float32,\n",
+    "            name=type(self).__name__ + \" input\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "\n",
+    "    \n",
+    "In the `Normalization` kernel, we define that our kernel expects dense `np.float32` data with unconstrained shape as input. The `name` parameter is used to generate meaningful error messages when constraints are not met."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Create a pipeline and prepare it for hardware deployment\n",
+    "\n",
+    "Now that we have our new kernel, we can create a pipeline and run it on hardware.\n",
+    "\n",
+    "First the pipeline is created"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:54:32.065893Z",
+     "start_time": "2025-07-31T15:54:32.059835Z"
+    }
+   },
+   "outputs": [],
+   "source": [
+    "mfcc = MFCC(n_mfcc=40, n_fft=512, hop_length=512, n_mels=128, sample_rate=22050)\n",
+    "data_norm = DataNormalization(min_val=-1000, max_val=1000)\n",
+    "\n",
+    "pipe = Pipeline([mfcc, data_norm])"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Generate application\n",
+    "\n",
+    "From the Python side we have everything ready, the custom kernel is implemented, a new pipeline with the custom kernel is created and prepared for deployment.\n",
+    "\n",
+    "Now we can generate the application directory with all the necessary files to build the binary application and implement the C core function of our new custom kernel. When the embedded application is generated, a kernel will automatically be inserted at the start and end of the pipeline to handle the IO, such that we can send data to the app and receive the result.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:54:32.160384Z",
+     "start_time": "2025-07-31T15:54:32.112067Z"
+    }
+   },
+   "outputs": [],
+   "source": [
+    "soc = Soc()\n",
+    "pipe.to(soc)\n",
+    "pipe.generate_embedded_application(app_path=\"./mfcc_norm_application\", dataset=dataset)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "The previous function call will generate all the necessary files for building and deploying our pipeline on hardware. The `app_path` represents the root directory for our app, where the pipeline C code will be generated with a `Makefile`, `Kconfig` and everything that is needed for building.\n",
+    "\n",
+    "The next step is to go into the newly created directory for our application and implement the `data_normalization_core_work_impl` function of the custom kernel. It can be found in `./mfcc_norm_application/kernels_c/src/data_normalization/kernel_data_normalization_core.c`. This is the only file that should be modified.\n",
+    "\n",
+    "You can find all the instructions on how to implement the C kernel in that file.\n",
+    "If you don't want to implement it from scratch, you can download the implementation from here: [kernel_data_normalization_core.c](../../_static/embedded_pipeline_files/kernel_data_normalization_core.c)."
+   ]
+  },
+  {
+   "cell_type": "raw",
+   "metadata": {
+    "vscode": {
+     "languageId": "raw"
+    }
+   },
+   "source": [
+    "<div class=\"admonition note\">\n",
+    "    <p class=\"admonition-title\">Advanced</p>\n",
+    "    <ul>\n",
+    "        <li>If the kernel has any dependencies, you can add them in the <code>Kconfig</code> file of the kernel.</li>\n",
+    "        <li>If any compiler flags are necessary, such as <code>-lm</code>, create a <code>.buildconfig</code> file inside the kernel folder <code>(/app_path/kernels_c/src/kernel_name)</code> that looks like this:\n",
+    "<pre style=\"max-width: 300px; width: fit-content; background-color: #f5f5f5; padding: 8px; border-radius: 5px;\">\n",
+    "[top]\n",
+    "ld_flags = -lm\n",
+    "</pre>\n",
+    "        </li>\n",
+    "    </ul>\n",
+    "</div>\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:54:32.173913Z",
+     "start_time": "2025-07-31T15:54:32.168277Z"
+    }
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "'./mfcc_norm_application/kernels_c/src/data_normalization/kernel_data_normalization_core.c'"
+      ]
+     },
+     "execution_count": 9,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Run this cell to copy the C implementation of DataNormalization to the generated application\n",
+    "import shutil\n",
+    "\n",
+    "source_path = \"../../_static/embedded_pipeline_files/kernel_data_normalization_core.c\"\n",
+    "destination_path = \"./mfcc_norm_application/kernels_c/src/data_normalization/kernel_data_normalization_core.c\"\n",
+    "\n",
+    "shutil.copyfile(source_path, destination_path)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Build the embedded application\n",
+    "\n",
+    "Once the kernel implementation is complete, we can proceed with building the application. If you implemented the custom embedded kernel from scratch instead of using our reference implementation, the next cell may produce errors during compilation. Be sure to review the error log carefully and make any necessary corrections."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:54:43.320248Z",
+     "start_time": "2025-07-31T15:54:32.222389Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "make -C /home/labuser01/Git/spine APP=mfcc_norm_application mrproper\n",
+      "make[1]: Entering directory '/home/labuser01/Git/spine'\n",
+      "make[2]: Entering directory '/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/build_obj'\n",
+      "  CLEAN   /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/app.elf /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/app_stripped.elf /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/app.bin /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/app.disass /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/app.map /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/app.c1boot /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/.autogen_task_list.ld\n",
+      "  CLEAN   scripts/basic\n",
+      "  CLEAN   scripts/kconfig\n",
+      "  CLEAN   include/config include/generated\n",
+      "  CLEAN   /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/.config\n",
+      "make[2]: Leaving directory '/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/build_obj'\n",
+      "make[1]: Leaving directory '/home/labuser01/Git/spine'\n",
+      "make -C /home/labuser01/Git/spine APP=mfcc_norm_application defconfig\n",
+      "make[1]: Entering directory '/home/labuser01/Git/spine'\n",
+      "make[2]: Entering directory '/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/build_obj'\n",
+      "  HOSTCC  scripts/basic/fixdep\n",
+      "  GEN     ./Makefile\n",
+      "  HOSTCC  scripts/kconfig/conf.o\n",
+      "  SHIPPED scripts/kconfig/zconf.tab.c\n",
+      "  SHIPPED scripts/kconfig/zconf.lex.c\n",
+      "  SHIPPED scripts/kconfig/zconf.hash.c\n",
+      "  HOSTCC  scripts/kconfig/zconf.tab.o\n",
+      "  HOSTLD  scripts/kconfig/conf\n",
+      "*** Default configuration is based on 'app_c1_defconfig'\n",
+      "#\n",
+      "# configuration written to /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/.config\n",
+      "#\n",
+      "make[2]: Leaving directory '/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/build_obj'\n",
+      "make[1]: Leaving directory '/home/labuser01/Git/spine'\n",
+      "make -C /home/labuser01/Git/spine APP=mfcc_norm_application\n",
+      "make[1]: Entering directory '/home/labuser01/Git/spine'\n",
+      "make[2]: Entering directory '/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/build_obj'\n",
+      "  GEN     ./Makefile\n",
+      "scripts/kconfig/conf  --silentoldconfig -e /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/Kconfig -e /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/kernels_c/Kconfig -e /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/Kconfig -e /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/Kconfig Kconfig\n",
+      "  Using /home/labuser01/Git/spine as source for Spine\n",
+      "  GEN     ./Makefile\n",
+      "  CHK     include/generated/version.h\n",
+      "  UPD     include/generated/version.h\n",
+      "  CC      /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/pipeline.o\n",
+      "  LD      /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/built-in.o\n",
+      "  LD      drivers/adc/built-in.o\n",
+      "  LD      drivers/adv_timer/built-in.o\n",
+      "  CC      drivers/anr_cfg_bias/inn_anr_cfg_bias.o\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/pipeline.c: In function 'input_done_cb':\n",
+      "/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/pipeline.c:98:40: warning: statement with no effect [-Wunused-value]\n",
+      "   98 | #define input_sink_buffer_refinc(x, n) (x)\n",
+      "      |                                        ^\n",
+      "/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/pipeline.c:436:9: note: in expansion of macro 'input_sink_buffer_refinc'\n",
+      "  436 |         input_sink_buffer_refinc(out_buf_sink, input_sink_NUM_CONNECTIONS);\n",
+      "      |         ^~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/pipeline.c: In function 'mfcc_done_cb':\n",
+      "/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/pipeline.c:123:39: warning: statement with no effect [-Wunused-value]\n",
+      "  123 | #define mfcc_sink_buffer_refinc(x, n) (x)\n",
+      "      |                                       ^\n",
+      "/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/pipeline.c:506:9: note: in expansion of macro 'mfcc_sink_buffer_refinc'\n",
+      "  506 |         mfcc_sink_buffer_refinc(out_buf_sink, mfcc_sink_NUM_CONNECTIONS);\n",
+      "      |         ^~~~~~~~~~~~~~~~~~~~~~~\n",
+      "/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/pipeline.c: In function 'data_normalization_done_cb':\n",
+      "/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/pipeline.c:148:53: warning: statement with no effect [-Wunused-value]\n",
+      "  148 | #define data_normalization_sink_buffer_refinc(x, n) (x)\n",
+      "      |                                                     ^\n",
+      "/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/pipeline.c:586:9: note: in expansion of macro 'data_normalization_sink_buffer_refinc'\n",
+      "  586 |         data_normalization_sink_buffer_refinc(out_buf_sink, data_normalization_sink_NUM_CONNECTIONS);\n",
+      "      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "  LD      drivers/anr_cfg_bias/built-in.o\n",
+      "  LD      drivers/barrier/built-in.o\n",
+      "  LD      drivers/cif/built-in.o\n",
+      "  CC      drivers/cpr/inn_cpr.o\n",
+      "  LD      drivers/cpr/built-in.o\n",
+      "  LD      drivers/ctx/built-in.o\n",
+      "  CC      drivers/cycle_counter/inn_cycle_counter_cv32e40p.o\n",
+      "  LD      drivers/cycle_counter/built-in.o\n",
+      "  LD      drivers/dma_filter/built-in.o\n",
+      "  LD      drivers/dmic/built-in.o\n",
+      "  LD      drivers/dnr/built-in.o\n",
+      "  CC      drivers/event_manager/inn_emu.o\n",
+      "  LD      drivers/event_manager/built-in.o\n",
+      "  CC      drivers/fft/inn_fft.o\n",
+      "  LD      drivers/fft/built-in.o\n",
+      "  LD      drivers/gp_timer/built-in.o\n",
+      "  CC      drivers/gpio/inn_gpio.o\n",
+      "  LD      drivers/gpio/built-in.o\n",
+      "  CC      drivers/hal/inn_hal_t1.o\n",
+      "  CC      drivers/hal/inn_hal_common.o\n",
+      "  LD      drivers/hal/built-in.o\n",
+      "  LD      drivers/i2c/built-in.o\n",
+      "  LD      drivers/i2s/built-in.o\n",
+      "  LD      drivers/nma/built-in.o\n",
+      "  LD      drivers/otp/built-in.o\n",
+      "  CC      drivers/pmu/inn_pmu.o\n",
+      "  LD      drivers/pmu/built-in.o\n",
+      "  LD      drivers/pwm/built-in.o\n",
+      "  CC      drivers/sdma/inn_sdma.o\n",
+      "  LD      drivers/sdma/built-in.o\n",
+      "  LD      drivers/sgdma/built-in.o\n",
+      "  LD      drivers/snn/built-in.o\n",
+      "  LD      drivers/spi/built-in.o\n",
+      "  LD      drivers/spikein_ifencoder/built-in.o\n",
+      "  CC      drivers/uart/inn_uart.o\n",
+      "  LD      drivers/uart/built-in.o\n",
+      "  LD      drivers/vulture/built-in.o\n",
+      "  LD      drivers/wdt/built-in.o\n",
+      "  LD      drivers/built-in.o\n",
+      "  CC      lib/task/task.o\n",
+      "  AS      lib/task/task_dispatch.o\n",
+      "  LD      lib/task/built-in.o\n",
+      "  LD      lib/built-in.o\n",
+      "  CC      utils/codegen/codegen_riscv_jump.o\n",
+      "  LD      utils/codegen/built-in.o\n",
+      "  CC      utils/console_io/console_uart.o\n",
+      "  LD      utils/console_io/built-in.o\n",
+      "  LD      utils/built-in.o\n",
+      "  CC      core/common/system_init.o\n",
+      "  CC      core/common/irq_handlers.o\n",
+      "  AS      core/common/vectors.o\n",
+      "  AS      core/common/external_handler.o\n",
+      "  CC      core/common/event_handler.o\n",
+      "  CC      core/common/event_model.o\n",
+      "  AS      core/common/event_model_dispatch.o\n",
+      "  LD      core/common/built-in.o\n",
+      "  LD      core/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/aggregate/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/cnn/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/cnn_input_quantization/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/convert_numeric_type/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/display/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostinput/kernel_hostinput_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostinput/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostoutput/kernel_hostoutput_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostoutput/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/ifencoder_sw/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/imu_c1_sensor/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/imu_t1_sensor/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/mfcc/kernel_mfcc_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/mfcc/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/ping/kernel_ping_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/ping/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/rate_decoder_sw/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/reset_internal_state/kernel_reset_internal_state_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/reset_internal_state/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/sliding_window/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog_ifenc/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog_spike_bitmap/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog_spike_event/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital_bitmap/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital_ifenc/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_digital/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_digital_ifenc/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_digital_spike/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/kernels_c/src/data_normalization/kernel_data_normalization_wrapper.o\n",
+      "  CC      /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/kernels_c/src/data_normalization/kernel_data_normalization_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/kernels_c/src/data_normalization/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/kernels_c/src/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/kernels_c/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/mocktcp_dev.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/uart/mocktcp_arch.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/uart/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/dot_prod/kernels/dd_dot_prod_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/dot_prod/dd_dot_prod_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/log/kernels/dd_log10_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/log/dd_log10_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/mult/kernels/dd_mult_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/mult/dd_mult_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/scale/kernels/dd_scale_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/scale/dd_scale_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/complex_math_functions/kernels/dd_cmplx_mag_squared_f32_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/complex_math_functions/dd_cmplx_mag_squared_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/matrix_functions/kernels/dd_mat_mult_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/matrix_functions/dd_mat_mult_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/kernels/dd_fft_helper.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/kernels/dd_rfftfast_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/kernels/dd_cfft_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/dd_cfft_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/dd_rfftfast_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/dd_mfcc_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/common_tables/dd_const_structs.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/common_tables/dd_common_tables.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/src/inn_mfcc.o\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "INFO:talamo.pipeline.elements.pipeline:Build completed successfully. The binary file can be found in the ./mfcc_norm_application/bin/t1/release/app.elf\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/src/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/built-in.o\n",
+      "  GEN     /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/.autogen_task_list.ld\n",
+      "  LD      /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/app.elf\n",
+      "Memory region         Used Size  Region Size  %age Used\n",
+      "             ram:      172544 B       384 KB     43.88%\n",
+      "             tls:          12 B         1 KB      1.17%\n",
+      "  BOOT IMAGE /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/app.c1boot\n",
+      "  OBJCOPY /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/app.bin\n",
+      "  OBJDUMP /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/app.disass\n",
+      "  STRIP /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/app.elf\n",
+      "###### ELF SIZE (SYS-V FORMAT)######\n",
+      "/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/app_stripped.elf  :\n",
+      "section                              size         addr\n",
+      ".vectors                             0x80   0x10000000\n",
+      ".init                                0x14   0x10000080\n",
+      ".text                              0x5372   0x10000094\n",
+      ".rodata                             0x570   0x10005408\n",
+      ".data                               0x430   0x10005978\n",
+      ".bss                              0x23838   0x10005dc0\n",
+      ".noinit.bss                         0x800   0x100295f8\n",
+      ".stack                              0x400   0x10029e00\n",
+      ".tbss.hostinput_work                  0xc          0x0\n",
+      ".tbss.hostoutput_work                 0x8          0x0\n",
+      ".tbss.ping_work                       0x8          0x0\n",
+      ".tbss.reset_internal_state_work       0x5          0x0\n",
+      ".comment                             0x35          0x0\n",
+      ".riscv.attributes                    0x93          0x0\n",
+      "Total                             0x2a2c7\n",
+      "\n",
+      "\n",
+      "###### ELF SIZE (BERKELEY FORMAT)######\n",
+      "   text\t   data\t    bss\t    dec\t    hex\tfilename\n",
+      "  22902\t   1072\t 148569\t 172543\t  2a1ff\t/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/app_stripped.elf\n",
+      "  CHECK   ISR register check\n",
+      "make[2]: Leaving directory '/home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/bin/c1/release/build_obj'\n",
+      "make[1]: Leaving directory '/home/labuser01/Git/spine'\n"
+     ]
+    }
+   ],
+   "source": [
+    "pipe.build_embedded_application(app_path=\"./mfcc_norm_application\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Test the embedded application\n",
+    "\n",
+    "We can test the generated embedded pipeline by running it with a small dataset on chip and compare it with the Python output (outputs will differ slightly, because the MFCC implementations produce slightly different results). To execute the embedded pipeline, we can use the `__call__` function of the Pipeline and pass our application path as an argument."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:54:43.397649Z",
+     "start_time": "2025-07-31T15:54:43.330642Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "100%|██████████| 1/1 [00:00<00:00, 17.97it/s]"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Software result:\n",
+      "[[[0.3155 0.4675 0.4745 ... 0.504  0.5    0.5035]\n",
+      "  [0.184  0.4825 0.484  ... 0.4985 0.4985 0.5015]\n",
+      "  [0.1805 0.499  0.4855 ... 0.5025 0.4975 0.5005]\n",
+      "  ...\n",
+      "  [0.1335 0.511  0.4985 ... 0.5015 0.496  0.5005]\n",
+      "  [0.1295 0.5115 0.4995 ... 0.498  0.4985 0.5055]\n",
+      "  [0.276  0.483  0.495  ... 0.504  0.4995 0.502 ]]]\n",
+      "(1, 64, 40)\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "pipe.to(torch.device(\"cpu\"))\n",
+    "sw_result = pipe(dataset)\n",
+    "\n",
+    "print(\"Software result:\")\n",
+    "print(sw_result.data_as_numpy())\n",
+    "print(sw_result.data_as_numpy().shape)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:54:57.670452Z",
+     "start_time": "2025-07-31T15:54:43.417845Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "100%|██████████| 64/64 [00:01<00:00, 37.05it/s]"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Hardware result:\n",
+      "[[[0.31541845 0.46734387 0.4744035  ... 0.503403   0.49995774 0.50295913]\n",
+      "  [0.18424761 0.482951   0.4844925  ... 0.49878058 0.49878058 0.5020477 ]\n",
+      "  [0.17608692 0.4927971  0.48059368 ... 0.499145   0.49551764 0.49849725]\n",
+      "  ...\n",
+      "  [0.1310877  0.50765586 0.5006402  ... 0.4994398  0.49359787 0.4991464 ]\n",
+      "  [0.12697421 0.50760996 0.5014073  ... 0.4998697  0.50015634 0.50510806]\n",
+      "  [0.27565148 0.4827952  0.4950663  ... 0.5038795  0.49972588 0.5018976 ]]]\n",
+      "(1, 64, 40)\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "pipe.to(soc)\n",
+    "hw_result = pipe(dataset, embedded_application_path=\"./mfcc_norm_application\")\n",
+    "\n",
+    "print(\"Hardware result:\")\n",
+    "print(hw_result.data_as_numpy())\n",
+    "print(hw_result.data_as_numpy().shape)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "You can also use the following code to test the embedded application using our SoC simulator."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:55:21.805057Z",
+     "start_time": "2025-07-31T15:54:57.683618Z"
+    }
+   },
+   "outputs": [],
+   "source": [
+    "soc_sim = Soc(simulate=True)\n",
+    "pipe.to(soc_sim)\n",
+    "# if you manually build the application using the following two lines and specify the `embedded_application_path`\n",
+    "# when you run the pipeline, we need to generate and build the embdedded application again for the simulation because\n",
+    "# the I/O configuration for simulation and hardware are different. It is not necessary if you don't specify the\n",
+    "# `embedded_application_path` and let the API build the application implicitly, for example, when using\n",
+    "# `register_custom_kernels()` method.\n",
+    "pipe.generate_embedded_application(app_path=\"./mfcc_norm_application\", dataset=dataset)\n",
+    "pipe.build_embedded_application(app_path=\"./mfcc_norm_application\")\n",
+    "sim_result = pipe(dataset, embedded_application_path=\"./mfcc_norm_application\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "Compare the results while allowing for a small margin of error, as the embedded MFCC implementation may produce slightly different outputs:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:55:21.819520Z",
+     "start_time": "2025-07-31T15:55:21.816922Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Outputs match!\n"
+     ]
+    }
+   ],
+   "source": [
+    "relative_tolerance = 0.05\n",
+    "if np.allclose(sw_result.data_as_numpy(), hw_result.data_as_numpy(), rtol=relative_tolerance):\n",
+    "    print(\"Outputs match!\")\n",
+    "else:\n",
+    "    print(\"Outputs do not match!\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Reuse existing custom kernels\n",
+    "\n",
+    "To reuse existing custom kernels, we need to inform the pipeline of their location. This can be done by calling the `register_custom_kernel()` function. Note that these kernels should have been previously generated using the same APIs.\n",
+    "\n",
+    "For example, if the `Normalization` kernel has been implemented as a custom kernel in another pipeline, it can be reused in our new pipeline."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:55:21.870880Z",
+     "start_time": "2025-07-31T15:55:21.867839Z"
+    }
+   },
+   "outputs": [],
+   "source": [
+    "pipe.register_custom_kernels(custom_kernel_dir=\"./mfcc_norm_application/kernels_c\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "Now, the pipeline can be executed on the board without manually generating and building the application. The entire process is managed within the `__call__` function of the `Pipeline`."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2025-07-31T15:55:46.342614Z",
+     "start_time": "2025-07-31T15:55:21.919959Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "make -C /home/labuser01/Git/spine APP=__call__embedded_app mrproper\n",
+      "make[1]: Entering directory '/home/labuser01/Git/spine'\n",
+      "make[2]: Entering directory '/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj'\n",
+      "make[2]: Leaving directory '/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj'\n",
+      "make[1]: Leaving directory '/home/labuser01/Git/spine'\n",
+      "make -C /home/labuser01/Git/spine APP=__call__embedded_app defconfig\n",
+      "make[1]: Entering directory '/home/labuser01/Git/spine'\n",
+      "make[2]: Entering directory '/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj'\n",
+      "  HOSTCC  scripts/basic/fixdep\n",
+      "  GEN     ./Makefile\n",
+      "  HOSTCC  scripts/kconfig/conf.o\n",
+      "  SHIPPED scripts/kconfig/zconf.tab.c\n",
+      "  SHIPPED scripts/kconfig/zconf.lex.c\n",
+      "  SHIPPED scripts/kconfig/zconf.hash.c\n",
+      "  HOSTCC  scripts/kconfig/zconf.tab.o\n",
+      "  HOSTLD  scripts/kconfig/conf\n",
+      "*** Default configuration is based on 'app_c1_defconfig'\n",
+      "#\n",
+      "# configuration written to /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/.config\n",
+      "#\n",
+      "make[2]: Leaving directory '/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj'\n",
+      "make[1]: Leaving directory '/home/labuser01/Git/spine'\n",
+      "make -C /home/labuser01/Git/spine APP=__call__embedded_app\n",
+      "make[1]: Entering directory '/home/labuser01/Git/spine'\n",
+      "make[2]: Entering directory '/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj'\n",
+      "  GEN     ./Makefile\n",
+      "scripts/kconfig/conf  --silentoldconfig -e /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/Kconfig -e /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/kernels_c/Kconfig -e /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/Kconfig -e /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/Kconfig Kconfig\n",
+      "  Using /home/labuser01/Git/spine as source for Spine\n",
+      "  GEN     ./Makefile\n",
+      "  CHK     include/generated/version.h\n",
+      "  UPD     include/generated/version.h\n",
+      "  CC      /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.o\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.c: In function 'input_done_cb':\n",
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:98:40: warning: statement with no effect [-Wunused-value]\n",
+      "   98 | #define input_sink_buffer_refinc(x, n) (x)\n",
+      "      |                                        ^\n",
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:436:9: note: in expansion of macro 'input_sink_buffer_refinc'\n",
+      "  436 |         input_sink_buffer_refinc(out_buf_sink, input_sink_NUM_CONNECTIONS);\n",
+      "      |         ^~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.c: In function 'mfcc_done_cb':\n",
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:123:39: warning: statement with no effect [-Wunused-value]\n",
+      "  123 | #define mfcc_sink_buffer_refinc(x, n) (x)\n",
+      "      |                                       ^\n",
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:506:9: note: in expansion of macro 'mfcc_sink_buffer_refinc'\n",
+      "  506 |         mfcc_sink_buffer_refinc(out_buf_sink, mfcc_sink_NUM_CONNECTIONS);\n",
+      "      |         ^~~~~~~~~~~~~~~~~~~~~~~\n",
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.c: In function 'data_normalization_done_cb':\n",
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:148:53: warning: statement with no effect [-Wunused-value]\n",
+      "  148 | #define data_normalization_sink_buffer_refinc(x, n) (x)\n",
+      "      |                                                     ^\n",
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:586:9: note: in expansion of macro 'data_normalization_sink_buffer_refinc'\n",
+      "  586 |         data_normalization_sink_buffer_refinc(out_buf_sink, data_normalization_sink_NUM_CONNECTIONS);\n",
+      "      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "  LD      /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/built-in.o\n",
+      "  LD      drivers/adc/built-in.o\n",
+      "  LD      drivers/adv_timer/built-in.o\n",
+      "  CC      drivers/anr_cfg_bias/inn_anr_cfg_bias.o\n",
+      "  LD      drivers/anr_cfg_bias/built-in.o\n",
+      "  LD      drivers/barrier/built-in.o\n",
+      "  LD      drivers/cif/built-in.o\n",
+      "  CC      drivers/cpr/inn_cpr.o\n",
+      "  LD      drivers/cpr/built-in.o\n",
+      "  LD      drivers/ctx/built-in.o\n",
+      "  CC      drivers/cycle_counter/inn_cycle_counter_cv32e40p.o\n",
+      "  LD      drivers/cycle_counter/built-in.o\n",
+      "  LD      drivers/dma_filter/built-in.o\n",
+      "  LD      drivers/dmic/built-in.o\n",
+      "  LD      drivers/dnr/built-in.o\n",
+      "  CC      drivers/event_manager/inn_emu.o\n",
+      "  LD      drivers/event_manager/built-in.o\n",
+      "  CC      drivers/fft/inn_fft.o\n",
+      "  LD      drivers/fft/built-in.o\n",
+      "  LD      drivers/gp_timer/built-in.o\n",
+      "  CC      drivers/gpio/inn_gpio.o\n",
+      "  LD      drivers/gpio/built-in.o\n",
+      "  CC      drivers/hal/inn_hal_t1.o\n",
+      "  CC      drivers/hal/inn_hal_common.o\n",
+      "  LD      drivers/hal/built-in.o\n",
+      "  LD      drivers/i2c/built-in.o\n",
+      "  LD      drivers/i2s/built-in.o\n",
+      "  LD      drivers/nma/built-in.o\n",
+      "  LD      drivers/otp/built-in.o\n",
+      "  CC      drivers/pmu/inn_pmu.o\n",
+      "  LD      drivers/pmu/built-in.o\n",
+      "  LD      drivers/pwm/built-in.o\n",
+      "  CC      drivers/sdma/inn_sdma.o\n",
+      "  LD      drivers/sdma/built-in.o\n",
+      "  LD      drivers/sgdma/built-in.o\n",
+      "  LD      drivers/snn/built-in.o\n",
+      "  LD      drivers/spi/built-in.o\n",
+      "  LD      drivers/spikein_ifencoder/built-in.o\n",
+      "  CC      drivers/uart/inn_uart.o\n",
+      "  LD      drivers/uart/built-in.o\n",
+      "  LD      drivers/vulture/built-in.o\n",
+      "  LD      drivers/wdt/built-in.o\n",
+      "  LD      drivers/built-in.o\n",
+      "  CC      lib/task/task.o\n",
+      "  AS      lib/task/task_dispatch.o\n",
+      "  LD      lib/task/built-in.o\n",
+      "  LD      lib/built-in.o\n",
+      "  CC      utils/codegen/codegen_riscv_jump.o\n",
+      "  LD      utils/codegen/built-in.o\n",
+      "  CC      utils/console_io/console_uart.o\n",
+      "  LD      utils/console_io/built-in.o\n",
+      "  LD      utils/built-in.o\n",
+      "  CC      core/common/system_init.o\n",
+      "  CC      core/common/irq_handlers.o\n",
+      "  AS      core/common/vectors.o\n",
+      "  AS      core/common/external_handler.o\n",
+      "  CC      core/common/event_handler.o\n",
+      "  CC      core/common/event_model.o\n",
+      "  AS      core/common/event_model_dispatch.o\n",
+      "  LD      core/common/built-in.o\n",
+      "  LD      core/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/aggregate/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/cnn/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/cnn_input_quantization/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/convert_numeric_type/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/display/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostinput/kernel_hostinput_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostinput/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostoutput/kernel_hostoutput_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostoutput/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/ifencoder_sw/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/imu_c1_sensor/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/imu_t1_sensor/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/mfcc/kernel_mfcc_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/mfcc/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/ping/kernel_ping_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/ping/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/rate_decoder_sw/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/reset_internal_state/kernel_reset_internal_state_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/reset_internal_state/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/sliding_window/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog_ifenc/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog_spike_bitmap/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog_spike_event/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital_bitmap/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital_ifenc/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_digital/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_digital_ifenc/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_digital_spike/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/kernels_c/src/data_normalization/kernel_data_normalization_wrapper.o\n",
+      "  CC      /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/kernels_c/src/data_normalization/kernel_data_normalization_core.o\n",
+      "  LD      /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/kernels_c/src/data_normalization/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/kernels_c/src/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/docs/tutorials/pipeline/mfcc_norm_application/kernels_c/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/dot_prod/kernels/dd_dot_prod_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/dot_prod/dd_dot_prod_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/log/kernels/dd_log10_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/log/dd_log10_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/mult/kernels/dd_mult_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/mult/dd_mult_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/scale/kernels/dd_scale_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/scale/dd_scale_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/complex_math_functions/kernels/dd_cmplx_mag_squared_f32_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/complex_math_functions/dd_cmplx_mag_squared_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/matrix_functions/kernels/dd_mat_mult_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/matrix_functions/dd_mat_mult_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/kernels/dd_fft_helper.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/kernels/dd_rfftfast_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/kernels/dd_cfft_f32s_xpulpv2.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/dd_cfft_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/dd_rfftfast_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/dd_mfcc_f32.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/common_tables/dd_const_structs.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/common_tables/dd_common_tables.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/src/inn_mfcc.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/src/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/built-in.o\n",
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/mocktcp_dev.o\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "INFO:talamo.pipeline.elements.pipeline:Build completed successfully. The binary file can be found in the /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/t1/release/app.elf\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "  CC      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/uart/mocktcp_arch.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/uart/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/built-in.o\n",
+      "  LD      /home/labuser01/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/built-in.o\n",
+      "  GEN     /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/.autogen_task_list.ld\n",
+      "  LD      /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.elf\n",
+      "Memory region         Used Size  Region Size  %age Used\n",
+      "             ram:      172560 B       384 KB     43.88%\n",
+      "             tls:          12 B         1 KB      1.17%\n",
+      "  BOOT IMAGE /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.c1boot\n",
+      "  OBJCOPY /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.bin\n",
+      "  OBJDUMP /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.disass\n",
+      "  STRIP /home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.elf\n",
+      "###### ELF SIZE (SYS-V FORMAT)######\n",
+      "/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app_stripped.elf  :\n",
+      "section                              size         addr\n",
+      ".vectors                             0x80   0x10000000\n",
+      ".init                                0x14   0x10000080\n",
+      ".text                              0x536a   0x10000094\n",
+      ".rodata                             0x570   0x10005400\n",
+      ".data                               0x430   0x10005970\n",
+      ".bss                              0x23848   0x10005dc0\n",
+      ".noinit.bss                         0x800   0x10029608\n",
+      ".stack                              0x400   0x10029e10\n",
+      ".tbss.hostinput_work                  0xc          0x0\n",
+      ".tbss.hostoutput_work                 0x8          0x0\n",
+      ".tbss.ping_work                       0x8          0x0\n",
+      ".tbss.reset_internal_state_work       0x5          0x0\n",
+      ".comment                             0x35          0x0\n",
+      ".riscv.attributes                    0x93          0x0\n",
+      "Total                             0x2a2cf\n",
+      "\n",
+      "\n",
+      "###### ELF SIZE (BERKELEY FORMAT)######\n",
+      "   text\t   data\t    bss\t    dec\t    hex\tfilename\n",
+      "  22894\t   1072\t 148585\t 172551\t  2a207\t/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app_stripped.elf\n",
+      "  CHECK   ISR register check\n",
+      "make[2]: Leaving directory '/home/labuser01/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj'\n",
+      "make[1]: Leaving directory '/home/labuser01/Git/spine'\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "100%|██████████| 64/64 [00:01<00:00, 37.05it/s]"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Hardware result:\n",
+      "[[[0.31541845 0.46734387 0.4744035  ... 0.503403   0.49995774 0.50295913]\n",
+      "  [0.18424761 0.482951   0.4844925  ... 0.49878058 0.49878058 0.5020477 ]\n",
+      "  [0.17608692 0.4927971  0.48059368 ... 0.499145   0.49551764 0.49849725]\n",
+      "  ...\n",
+      "  [0.1310877  0.50765586 0.5006402  ... 0.4994398  0.49359787 0.4991464 ]\n",
+      "  [0.12697421 0.50760996 0.5014073  ... 0.4998697  0.50015634 0.50510806]\n",
+      "  [0.27565148 0.4827952  0.4950663  ... 0.5038795  0.49972588 0.5018976 ]]]\n",
+      "(1, 64, 40)\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "pipe.to(soc)\n",
+    "hw_result = pipe(dataset)\n",
+    "\n",
+    "print(\"Hardware result:\")\n",
+    "print(hw_result.data_as_numpy())\n",
+    "print(hw_result.data_as_numpy().shape)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 4. Additional & advanced features"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Optional `EmbeddedKernelInfo` arguments"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "* `defines`: Can be used to define a list of macro's in case something needs to be known at compile time for your kernel to work.\n",
+    "* *(advanced)* `variant`: In case a kernel supports multiple different input or output types, or can have slightly different functionality. Currently not supported when generating a kernel template, the generated template has to be manually edited to add the variants. However, when generating the application it is supported to select a specific variant through this parameter.\n",
+    "* *(advanced)* `app_defconfig`: In case something should be added to the `app_defconfig` file.\n",
+    "* *(advanced)* `app_makefile`: In case something should be added to the `Makefile` file.\n",
+    "\n",
+    "Example:\n",
+    "\n",
+    "```python\n",
+    "EmbeddedKernelInfo(\n",
+    "    params=...,\n",
+    "    input_type=...,\n",
+    "    output_type=...,\n",
+    "    kernel_type=...,\n",
+    "    defines=[f\"#define SOME_MACRO_NAME ({self.value})\", ...],\n",
+    "    variant=\"float_input\" if self.float_input else \"int_input\",\n",
+    "    app_defconfig=[f\"CONFIG_STACK_SIZE={self.stack_size}\", ...],\n",
+    "    app_makefile=[\"obj-y += some/path/\", ...]\n",
+    ")\n",
+    "```"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### *(advanced)* Debugging an application\n",
+    "\n",
+    "The first step is to build the application in debug mode with `BUILD=debug make`. Then we launch the app manually with a debugger attached: `BUILD=debug make debug`. This command launches the app in gdb, where you can set breakpoints if necessary and press `C + enter` to start the app.\n",
+    "\n",
+    "Finally, after the app is running, you can use the following function to send samples to the running application:\n",
+    "\n",
+    "`pipe._send_samples_to_embedded_application(dataset)`\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Running a partial pipeline on HW\n",
+    "\n",
+    "In case a pipeline produced unexpected results, it can be useful to execute a smaller part of the pipeline and compare the results with Python, to see at which step of the pipeline the outputs are different.\n",
+    "\n",
+    "Example:\n",
+    "```python\n",
+    "partial_pipe = pipe.partial_pipeline(last_step=MFCC)\n",
+    "\n",
+    "partial_pipe.to(soc)\n",
+    "chip_result = partial_pipe(dataset=...)\n",
+    "\n",
+    "partial_pipe.to(torch.device(\"cpu\"))\n",
+    "python_result = partial_pipe(dataset=..., embedded_application_path=...)\n",
+    "\n",
+    "```"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 5. Limitations\n",
+    "\n",
+    "* The available memory on the board is `384KB`.\n",
+    "* DNR can only be used with bitmap data.\n",
+    "* Currently it's only possible to run a full pipeline on board (with `pipe.to(soc)`). It's not possible to move some steps of a pipeline to `soc`, while others are executed on `PC`.\n",
+    "* The pipeline currently cannot receive input from a sensor, it's only possible to receive input data from PC.\n",
+    "* When a custom kernel is present, the application must be regenerated and rebuilt before switching between hardware execution and SoC simulation, or vice versa."
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "talamo_dev",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.10.18"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 4
+}

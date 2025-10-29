@@ -1,0 +1,8 @@
+﻿Synapse
+==========================
+
+.. currentmodule:: talamo.snn.synapse
+
+.. autoclass:: Synapse
+    :show-inheritance:
+    :members:

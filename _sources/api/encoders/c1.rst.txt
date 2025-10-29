@@ -1,0 +1,18 @@
+.. _encoders_c1:
+
+talamo.encoders.c1
+===========================
+
+.. automodule:: talamo.encoders.c1
+
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    IFEncoder
+    PeriodicRateEncoder
+    TemporalContrastEncoder

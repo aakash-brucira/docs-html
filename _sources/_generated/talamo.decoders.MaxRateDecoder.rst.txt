@@ -1,0 +1,8 @@
+﻿MaxRateDecoder
+==============================
+
+.. currentmodule:: talamo.decoders
+
+.. autoclass:: MaxRateDecoder
+    :show-inheritance:
+    :members:

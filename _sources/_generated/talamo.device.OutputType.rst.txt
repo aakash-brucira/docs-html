@@ -1,0 +1,8 @@
+﻿OutputType
+========================
+
+.. currentmodule:: talamo.device
+
+.. autoclass:: OutputType
+    :show-inheritance:
+    :members:

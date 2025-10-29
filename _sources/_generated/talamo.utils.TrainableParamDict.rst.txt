@@ -1,0 +1,8 @@
+﻿TrainableParamDict
+===============================
+
+.. currentmodule:: talamo.utils
+
+.. autoclass:: TrainableParamDict
+    :show-inheritance:
+    :members:

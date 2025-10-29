@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explanation of Metric Plots &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Pipeline API" href="../pipeline/index.html" />
+    <link rel="prev" title="How to Use Tensorboard" href="tensorboard.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../basics/snn_model.html">Build a Spiking Neural Network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../encoding/encoder.html">Spike Encoding and Decoding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataset/spike_dataset.html">Spike Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/training.html">Training Spiking Neural Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quantization/index.html">Quantization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Visualization</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="tensorboard.html">How to Use Tensorboard</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Explanation of Metric Plots</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/index.html">Pipeline API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensors/index.html">Sensor Data Recording</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">Modules</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Visualization</a></li>
+      <li class="breadcrumb-item active">Explanation of Metric Plots</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/tutorials/visualization/visualization.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<section id="explanation-of-metric-plots">
+<h1>Explanation of Metric Plots<a class="headerlink" href="#explanation-of-metric-plots" title="Permalink to this heading"></a></h1>
+<p>Talamo provides built-in visualizations and recordings of Spiking Neural Network activity and metrics such as accuracy, loss, gradients, etc..
+Talamo uses the interactive GUI visualization tool <a class="reference external" href="https://www.tensorflow.org/tensorboard/">Tensorboard</a>, which is part of the <a class="reference external" href="https://www.tensorflow.org/">Tensorflow</a> framework.
+You need to use Talamo’s <a class="reference internal" href="../../_generated/talamo.callbacks.Tensorboard.html"><span class="doc">Tensorboard callback</span></a>, to enable the logging of these visualizations
+during training or evaluation. It’s recommended to take a look at the tutorial <a class="reference internal" href="tensorboard.html"><span class="doc">How to Use Tensorboard</span></a> on how to use this callback API.</p>
+<p>This page will dive deeper in what each plot means in the Tensorboard GUI and how they can aid in developing/debugging a Spiking Neural Network model.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Some plots do not have axis labeling, this is due to Tensorboard’s default style of plotting.
+When reading values in plots, make sure that you are looking at the correct/proper axis.</p>
+</div>
+<p>Tensorboard automatically groups different types of visualizations together in the categories: <em>scalars</em>, <em>images</em>, <em>histograms</em>, <em>graphs</em>, and <em>embedding</em>.
+Additionally, to avoid bloating the Tensorboard GUI, Talamo groups plots together within the previous mentioned categories,
+by naming them hierarchically e.g. “Training/Accuracy” and “Training/Loss” will be in the same group.</p>
+<section id="training">
+<h2>Training<a class="headerlink" href="#training" title="Permalink to this heading"></a></h2>
+<p>Training accuracy, loss and learning rate are shown in the <em>Training</em> section. It shows the change of these metrics across epochs.
+This a standard way of looking at the performance of your model during training.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Accuracy</strong> and <strong>loss</strong> are always logged by default during training. If you also want to log the <strong>learning rate</strong> you need to
+specifically enable it in the <code class="docutils literal notranslate"><span class="pre">record_data</span></code> argument while creating <code class="docutils literal notranslate"><span class="pre">Recorder</span></code> object.</p>
+</div>
+<p><strong>Axis labels</strong></p>
+<ul class="simple">
+<li><p>x-axis: epochs (steps)</p></li>
+<li><p>y-axis: the float value of the respective metric/hyperparameter</p></li>
+</ul>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../_images/talamo_training.png"><img alt="../../_images/talamo_training.png" src="../../_images/talamo_training.png" style="width: 836.0px; height: 649.6px;" /></a>
+<figcaption>
+<p><span class="caption-text">Classification accuracy, loss and learning rate for one experiment</span><a class="headerlink" href="#id1" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</section>
+<section id="evaluation">
+<h2>Evaluation<a class="headerlink" href="#evaluation" title="Permalink to this heading"></a></h2>
+<p>When using Tensorboard logging during <code class="docutils literal notranslate"><span class="pre">evaluate()</span></code>, it will log the accuracy on the provided dataset, as well as the <a class="reference external" href="https://en.wikipedia.org/wiki/Confusion_matrix">confusion matrix</a>.
+It’s possible to record multiple <code class="docutils literal notranslate"><span class="pre">evaluate()</span></code> calls with the same <a class="reference internal" href="../../_generated/talamo.callbacks.Tensorboard.html"><span class="doc">Tensorboard callback</span></a>.
+Make sure to provide a <strong>tag</strong> in order to prevent overwriting previous loggings. The format of the tag in the tensorboard files is
+<em>Evaluation</em>/&lt;evaluate tag&gt;/<em>accuracy</em> and <em>Evaluation</em>/&lt;evaluate tag&gt;/<em>confusion_matrix</em>, for the accuracy and confusion matrix recording respectively.</p>
+<p><strong>Axis labels</strong></p>
+<ul class="simple">
+<li><p>y-axis: the float value of the evaluation accuracy</p></li>
+</ul>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../../_images/talamo_eval_1.png"><img alt="../../_images/talamo_eval_1.png" src="../../_images/talamo_eval_1.png" style="width: 790.4000000000001px; height: 333.6px;" /></a>
+<figcaption>
+<p><span class="caption-text">Classification accuracy on two different datasets</span><a class="headerlink" href="#id2" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id3">
+<img alt="../../_images/talamo_eval_2.png" src="../../_images/talamo_eval_2.png" />
+<figcaption>
+<p><span class="caption-text">Confusion matrix for two different datasets</span><a class="headerlink" href="#id3" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="spiking-activity">
+<h2>Spiking Activity<a class="headerlink" href="#spiking-activity" title="Permalink to this heading"></a></h2>
+<p>As spikes are injected into a spiking neural network, neurons will start to fire and propagate spikes into subsequent layers. This behavior is
+similar to activations that are triggered during the forward pass of data into an artificial neural network. Without knowing the spike activity of the network,
+it might feel like a black box where spikes go in and out. Especially when debugging the network, the classification accuracy alone will not be
+enough to figure out what is going wrong.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Due to runtime performance impact, these metrics are <strong>not</strong> logged by default. You need to
+specifically enable it in the <code class="docutils literal notranslate"><span class="pre">record_data</span></code> argument while creating <code class="docutils literal notranslate"><span class="pre">Recorder</span></code> object.</p>
+</div>
+<section id="average-spikes-per-layer">
+<h3>Average spikes per layer<a class="headerlink" href="#average-spikes-per-layer" title="Permalink to this heading"></a></h3>
+<p>These plots can be found in the <em>Scalars</em> tab. For each layer in your model, it shows the sum of all spikes fired by all neurons
+in that layer averaged over all the training samples. This shows the average activity when you present a training example to the network.</p>
+<p><strong>Axis labels</strong></p>
+<ul class="simple">
+<li><p>x-axis: epochs (steps)</p></li>
+<li><p>y-axis: number of spikes</p></li>
+</ul>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../../_images/talamo_average_spike_per_layer.png"><img alt="../../_images/talamo_average_spike_per_layer.png" src="../../_images/talamo_average_spike_per_layer.png" style="width: 926.4000000000001px; height: 375.20000000000005px;" /></a>
+<figcaption>
+<p><span class="caption-text">Average spikes for two layers</span><a class="headerlink" href="#id4" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="average-spikes-distribution">
+<h3>Average spikes distribution<a class="headerlink" href="#average-spikes-distribution" title="Permalink to this heading"></a></h3>
+<p>Instead of taking the sum of all spikes in a layer, it is also possible to look at the distribution of the spiking activity.
+By taking the average number of spikes per neuron and plotting it in a histogram, showing how many neurons fire how many times on average.
+This can be helpful to spot outlining behavior e.g. many neurons firing a lot or many neurons that are silent.</p>
+<p>This results in a 3D histogram as well as a 2D distribution plot, that shows the ranges of the distribution,
+the distance between the horizontal lines should give an indication how many values are in that range.</p>
+<p><strong>Axis labels</strong></p>
+<p>3D histogram</p>
+<ul class="simple">
+<li><p>x-axis: epochs (steps)</p></li>
+<li><p>y-axis: number of spikes</p></li>
+<li><p>z-axis: number of neurons</p></li>
+</ul>
+<p>2D distribution</p>
+<ul class="simple">
+<li><p>x-axis: epochs (steps)</p></li>
+<li><p>y-axis: number of spikes</p></li>
+</ul>
+<figure class="align-center" id="id5">
+<img alt="../../_images/talamo_average_spike_per_layer_hist.png" src="../../_images/talamo_average_spike_per_layer_hist.png" />
+<figcaption>
+<p><span class="caption-text">Histogram of average spikes per neuron for two layers</span><a class="headerlink" href="#id5" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id6">
+<img alt="../../_images/talamo_average_spike_per_layer_dist.png" src="../../_images/talamo_average_spike_per_layer_dist.png" />
+<figcaption>
+<p><span class="caption-text">Distribution of average spikes per neuron for two layers</span><a class="headerlink" href="#id6" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="average-output-spikes">
+<h3>Average output spikes<a class="headerlink" href="#average-output-spikes" title="Permalink to this heading"></a></h3>
+<p>For spiking neural network classifiers, the output layer is of special interest, since it makes the prediction on the class label.
+If a model has a low classification performance, this is always traced back to the output layer. The plot below shows for each output neuron,
+the total number of spikes averaged over all the training samples used in that epoch. By looking at this figure it becomes easier to spot if one or more
+output neurons are reducing the classification performance due to too low or high spiking activity.</p>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../../_images/talamo_output_spikes_per_sample.png"><img alt="../../_images/talamo_output_spikes_per_sample.png" src="../../_images/talamo_output_spikes_per_sample.png" style="width: 366.0px; height: 338.4px;" /></a>
+<figcaption>
+<p><span class="caption-text">Total output spikes per neuron, per training example</span><a class="headerlink" href="#id7" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="spike-raster">
+<h3>Spike raster<a class="headerlink" href="#spike-raster" title="Permalink to this heading"></a></h3>
+<p>In all the spike activity plots discussed before, the total number of spikes were counted either across a layer or per neuron.
+Since the spikes are summed over time, all the timing information is lost. To see this spike activity over time, Talamo provides <strong>spike raster</strong> plots
+as shown below. Logging the spike rasters for every example in the train dataset for multiple epochs is infeasible, as it would slow down training
+and evaluation significantly, also memory usage would explode. Therefore by default, Talamo will <strong>only</strong> log the spike rasters of the first 10 samples
+in the <strong>first batch</strong> of the train dataset.</p>
+<p>Spikes from all layers are shown in the same spike raster plot, with each layer gets it own color. This plotting comes with a slider, which you can use
+to see the spike raster at different epochs (steps).</p>
+<figure class="align-center" id="id8">
+<img alt="../../_images/talamo_spike_raster.png" src="../../_images/talamo_spike_raster.png" />
+<figcaption>
+<p><span class="caption-text">Spike rasters of a two layer network</span><a class="headerlink" href="#id8" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="gradients">
+<h2>Gradients<a class="headerlink" href="#gradients" title="Permalink to this heading"></a></h2>
+<p>The gradients provide a trace about how the weights have been updated at each epoch. This is particularly useful to detect problems like <a class="reference external" href="https://en.wikipedia.org/wiki/Vanishing_gradient_problem">vanishing gradients</a> or exploding gradients.
+In Talamo, gradients are shown as 3D histogram and as 2D distribution plot, see the figures below.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Due to runtime performance, these loggings are <strong>not</strong> done by default. You need to
+specifically enable it in the <code class="docutils literal notranslate"><span class="pre">record_data</span></code> argument while creating <code class="docutils literal notranslate"><span class="pre">Recorder</span></code> object.</p>
+</div>
+<p><strong>Axis labels</strong></p>
+<p>3D histogram</p>
+<ul class="simple">
+<li><p>x-axis: epochs (steps)</p></li>
+<li><p>y-axis: gradient values</p></li>
+<li><p>z-axis: number of gradients</p></li>
+</ul>
+<p>2D distribution</p>
+<ul class="simple">
+<li><p>x-axis: epochs (steps)</p></li>
+<li><p>y-axis: gradient values</p></li>
+</ul>
+<figure class="align-center" id="id9">
+<a class="reference internal image-reference" href="../../_images/talamo_grads_hist.png"><img alt="../../_images/talamo_grads_hist.png" src="../../_images/talamo_grads_hist.png" style="width: 924.8000000000001px; height: 364.0px;" /></a>
+<figcaption>
+<p><span class="caption-text">Histogram of gradients for two different layers</span><a class="headerlink" href="#id9" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id10">
+<a class="reference internal image-reference" href="../../_images/talamo_grads_dist.png"><img alt="../../_images/talamo_grads_dist.png" src="../../_images/talamo_grads_dist.png" style="width: 1002.4000000000001px; height: 340.8px;" /></a>
+<figcaption>
+<p><span class="caption-text">Distribution of gradients for two different layers</span><a class="headerlink" href="#id10" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="weights">
+<h2>Weights<a class="headerlink" href="#weights" title="Permalink to this heading"></a></h2>
+<p>The distribution of the weights for each layer are plotted as 3D histograms, similar to the gradient plots discussed in the previous section.
+These distributions can give a clear picture of the change in the weights and if they are converging or not.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Due to runtime performance, these loggings are <strong>not</strong> done by default. you need to
+specifically enable it in the <code class="docutils literal notranslate"><span class="pre">record_data</span></code> argument while creating <code class="docutils literal notranslate"><span class="pre">Recorder</span></code> object.</p>
+</div>
+<p><strong>Axis labels</strong></p>
+<p>3D histogram</p>
+<ul class="simple">
+<li><p>x-axis: epochs (steps)</p></li>
+<li><p>y-axis: weight values</p></li>
+<li><p>z-axis: number of weights</p></li>
+</ul>
+<p>2D distribution</p>
+<ul class="simple">
+<li><p>x-axis: epochs (steps)</p></li>
+<li><p>y-axis: weight values</p></li>
+</ul>
+<figure class="align-center" id="id11">
+<a class="reference internal image-reference" href="../../_images/talamo_weights_hist.png"><img alt="../../_images/talamo_weights_hist.png" src="../../_images/talamo_weights_hist.png" style="width: 938.4000000000001px; height: 342.40000000000003px;" /></a>
+<figcaption>
+<p><span class="caption-text">Histogram of weights for two different layers</span><a class="headerlink" href="#id11" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id12">
+<a class="reference internal image-reference" href="../../_images/talamo_weights_dist.png"><img alt="../../_images/talamo_weights_dist.png" src="../../_images/talamo_weights_dist.png" style="width: 978.4000000000001px; height: 331.20000000000005px;" /></a>
+<figcaption>
+<p><span class="caption-text">Distribution of weights for two different layers</span><a class="headerlink" href="#id12" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<p>There’s also a plot that shows the change in weight for each layer at each epoch, including the mean weight change for the respective layer.
+This can be useful to see any outliers in and if the training is stable.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Be careful when enabling this recording for large networks with many weights, as it can take a long time to create this plot.</p>
+</div>
+<figure class="align-center" id="id13">
+<a class="reference internal image-reference" href="../../_images/talamo_change_weights.png"><img alt="../../_images/talamo_change_weights.png" src="../../_images/talamo_change_weights.png" style="width: 943.2px; height: 465.6px;" /></a>
+<figcaption>
+<p><span class="caption-text">Change in every weight per layer</span><a class="headerlink" href="#id13" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="meta-data">
+<h2>Meta data<a class="headerlink" href="#meta-data" title="Permalink to this heading"></a></h2>
+<p>Often it’s desirable to reproduce experiments. To facilitate this, Talamo by default logs all kind of metadata
+including <em>Python</em> and <em>PyTorch</em> version used, which hardware target was used and more. In the GUI you can view this metadata under the <em>Text</em> tab.</p>
+<figure class="align-center" id="id14">
+<a class="reference internal image-reference" href="../../_images/talamo_metadata.png"><img alt="../../_images/talamo_metadata.png" src="../../_images/talamo_metadata.png" style="width: 298.5px; height: 287.5px;" /></a>
+<figcaption>
+<p><span class="caption-text">Metadata of training experiment in Talamo</span><a class="headerlink" href="#id14" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="hyperparameters">
+<h2>Hyperparameters<a class="headerlink" href="#hyperparameters" title="Permalink to this heading"></a></h2>
+<p>Comparing many experiments with different hyperparameters can be challenging. Especially when running many experiments in a row.
+In the <em>hparams</em> tab you can see a table overview of experiments and their respective hyperparameters, as well as the metrics <em>accuracy</em> and <em>loss</em>.
+Furthermore, a <em>parallel coordinate plot</em> and a <em>scatter matrix plot</em> is available for comparing these experiments against each other based on their hyperparameters and metrics.</p>
+<p>For more details on these plots see this <a class="reference external" href="https://www.tensorflow.org/tensorboard/hyperparameter_tuning_with_hparams">Tensorflow tutorial</a>.</p>
+<figure class="align-center" id="id15">
+<img alt="../../_images/talamo_hyperparameters.png" src="../../_images/talamo_hyperparameters.png" />
+<figcaption>
+<p><span class="caption-text">Table overview of hyperparameters for various experiments</span><a class="headerlink" href="#id15" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id16">
+<img alt="../../_images/talamo_hyperparameters_pcv.png" src="../../_images/talamo_hyperparameters_pcv.png" />
+<figcaption>
+<p><span class="caption-text">Parallel coordinates plot of hyperparameters for various experiments</span><a class="headerlink" href="#id16" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id17">
+<img alt="../../_images/talamo_hyperparameters_spmv.png" src="../../_images/talamo_hyperparameters_spmv.png" />
+<figcaption>
+<p><span class="caption-text">Scatter matrix plot of hyperparameters for various experiments</span><a class="headerlink" href="#id17" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tensorboard.html" class="btn btn-neutral float-left" title="How to Use Tensorboard" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../pipeline/index.html" class="btn btn-neutral float-right" title="Pipeline API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

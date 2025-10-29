@@ -1,0 +1,8 @@
+﻿MinActivityThresholdRegularizer
+=========================================================
+
+.. currentmodule:: talamo.snn.regularization
+
+.. autoclass:: MinActivityThresholdRegularizer
+    :show-inheritance:
+    :members:

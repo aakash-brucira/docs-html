@@ -1,0 +1,8 @@
+﻿InputType
+=======================
+
+.. currentmodule:: talamo.device
+
+.. autoclass:: InputType
+    :show-inheritance:
+    :members:

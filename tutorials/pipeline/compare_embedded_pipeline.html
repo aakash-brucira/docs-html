@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compare python pipelines with embedded applications &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+        <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ANN to SNN conversion" href="ann_to_snn.html" />
+    <link rel="prev" title="Using live data from sensors in an embedded application" href="live_data_from_sensors.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../basics/snn_model.html">Build a Spiking Neural Network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../encoding/encoder.html">Spike Encoding and Decoding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataset/spike_dataset.html">Spike Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/training.html">Training Spiking Neural Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quantization/index.html">Quantization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visualization/index.html">Visualization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Pipeline API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="concepts.html">Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="training_pipeline.html">Training a pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="data_types_and_storage.html">Pipeline data type and storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="data_flow_and_config.html">Data flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partial_pipelines.html">Partial pipeline execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="application_example.html">Spiking neural network (SNN) application example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cnn_example.html">Convolutional neural network (CNN) application example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parallel_branches_example.html">Pipeline with parallel branches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="embedded_pipeline_example.html">Embedded application example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="live_data_from_sensors.html">Using live data from sensors in an embedded application</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Compare python pipelines with embedded applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ann_to_snn.html">ANN to SNN conversion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sensors/index.html">Sensor Data Recording</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">Modules</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Pipeline API</a></li>
+      <li class="breadcrumb-item active">Compare python pipelines with embedded applications</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/tutorials/pipeline/compare_embedded_pipeline.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS for nbsphinx extension */
+
+/* remove conflicting styling from Sphinx themes */
+div.nbinput.container div.prompt *,
+div.nboutput.container div.prompt *,
+div.nbinput.container div.input_area pre,
+div.nboutput.container div.output_area pre,
+div.nbinput.container div.input_area .highlight,
+div.nboutput.container div.output_area .highlight {
+    border: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+}
+
+div.nbinput.container > div[class*=highlight],
+div.nboutput.container > div[class*=highlight] {
+    margin: 0;
+}
+
+div.nbinput.container div.prompt *,
+div.nboutput.container div.prompt * {
+    background: none;
+}
+
+div.nboutput.container div.output_area .highlight,
+div.nboutput.container div.output_area pre {
+    background: unset;
+}
+
+div.nboutput.container div.output_area div.highlight {
+    color: unset;  /* override Pygments text color */
+}
+
+/* avoid gaps between output lines */
+div.nboutput.container div[class*=highlight] pre {
+    line-height: normal;
+}
+
+/* input/output containers */
+div.nbinput.container,
+div.nboutput.container {
+    display: -webkit-flex;
+    display: flex;
+    align-items: flex-start;
+    margin: 0;
+    width: 100%;
+}
+@media (max-width: 540px) {
+    div.nbinput.container,
+    div.nboutput.container {
+        flex-direction: column;
+    }
+}
+
+/* input container */
+div.nbinput.container {
+    padding-top: 5px;
+}
+
+/* last container */
+div.nblast.container {
+    padding-bottom: 5px;
+}
+
+/* input prompt */
+div.nbinput.container div.prompt pre {
+    color: #307FC1;
+}
+
+/* output prompt */
+div.nboutput.container div.prompt pre {
+    color: #BF5B3D;
+}
+
+/* all prompts */
+div.nbinput.container div.prompt,
+div.nboutput.container div.prompt {
+    width: 4.5ex;
+    padding-top: 5px;
+    position: relative;
+    user-select: none;
+}
+
+div.nbinput.container div.prompt > div,
+div.nboutput.container div.prompt > div {
+    position: absolute;
+    right: 0;
+    margin-right: 0.3ex;
+}
+
+@media (max-width: 540px) {
+    div.nbinput.container div.prompt,
+    div.nboutput.container div.prompt {
+        width: unset;
+        text-align: left;
+        padding: 0.4em;
+    }
+    div.nboutput.container div.prompt.empty {
+        padding: 0;
+    }
+
+    div.nbinput.container div.prompt > div,
+    div.nboutput.container div.prompt > div {
+        position: unset;
+    }
+}
+
+/* disable scrollbars and line breaks on prompts */
+div.nbinput.container div.prompt pre,
+div.nboutput.container div.prompt pre {
+    overflow: hidden;
+    white-space: pre;
+}
+
+/* input/output area */
+div.nbinput.container div.input_area,
+div.nboutput.container div.output_area {
+    -webkit-flex: 1;
+    flex: 1;
+    overflow: auto;
+}
+@media (max-width: 540px) {
+    div.nbinput.container div.input_area,
+    div.nboutput.container div.output_area {
+        width: 100%;
+    }
+}
+
+/* input area */
+div.nbinput.container div.input_area {
+    border: 1px solid #e0e0e0;
+    border-radius: 2px;
+    /*background: #f5f5f5;*/
+}
+
+/* override MathJax center alignment in output cells */
+div.nboutput.container div[class*=MathJax] {
+    text-align: left !important;
+}
+
+/* override sphinx.ext.imgmath center alignment in output cells */
+div.nboutput.container div.math p {
+    text-align: left;
+}
+
+/* standard error */
+div.nboutput.container div.output_area.stderr {
+    background: #fdd;
+}
+
+/* ANSI colors */
+.ansi-black-fg { color: #3E424D; }
+.ansi-black-bg { background-color: #3E424D; }
+.ansi-black-intense-fg { color: #282C36; }
+.ansi-black-intense-bg { background-color: #282C36; }
+.ansi-red-fg { color: #E75C58; }
+.ansi-red-bg { background-color: #E75C58; }
+.ansi-red-intense-fg { color: #B22B31; }
+.ansi-red-intense-bg { background-color: #B22B31; }
+.ansi-green-fg { color: #00A250; }
+.ansi-green-bg { background-color: #00A250; }
+.ansi-green-intense-fg { color: #007427; }
+.ansi-green-intense-bg { background-color: #007427; }
+.ansi-yellow-fg { color: #DDB62B; }
+.ansi-yellow-bg { background-color: #DDB62B; }
+.ansi-yellow-intense-fg { color: #B27D12; }
+.ansi-yellow-intense-bg { background-color: #B27D12; }
+.ansi-blue-fg { color: #208FFB; }
+.ansi-blue-bg { background-color: #208FFB; }
+.ansi-blue-intense-fg { color: #0065CA; }
+.ansi-blue-intense-bg { background-color: #0065CA; }
+.ansi-magenta-fg { color: #D160C4; }
+.ansi-magenta-bg { background-color: #D160C4; }
+.ansi-magenta-intense-fg { color: #A03196; }
+.ansi-magenta-intense-bg { background-color: #A03196; }
+.ansi-cyan-fg { color: #60C6C8; }
+.ansi-cyan-bg { background-color: #60C6C8; }
+.ansi-cyan-intense-fg { color: #258F8F; }
+.ansi-cyan-intense-bg { background-color: #258F8F; }
+.ansi-white-fg { color: #C5C1B4; }
+.ansi-white-bg { background-color: #C5C1B4; }
+.ansi-white-intense-fg { color: #A1A6B2; }
+.ansi-white-intense-bg { background-color: #A1A6B2; }
+
+.ansi-default-inverse-fg { color: #FFFFFF; }
+.ansi-default-inverse-bg { background-color: #000000; }
+
+.ansi-bold { font-weight: bold; }
+.ansi-underline { text-decoration: underline; }
+
+
+div.nbinput.container div.input_area div[class*=highlight] > pre,
+div.nboutput.container div.output_area div[class*=highlight] > pre,
+div.nboutput.container div.output_area div[class*=highlight].math,
+div.nboutput.container div.output_area.rendered_html,
+div.nboutput.container div.output_area > div.output_javascript,
+div.nboutput.container div.output_area:not(.rendered_html) > img{
+    padding: 5px;
+    margin: 0;
+}
+
+/* fix copybtn overflow problem in chromium (needed for 'sphinx_copybutton') */
+div.nbinput.container div.input_area > div[class^='highlight'],
+div.nboutput.container div.output_area > div[class^='highlight']{
+    overflow-y: hidden;
+}
+
+/* hide copybtn icon on prompts (needed for 'sphinx_copybutton') */
+.prompt .copybtn {
+    display: none;
+}
+
+/* Some additional styling taken form the Jupyter notebook CSS */
+.jp-RenderedHTMLCommon table,
+div.rendered_html table {
+  border: none;
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: black;
+  font-size: 12px;
+  table-layout: fixed;
+}
+.jp-RenderedHTMLCommon thead,
+div.rendered_html thead {
+  border-bottom: 1px solid black;
+  vertical-align: bottom;
+}
+.jp-RenderedHTMLCommon tr,
+.jp-RenderedHTMLCommon th,
+.jp-RenderedHTMLCommon td,
+div.rendered_html tr,
+div.rendered_html th,
+div.rendered_html td {
+  text-align: right;
+  vertical-align: middle;
+  padding: 0.5em 0.5em;
+  line-height: normal;
+  white-space: normal;
+  max-width: none;
+  border: none;
+}
+.jp-RenderedHTMLCommon th,
+div.rendered_html th {
+  font-weight: bold;
+}
+.jp-RenderedHTMLCommon tbody tr:nth-child(odd),
+div.rendered_html tbody tr:nth-child(odd) {
+  background: #f5f5f5;
+}
+.jp-RenderedHTMLCommon tbody tr:hover,
+div.rendered_html tbody tr:hover {
+  background: rgba(66, 165, 245, 0.2);
+}
+
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<div class="admonition note">
+    <p class="admonition-title">Note</p>
+    <p>
+        You can download this notebook
+        <a href="compare_embedded_pipeline.ipynb" class="reference download internal"
+           download type="application/octet-stream">
+            <code class="xref download docutils literal notranslate">
+                <span class="pre">
+                    here
+                </span>
+            </code>
+        </a>
+    </p>
+</div><section id="Compare-python-pipelines-with-embedded-applications">
+<h1>Compare python pipelines with embedded applications<a class="headerlink" href="#Compare-python-pipelines-with-embedded-applications" title="Permalink to this heading"></a></h1>
+<p>This tutorial will show how to compare (intermediate) outputs of embedded applications with results from python pipelines abd run steps on HW in isolation.</p>
+<section id="Downloads">
+<h2>Downloads<a class="headerlink" href="#Downloads" title="Permalink to this heading"></a></h2>
+<p>To run this notebook two resources are needed. These can be downloaded here:</p>
+<ul class="simple">
+<li><p>The dataset with 4 audio samples: <a class="reference external" href="audio_samples.h5">audio_samples.h5</a></p></li>
+<li><p>The checkpoint with the trained network parameters: <a class="reference external" href="pretrained_checkpoint_sc4_mfcc_dnr_quantized_c1.json">pretrained_checkpoint_sc4_mfcc_dnr_quantized_c1.json</a></p></li>
+</ul>
+</section>
+<section id="Setting-up-the-pipeline">
+<h2>Setting up the pipeline<a class="headerlink" href="#Setting-up-the-pipeline" title="Permalink to this heading"></a></h2>
+<p>First we’ll set up a pipeline that will be used for testing:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">talamo</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">talamo.snn</span><span class="w"> </span><span class="kn">import</span> <span class="n">Snn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">talamo.pipeline.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">talamo.pipeline.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">MFCC</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">talamo.encoders.c1</span><span class="w"> </span><span class="kn">import</span> <span class="n">IFEncoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">talamo.decoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">MaxRateDecoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">talamo.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">talamo.utils.recording</span><span class="w"> </span><span class="kn">import</span> <span class="n">Recorder</span>
+
+<span class="n">sz</span> <span class="o">=</span> <span class="mi">22050</span>
+
+<span class="c1"># Load a dataset with 4 audio samples of 1 second each</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">load_from_file</span><span class="p">(</span><span class="s2">&quot;audio_samples.h5&quot;</span><span class="p">)</span>
+
+<span class="n">num_features</span> <span class="o">=</span> <span class="mi">32</span>
+<span class="n">synapse</span><span class="o">=</span><span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">synapse</span><span class="o">.</span><span class="n">c1</span><span class="o">.</span><span class="n">digital_synapse</span><span class="p">()</span>
+<span class="n">neuron</span><span class="o">=</span><span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">neuron</span><span class="o">.</span><span class="n">c1</span><span class="o">.</span><span class="n">digital_neuron</span><span class="p">()</span>
+<span class="n">initializer</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">initializers</span><span class="o">.</span><span class="n">RandomUniform</span><span class="p">(</span><span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+<span class="n">layer1</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">layer</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span>
+    <span class="n">num_features</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">synapse_model</span><span class="o">=</span><span class="n">synapse</span><span class="p">,</span> <span class="n">neuron_model</span><span class="o">=</span><span class="n">neuron</span><span class="p">,</span> <span class="n">weight_initializer</span><span class="o">=</span><span class="n">initializer</span><span class="p">)</span>
+<span class="n">layer2</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">layer</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span>
+    <span class="mi">16</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">synapse_model</span><span class="o">=</span><span class="n">synapse</span><span class="p">,</span> <span class="n">neuron_model</span><span class="o">=</span><span class="n">neuron</span><span class="p">,</span> <span class="n">weight_initializer</span><span class="o">=</span><span class="n">initializer</span><span class="p">)</span>
+
+<span class="n">mfcc</span> <span class="o">=</span> <span class="n">MFCC</span><span class="p">(</span><span class="n">n_mfcc</span><span class="o">=</span><span class="n">num_features</span><span class="p">,</span> <span class="n">n_fft</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">hop_length</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">n_mels</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">sample_rate</span><span class="o">=</span><span class="n">sz</span><span class="p">)</span>
+<span class="n">if_enc</span> <span class="o">=</span> <span class="n">IFEncoder</span><span class="p">(</span><span class="n">num_features</span><span class="p">,</span> <span class="n">threshold_initializer</span><span class="o">=</span><span class="n">talamo</span><span class="o">.</span><span class="n">initializers</span><span class="o">.</span><span class="n">RandomUniform</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">encoder_timestep</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">snn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">layer1</span><span class="p">,</span> <span class="n">layer2</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">set_timestep</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">snn</span> <span class="o">=</span> <span class="n">Snn</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+<span class="n">decoder</span> <span class="o">=</span> <span class="n">MaxRateDecoder</span><span class="p">()</span>
+
+<span class="n">pipe</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">([</span>
+    <span class="n">mfcc</span><span class="p">,</span>
+    <span class="n">if_enc</span><span class="p">,</span>
+    <span class="n">snn</span><span class="p">,</span>
+    <span class="n">decoder</span><span class="p">,</span>
+<span class="p">])</span>
+
+<span class="c1"># Load a pretrained checkpoint</span>
+<span class="n">pipe</span><span class="o">.</span><span class="n">trainable_params</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;pretrained_checkpoint_sc4_mfcc_dnr_quantized_c1.json&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;talamo.utils.trainable_param_dict.TrainableParamDict at 0x7f4e681b5900&gt;
+</pre></div></div>
+</div>
+</section>
+<section id="Record-(intermediate)-outputs">
+<h2>Record (intermediate) outputs<a class="headerlink" href="#Record-(intermediate)-outputs" title="Permalink to this heading"></a></h2>
+<p>There are two methods to get the intermediate outputs of a pipeline. Either they can be dumped to disk, or they can be stored in a recorder object. Both methods are shown below. We’ll start by getting the results for a pipeline executed fully in software (python).</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Enable intermediate data recording for all steps in the pipeline:</span>
+<span class="n">pipe</span><span class="o">.</span><span class="n">probe</span><span class="p">()</span>
+
+<span class="c1"># Alternatively, recording can be enabled per step, example: `mfcc.probe()`</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="c1"># To log the recorded data to disk, provide a probe directory while executing (or evaluating) the pipeline:</span>
+<span class="n">pipe</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">probe_dir</span><span class="o">=</span><span class="s2">&quot;sw_output/&quot;</span><span class="p">)</span>
+
+<span class="c1"># This also works with pipe.evaluate:</span>
+<span class="c1"># pipe.evaluate(dataset, probe_dir=&quot;sw_output/&quot;)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 4/4 [00:00&lt;00:00, 283.73it/s]
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Batch 1/1 [====================] - time remaining: 0s
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;talamo.utils.data.dense_dataset.DenseDataset at 0x7f4e681b7760&gt;
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Now all outputs are stored in the directory `sw_output/`</span>
+<span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="s2">&quot;sw_output/&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&#39;decode.h5&#39;, &#39;c1_if_encoder_step.h5&#39;, &#39;mfcc.h5&#39;, &#39;snn_step.h5&#39;]
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Data can be loaded as follows:</span>
+<span class="k">with</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">load_from_file</span><span class="p">(</span><span class="s2">&quot;sw_output/mfcc.h5&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">mfcc_output</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">mfcc_output</span><span class="o">.</span><span class="n">data_as_numpy</span><span class="p">())</span>  <span class="c1"># This dataset contains dense data: display it as numpy array</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[[[-2.95732056e+02  9.85817032e+01 -3.92862606e+00 ...  4.28070068e-01
+   -1.04469376e+01  8.60323668e-01]
+  [-2.81641296e+02  1.20689209e+02 -2.61446428e+00 ...  1.08202572e+01
+    2.54728293e+00 -5.05736589e-01]
+  [-2.65473175e+02  1.10703529e+02 -1.28594475e+01 ...  4.15525627e+00
+    9.01296139e-01  4.85071087e+00]
+  ...
+  [-3.02677826e+02  1.15888016e+02 -1.15156612e+01 ...  7.25179148e+00
+   -5.00944376e-01  1.21088257e+01]
+  [-2.93613800e+02  1.29055878e+02 -1.10117741e+01 ...  1.39096689e+01
+    4.62209177e+00  1.26542711e+00]
+  [-2.84731049e+02  1.37183075e+02 -3.75322056e+00 ...  3.49616146e+00
+    2.90765238e+00  1.00098171e+01]]
+
+ [[-4.98943573e+02  1.50200058e+02 -3.56618347e+01 ...  3.80096006e+00
+   -5.15808773e+00  4.38628292e+00]
+  [-4.94120972e+02  1.48856033e+02 -3.28919029e+01 ... -4.02934790e+00
+    3.81536007e+00  2.20572376e+00]
+  [-4.91674316e+02  1.60145905e+02 -2.07012138e+01 ...  2.83265638e+00
+   -8.40886354e-01  3.57008958e+00]
+  ...
+  [-5.07141266e+02  1.60950317e+02 -2.25682487e+01 ...  3.94408178e+00
+   -6.35321045e+00  3.04384851e+00]
+  [-5.03232666e+02  1.37776917e+02 -2.60131378e+01 ...  4.72247887e+00
+   -3.19140291e+00 -1.09882822e+01]
+  [-5.13127686e+02  1.45867401e+02 -3.01069279e+01 ... -3.23924565e+00
+   -1.40852928e-02  8.57715321e+00]]
+
+ [[-3.80054260e+02  1.29239197e+02 -8.96561527e+00 ...  7.18447495e+00
+    1.07406006e+01  1.07249527e+01]
+  [-3.71845764e+02  1.43632751e+02 -1.10365543e+01 ... -3.16877222e+00
+    2.12081337e+00  6.17786288e-01]
+  [-3.78074768e+02  1.46108337e+02 -1.29249754e+01 ...  9.42109680e+00
+    6.00027037e+00  2.31431866e+00]
+  ...
+  [-3.81532867e+02  1.53800018e+02 -1.68116913e+01 ... -6.01453352e+00
+   -3.03019810e+00 -6.50757432e-01]
+  [-3.69919861e+02  1.29536316e+02 -2.75570035e+00 ...  1.26931305e+01
+    1.42959452e+00 -7.10136271e+00]
+  [-3.68749359e+02  1.36029755e+02 -9.06721973e+00 ...  9.05975151e+00
+    1.97172105e+00 -4.85477448e+00]]
+
+ [[-6.54919739e+02  1.67363373e+02  5.83250160e+01 ... -3.19151258e+00
+    9.05126476e+00  8.43118858e+00]
+  [-6.73313843e+02  1.46997467e+02  5.44861565e+01 ... -5.86545897e+00
+   -5.25637150e+00  1.59990287e+00]
+  [-6.79156738e+02  1.46189453e+02  5.54825439e+01 ... -2.08449221e+00
+    5.99023199e+00  5.87900686e+00]
+  ...
+  [-6.89082336e+02  1.34251770e+02  3.75969315e+01 ...  1.03906167e+00
+    4.02167988e+00  9.91040611e+00]
+  [-6.71925720e+02  1.63010529e+02  6.40108490e+01 ... -7.40158224e+00
+    7.82566130e-01  6.34345150e+00]
+  [-6.83926514e+02  1.45858612e+02  5.56166229e+01 ...  2.82523108e+00
+    6.19846284e-02  2.93999958e+00]]]
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Instead of writing to file, a recorder can also be used to collect the intermediate outputs:</span>
+<span class="n">sw_recorder</span> <span class="o">=</span> <span class="n">Recorder</span><span class="p">(</span><span class="s2">&quot;probe&quot;</span><span class="p">)</span>
+<span class="n">pipe</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">recorder</span><span class="o">=</span><span class="n">sw_recorder</span><span class="p">)</span>
+
+<span class="c1"># This also works with pipe.evaluate:</span>
+<span class="c1"># pipe.evaluate(dataset, recorder=sw_recorder)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 4/4 [00:00&lt;00:00, 337.45it/s]
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Batch 1/1 [====================] - time remaining: 0s
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;talamo.utils.data.dense_dataset.DenseDataset at 0x7f4e681b7c40&gt;
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="c1"># And we can get all probed datasets as a dictionary:</span>
+<span class="n">sw_recorder</span><span class="o">.</span><span class="n">get_probe</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;mfcc&#39;: &lt;talamo.utils.data.dense_dataset.DenseDataset at 0x7f4e681b7880&gt;,
+ &#39;c1_if_encoder_step&#39;: &lt;talamo.utils.data.spike_dataset.SpikeRasterDataset at 0x7f4e681b6860&gt;,
+ &#39;snn_step&#39;: &lt;talamo.utils.data.spike_dataset.SpikeRasterDataset at 0x7f4e681b5030&gt;,
+ &#39;decode&#39;: &lt;talamo.utils.data.dense_dataset.DenseDataset at 0x7f4e681b7c40&gt;}
+</pre></div></div>
+</div>
+</section>
+<section id="Get-intermediate-results-from-embedded-application">
+<h2>Get intermediate results from embedded application<a class="headerlink" href="#Get-intermediate-results-from-embedded-application" title="Permalink to this heading"></a></h2>
+<p>Probing data from the embedded application works in exactly the same way. The only difference is that we need to specify that the pipeline should execute on HW</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="k">if</span> <span class="s2">&quot;SPINE_DIR&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">:</span>
+    <span class="n">SPINE_DIR</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+    <span class="k">assert</span> <span class="n">SPINE_DIR</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;Please fill in the SPINE_DIR string above!&quot;</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;SPINE_DIR&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">SPINE_DIR</span>
+
+<span class="k">if</span> <span class="s2">&quot;SPINE_TOOLS&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">:</span>
+    <span class="n">SPINE_TOOLS</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+    <span class="k">assert</span> <span class="n">SPINE_TOOLS</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;Please fill in the SPINE_DIR string above!&quot;</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;SPINE_TOOLS&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">SPINE_TOOLS</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">talamo.device.c1</span><span class="w"> </span><span class="kn">import</span> <span class="n">Soc</span>
+
+<span class="n">pipe</span><span class="o">.</span><span class="n">probe</span><span class="p">()</span>
+<span class="n">pipe</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">Soc</span><span class="p">())</span>
+<span class="n">decoder</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">&quot;cpu&quot;</span><span class="p">))</span>  <span class="c1"># Execute the decoder on host</span>
+<span class="n">pipe</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">probe_dir</span><span class="o">=</span><span class="s2">&quot;emb_output/&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+make -C /home/faris/Git/spine/ APP=__call__embedded_app mrproper
+make[1]: Entering directory &#39;/home/faris/Git/spine&#39;
+make[2]: Entering directory &#39;/home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj&#39;
+make[2]: Leaving directory &#39;/home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj&#39;
+make[1]: Leaving directory &#39;/home/faris/Git/spine&#39;
+make -C /home/faris/Git/spine/ APP=__call__embedded_app defconfig
+make[1]: Entering directory &#39;/home/faris/Git/spine&#39;
+make[2]: Entering directory &#39;/home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj&#39;
+  HOSTCC  scripts/basic/fixdep
+  GEN     ./Makefile
+  HOSTCC  scripts/kconfig/conf.o
+  SHIPPED scripts/kconfig/zconf.tab.c
+  SHIPPED scripts/kconfig/zconf.lex.c
+  SHIPPED scripts/kconfig/zconf.hash.c
+  HOSTCC  scripts/kconfig/zconf.tab.o
+  HOSTLD  scripts/kconfig/conf
+*** Default configuration is based on &#39;app_c1_defconfig&#39;
+#
+# configuration written to /home/faris/.cache/talamo/pipeline/__call__embedded_app/.config
+#
+make[2]: Leaving directory &#39;/home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj&#39;
+make[1]: Leaving directory &#39;/home/faris/Git/spine&#39;
+make -C /home/faris/Git/spine/ APP=__call__embedded_app
+make[1]: Entering directory &#39;/home/faris/Git/spine&#39;
+make[2]: Entering directory &#39;/home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj&#39;
+  GEN     ./Makefile
+scripts/kconfig/conf  --silentoldconfig -e /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/Kconfig -e /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/Kconfig -e /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/Kconfig Kconfig
+  Using /home/faris/Git/spine as source for Spine
+  GEN     ./Makefile
+  CHK     include/generated/version.h
+  UPD     include/generated/version.h
+  CC      /home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.o
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.c: In function &#39;input_done_cb&#39;:
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:123:40: warning: statement with no effect [-Wunused-value]
+  123 | #define input_sink_buffer_refinc(x, n) (x)
+      |                                        ^
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:570:9: note: in expansion of macro &#39;input_sink_buffer_refinc&#39;
+  570 |         input_sink_buffer_refinc(out_buf_sink, input_sink_NUM_CONNECTIONS);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.c: In function &#39;aggregate_0_before_c1_if_encoder_step_done_cb&#39;:
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:185:72: warning: statement with no effect [-Wunused-value]
+  185 | #define aggregate_0_before_c1_if_encoder_step_sink_buffer_refinc(x, n) (x)
+      |                                                                        ^
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:784:9: note: in expansion of macro &#39;aggregate_0_before_c1_if_encoder_step_sink_buffer_refinc&#39;
+  784 |         aggregate_0_before_c1_if_encoder_step_sink_buffer_refinc(out_buf_sink, aggregate_0_before_c1_if_encoder_step_sink_NUM_CONNECTIONS);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.c: In function &#39;snn_step_done_cb&#39;:
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:210:43: warning: statement with no effect [-Wunused-value]
+  210 | #define snn_step_sink_buffer_refinc(x, n) (x)
+      |                                           ^
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:864:9: note: in expansion of macro &#39;snn_step_sink_buffer_refinc&#39;
+  864 |         snn_step_sink_buffer_refinc(out_buf_sink, snn_step_sink_NUM_CONNECTIONS);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+  LD      /home/faris/.cache/talamo/pipeline/__call__embedded_app/built-in.o
+  LD      drivers/adc/built-in.o
+  LD      drivers/adv_timer/built-in.o
+  CC      drivers/anr_cfg_bias/inn_anr_cfg_bias.o
+  LD      drivers/anr_cfg_bias/built-in.o
+  CC      drivers/barrier/inn_barrier.o
+  LD      drivers/barrier/built-in.o
+  LD      drivers/cif/built-in.o
+  CC      drivers/cpr/inn_cpr.o
+  LD      drivers/cpr/built-in.o
+  CC      drivers/ctx/inn_ctx.o
+  AS      drivers/ctx/init_skip.o
+  LD      drivers/ctx/built-in.o
+  CC      drivers/cycle_counter/inn_cycle_counter_cv32e40p.o
+  LD      drivers/cycle_counter/built-in.o
+  LD      drivers/dma_filter/built-in.o
+  LD      drivers/dmic/built-in.o
+  LD      drivers/dnr/built-in.o
+  CC      drivers/event_manager/inn_emu.o
+  LD      drivers/event_manager/built-in.o
+  CC      drivers/fft/inn_fft.o
+  LD      drivers/fft/built-in.o
+  LD      drivers/gp_timer/built-in.o
+  CC      drivers/gpio/inn_gpio.o
+  LD      drivers/gpio/built-in.o
+  CC      drivers/hal/inn_hal_t1.o
+  CC      drivers/hal/inn_hal_common.o
+  LD      drivers/hal/built-in.o
+  LD      drivers/i2c/built-in.o
+  LD      drivers/i2s/built-in.o
+  LD      drivers/nma/built-in.o
+  LD      drivers/otp/built-in.o
+  CC      drivers/pmu/inn_pmu.o
+  LD      drivers/pmu/built-in.o
+  LD      drivers/pwm/built-in.o
+  CC      drivers/sdma/inn_sdma.o
+  LD      drivers/sdma/built-in.o
+  CC      drivers/sgdma/inn_sgdma.o
+  LD      drivers/sgdma/built-in.o
+  CC      drivers/snn/inn_snn_calib.o
+  CC      drivers/snn/inn_snn_dev.o
+  CC      drivers/snn/dev/inn_snn_dev_net.o
+  CC      drivers/snn/dev/inn_snn_dev_net_anr.o
+  CC      drivers/snn/dev/inn_snn_dev_net_dnr.o
+  CC      drivers/snn/dev/inn_snn_dev_net_interc.o
+  CC      drivers/snn/dev/inn_snn_dev_input.o
+  CC      drivers/snn/dev/inn_snn_dev_input_aer.o
+  CC      drivers/snn/dev/inn_snn_dev_input_bitmap.o
+  CC      drivers/snn/dev/inn_snn_dev_input_re.o
+  CC      drivers/snn/dev/inn_snn_dev_input_if.o
+  CC      drivers/snn/dev/inn_snn_dev_input_tc.o
+  CC      drivers/snn/dev/inn_snn_dev_output.o
+  CC      drivers/snn/dev/inn_snn_dev_output_aer.o
+  CC      drivers/snn/dev/inn_snn_dev_output_bitmap.o
+  CC      drivers/snn/dev/inn_snn_dev_output_rate.o
+  CC      drivers/snn/dev/inn_snn_dev_output_profiler.o
+  CC      drivers/snn/dev/inn_snn_dev_serialized.o
+  LD      drivers/snn/built-in.o
+  LD      drivers/spi/built-in.o
+  LD      drivers/spikein_ifencoder/built-in.o
+  CC      drivers/uart/inn_uart.o
+  LD      drivers/uart/built-in.o
+  LD      drivers/vulture/built-in.o
+  LD      drivers/wdt/built-in.o
+  LD      drivers/built-in.o
+  CC      lib/snn/snn.o
+  LD      lib/snn/built-in.o
+  CC      lib/task/task.o
+  AS      lib/task/task_dispatch.o
+  LD      lib/task/built-in.o
+  LD      lib/built-in.o
+  CC      utils/codegen/codegen_riscv_jump.o
+  LD      utils/codegen/built-in.o
+  CC      utils/console_io/console_uart.o
+  LD      utils/console_io/built-in.o
+  LD      utils/built-in.o
+  CC      core/common/system_init.o
+  CC      core/common/irq_handlers.o
+  AS      core/common/vectors.o
+  AS      core/common/external_handler.o
+  CC      core/common/event_handler.o
+  CC      core/common/event_model.o
+  AS      core/common/event_model_dispatch.o
+  LD      core/common/built-in.o
+  LD      core/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/mocktcp_dev.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/uart/mocktcp_arch.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/uart/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/aggregate/kernel_aggregate_core.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/aggregate/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/cnn/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/cnn_input_quantization/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/convert_numeric_type/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/display/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostinput/kernel_hostinput_core.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostinput/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostoutput/kernel_hostoutput_core.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostoutput/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/ifencoder_sw/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/imu_c1_sensor/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/imu_t1_sensor/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/mfcc/kernel_mfcc_core.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/mfcc/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/ping/kernel_ping_core.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/ping/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/rate_decoder_sw/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/reset_internal_state/kernel_reset_internal_state_core.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/reset_internal_state/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/sliding_window/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog_ifenc/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog_spike_bitmap/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog_spike_event/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital/snn_c1_digital.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital_bitmap/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital_ifenc/kernel_snn_c1_digital_ifenc_wrapper.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital_ifenc/kernel_snn_c1_digital_ifenc_core.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital_ifenc/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_digital/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_digital_ifenc/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_digital_spike/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/dot_prod/kernels/dd_dot_prod_f32s_xpulpv2.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/dot_prod/dd_dot_prod_f32.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/log/kernels/dd_log10_f32s_xpulpv2.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/log/dd_log10_f32.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/mult/kernels/dd_mult_f32s_xpulpv2.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/mult/dd_mult_f32.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/scale/kernels/dd_scale_f32s_xpulpv2.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/basic_math_functions/scale/dd_scale_f32.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/complex_math_functions/kernels/dd_cmplx_mag_squared_f32_xpulpv2.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/complex_math_functions/dd_cmplx_mag_squared_f32.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/matrix_functions/kernels/dd_mat_mult_f32s_xpulpv2.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/matrix_functions/dd_mat_mult_f32.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/kernels/dd_fft_helper.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/kernels/dd_rfftfast_f32s_xpulpv2.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/kernels/dd_cfft_f32s_xpulpv2.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/dd_cfft_f32.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/dd_rfftfast_f32.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/transform_functions/dd_mfcc_f32.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/common_tables/dd_const_structs.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/dd-dsp/dsp/common_tables/dd_common_tables.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/kernels/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/src/inn_mfcc.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/src/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/libdsp/built-in.o
+  GEN     /home/faris/.cache/talamo/pipeline/__call__embedded_app/.autogen_task_list.ld
+  LD      /home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.elf
+Memory region         Used Size  Region Size  %age Used
+             ram:      313312 B       384 KB     79.68%
+             tls:          12 B         1 KB      1.17%
+  BOOT IMAGE /home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.c1boot
+  OBJCOPY /home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.bin
+  OBJDUMP /home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.disass
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+INFO:talamo.pipeline.elements.pipeline:Build completed successfully. The binary file can be found in the /home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/t1/release/app.elf
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+  STRIP /home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.elf
+###### ELF SIZE (SYS-V FORMAT)######
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app_stripped.elf  :
+section                              size         addr
+.vectors                             0x80   0x10000000
+.init                                0xc8   0x10000080
+.text                              0x8fb0   0x10000148
+.rodata                             0x778   0x100090f8
+.data                              0x2a68   0x10009870
+.bss                              0x3f8d8   0x1000c300
+.noinit.bss                         0x800   0x1004bbd8
+.stack                              0x400   0x1004c3e0
+.tbss.hostinput_work                  0xc          0x0
+.tbss.hostoutput_work                 0x8          0x0
+.tbss.ping_work                       0x8          0x0
+.tbss.reset_internal_state_work       0x5          0x0
+.comment                             0x35          0x0
+.riscv.attributes                    0x93          0x0
+Total                             0x4c899
+
+
+###### ELF SIZE (BERKELEY FORMAT)######
+   text    data     bss     dec     hex filename
+  39024   10856  263417  313297   4c7d1 /home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app_stripped.elf
+  CHECK   ISR register check
+make[2]: Leaving directory &#39;/home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj&#39;
+make[1]: Leaving directory &#39;/home/faris/Git/spine&#39;
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/faris/Git/talamo/talamo/device/device_executor.py:186: UserWarning: Cannot probe IFEncoder
+  warnings.warn(f&#34;Cannot probe {step}&#34;)
+100%|██████████| 4/4 [00:04&lt;00:00,  1.15s/it]
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;talamo.utils.data.dense_dataset.DenseDataset at 0x7f4e5d6281c0&gt;
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="c1"># The output were stored here:</span>
+<span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="s2">&quot;emb_output/&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&#39;decode.h5&#39;, &#39;mfcc.h5&#39;, &#39;snn_step.h5&#39;]
+</pre></div></div>
+</div>
+<p>As seen, the IF encoder outputs have not been probed successfully. This is because the IF encoder and SNN are both executed using a single HW accelerator and it’s not possible to record intermediate outputs of the HW accelerator. This is also the reason why we moved the decoder to <code class="docutils literal notranslate"><span class="pre">torch.device(&quot;cpu&quot;)</span></code> earlier. If we would have executed the decoder on hardware, then the if encoder, SNN and decoder would all have been executed on a single HW accelerator and we would not have been able to get
+the output of the SNN (only the decoder output would be recorded).</p>
+</section>
+<section id="Compare-intermediate-results">
+<h2>Compare intermediate results<a class="headerlink" href="#Compare-intermediate-results" title="Permalink to this heading"></a></h2>
+<p>We can now compare the results of the software (python) pipeline and the embedded application. We’ll first take a look at the MFCC outputs and calculate the mismatch:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">load_from_file</span><span class="p">(</span><span class="s2">&quot;emb_output/mfcc.h5&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">emb_mfcc</span><span class="p">,</span> \
+        <span class="n">Dataset</span><span class="o">.</span><span class="n">load_from_file</span><span class="p">(</span><span class="s2">&quot;sw_output/mfcc.h5&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">sw_mfcc</span><span class="p">:</span>
+    <span class="n">emb_mfcc_data</span> <span class="o">=</span> <span class="n">emb_mfcc</span><span class="o">.</span><span class="n">data_as_numpy</span><span class="p">()</span>
+    <span class="n">sw_mfcc_data</span> <span class="o">=</span> <span class="n">sw_mfcc</span><span class="o">.</span><span class="n">data_as_numpy</span><span class="p">()</span>
+
+<span class="c1"># We&#39;ll print a small number of values to compare them manually:</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Embedded app:</span><span class="se">\n</span><span class="si">{</span><span class="n">emb_mfcc_data</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Python app:</span><span class="se">\n</span><span class="si">{</span><span class="n">sw_mfcc_data</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Embedded app:
+[-296   99   -4   22    4   -2    1    4   11   -6    1   21   12    8
+   -4    3   -7   -2    1    0   -5    1    4    4  -10   -7   -6    3
+    7    0  -10    1]
+Python app:
+[-295.73206      98.5817       -3.928626     21.771545      4.351348
+   -1.8263054     1.0122641     3.7924075    10.894402     -5.47627
+    0.6994866    21.082315     11.703402      7.6156163    -3.8430333
+    3.3121717    -7.3396416    -2.1546655     1.0573784     0.4328103
+   -4.690721      0.617434      4.2884707     4.426903    -10.57971
+   -6.822349     -6.575721      3.5288048     7.0629535     0.42807007
+  -10.446938      0.86032367]
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="c1"># MFCC in the embedded application produces integer outputs, while the python app produces floating point outputs.</span>
+<span class="c1"># The MFCC implementations are not identical. Using the datasets, they can be compared</span>
+<span class="n">diff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">emb_mfcc_data</span> <span class="o">-</span> <span class="n">sw_mfcc_data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">diff</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+1.1258744889095988
+</pre></div></div>
+</div>
+<p>Next, we’ll show how to compare spike data. The output of the SNN is spiking data:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="n">emb_snn</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">load_from_file</span><span class="p">(</span><span class="s2">&quot;emb_output/snn_step.h5&quot;</span><span class="p">)</span>
+<span class="n">sw_snn</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">load_from_file</span><span class="p">(</span><span class="s2">&quot;sw_output/snn_step.h5&quot;</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">count_spikes_per_neuron</span><span class="p">(</span><span class="n">spike_dataset</span><span class="p">):</span>
+    <span class="n">spike_counts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">sample</span> <span class="ow">in</span> <span class="n">spike_dataset</span><span class="o">.</span><span class="n">dataset</span><span class="p">:</span>
+        <span class="n">neuron_ids</span> <span class="o">=</span> <span class="n">sample</span><span class="o">.</span><span class="n">col</span>
+        <span class="n">spike_counts</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">neuron_ids</span> <span class="o">==</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)])</span>
+    <span class="k">return</span> <span class="n">spike_counts</span>
+
+<span class="c1"># We&#39;ll count the number of spikes per neuron</span>
+<span class="n">emb_spike_counts</span> <span class="o">=</span> <span class="n">count_spikes_per_neuron</span><span class="p">(</span><span class="n">emb_snn</span><span class="p">)</span>
+<span class="n">sw_spike_counts</span> <span class="o">=</span> <span class="n">count_spikes_per_neuron</span><span class="p">(</span><span class="n">sw_snn</span><span class="p">)</span>
+
+<span class="c1"># Spike counts per sample, per neuron</span>
+<span class="c1"># [[7, 1, 0, 0], ...] means that for sample 0 neuron 0 fired 7 times, neuron 1 fired once and neuron 2 and 3 didn&#39;t fire</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Embedded app: </span><span class="si">{</span><span class="n">emb_spike_counts</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Python app  : </span><span class="si">{</span><span class="n">sw_spike_counts</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Embedded app: [[4, 0, 1, 0], [0, 2, 3, 3], [2, 3, 2, 1], [0, 0, 6, 2]]
+Python app  : [[7, 0, 1, 0], [0, 2, 3, 4], [1, 3, 2, 2], [0, 0, 8, 2]]
+</pre></div></div>
+</div>
+</section>
+<section id="Run-steps-on-HW-in-isolation">
+<h2>Run steps on HW in isolation<a class="headerlink" href="#Run-steps-on-HW-in-isolation" title="Permalink to this heading"></a></h2>
+<p>In the preceding comparison, we found that the MFCC implementation is not identical between the python pipeline and embedded application. Also, the spikes produced by the SNN do not match exactly. It’s hard to say whether the SNN difference is caused by the MFCC output being slightly different, or whether the SNN itself is the cause.</p>
+<p>To explore further, another feature of pipelines will be used. We’ll use mixed SW/HW pipelines: some steps are executed in python, while others are executed in an embedded application. The communication between the host machine and the board is managed automatically. In this case, we are interested in running everything in python except the SNN, but any arbitrary mix of steps running in python/in an embedded application is possible.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="c1"># First move the entire pipeline back to python:</span>
+<span class="n">pipe</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">&quot;cpu&quot;</span><span class="p">))</span>
+
+<span class="c1"># Then move only the SNN step to SOC</span>
+<span class="n">snn</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">Soc</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;talamo.snn.containers.snn.Snn at 0x7f4e681b7280&gt;
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="c1"># We are only interested in probing the SNN, so we will remove all other probes</span>
+<span class="n">pipe</span><span class="o">.</span><span class="n">probe</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># Remove all probes</span>
+<span class="n">snn</span><span class="o">.</span><span class="n">probe</span><span class="p">()</span>  <span class="c1"># Add probe to only the SNN</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;talamo.snn.containers.snn.Snn at 0x7f4e681b7280&gt;
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[41]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Execute the pipeline and record the probed SNN output like before:</span>
+<span class="n">mixed_sw_emb_recorder</span> <span class="o">=</span> <span class="n">Recorder</span><span class="p">(</span><span class="s2">&quot;probe&quot;</span><span class="p">)</span>
+<span class="n">pipe</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">recorder</span><span class="o">=</span><span class="n">mixed_sw_emb_recorder</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 1/1 [00:00&lt;00:00, 352.64it/s]
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+make -C /home/faris/Git/spine/ APP=__call__embedded_app mrproper
+make[1]: Entering directory &#39;/home/faris/Git/spine&#39;
+make[2]: Entering directory &#39;/home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj&#39;
+make[2]: Leaving directory &#39;/home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj&#39;
+make[1]: Leaving directory &#39;/home/faris/Git/spine&#39;
+make -C /home/faris/Git/spine/ APP=__call__embedded_app defconfig
+make[1]: Entering directory &#39;/home/faris/Git/spine&#39;
+make[2]: Entering directory &#39;/home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj&#39;
+  HOSTCC  scripts/basic/fixdep
+  GEN     ./Makefile
+  HOSTCC  scripts/kconfig/conf.o
+  SHIPPED scripts/kconfig/zconf.tab.c
+  SHIPPED scripts/kconfig/zconf.lex.c
+  SHIPPED scripts/kconfig/zconf.hash.c
+  HOSTCC  scripts/kconfig/zconf.tab.o
+  HOSTLD  scripts/kconfig/conf
+*** Default configuration is based on &#39;app_c1_defconfig&#39;
+#
+# configuration written to /home/faris/.cache/talamo/pipeline/__call__embedded_app/.config
+#
+make[2]: Leaving directory &#39;/home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj&#39;
+make[1]: Leaving directory &#39;/home/faris/Git/spine&#39;
+make -C /home/faris/Git/spine/ APP=__call__embedded_app
+make[1]: Entering directory &#39;/home/faris/Git/spine&#39;
+make[2]: Entering directory &#39;/home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj&#39;
+  GEN     ./Makefile
+scripts/kconfig/conf  --silentoldconfig -e /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/Kconfig -e /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/Kconfig Kconfig
+  Using /home/faris/Git/spine as source for Spine
+  GEN     ./Makefile
+  CHK     include/generated/version.h
+  UPD     include/generated/version.h
+  CC      /home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.o
+  LD      /home/faris/.cache/talamo/pipeline/__call__embedded_app/built-in.o
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.c: In function &#39;input_done_cb&#39;:
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:82:40: warning: statement with no effect [-Wunused-value]
+   82 | #define input_sink_buffer_refinc(x, n) (x)
+      |                                        ^
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:380:9: note: in expansion of macro &#39;input_sink_buffer_refinc&#39;
+  380 |         input_sink_buffer_refinc(out_buf_sink, input_sink_NUM_CONNECTIONS);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.c: In function &#39;snn_step_done_cb&#39;:
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:115:43: warning: statement with no effect [-Wunused-value]
+  115 | #define snn_step_sink_buffer_refinc(x, n) (x)
+      |                                           ^
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/pipeline.c:450:9: note: in expansion of macro &#39;snn_step_sink_buffer_refinc&#39;
+  450 |         snn_step_sink_buffer_refinc(out_buf_sink, snn_step_sink_NUM_CONNECTIONS);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+  LD      drivers/adc/built-in.o
+  LD      drivers/adv_timer/built-in.o
+  CC      drivers/anr_cfg_bias/inn_anr_cfg_bias.o
+  LD      drivers/anr_cfg_bias/built-in.o
+  CC      drivers/barrier/inn_barrier.o
+  LD      drivers/barrier/built-in.o
+  LD      drivers/cif/built-in.o
+  CC      drivers/cpr/inn_cpr.o
+  LD      drivers/cpr/built-in.o
+  CC      drivers/ctx/inn_ctx.o
+  AS      drivers/ctx/init_skip.o
+  LD      drivers/ctx/built-in.o
+  CC      drivers/cycle_counter/inn_cycle_counter_cv32e40p.o
+  LD      drivers/cycle_counter/built-in.o
+  LD      drivers/dma_filter/built-in.o
+  LD      drivers/dmic/built-in.o
+  LD      drivers/dnr/built-in.o
+  CC      drivers/event_manager/inn_emu.o
+  LD      drivers/event_manager/built-in.o
+  LD      drivers/fft/built-in.o
+  LD      drivers/gp_timer/built-in.o
+  CC      drivers/gpio/inn_gpio.o
+  LD      drivers/gpio/built-in.o
+  CC      drivers/hal/inn_hal_t1.o
+  CC      drivers/hal/inn_hal_common.o
+  LD      drivers/hal/built-in.o
+  LD      drivers/i2c/built-in.o
+  LD      drivers/i2s/built-in.o
+  LD      drivers/nma/built-in.o
+  LD      drivers/otp/built-in.o
+  CC      drivers/pmu/inn_pmu.o
+  LD      drivers/pmu/built-in.o
+  LD      drivers/pwm/built-in.o
+  CC      drivers/sdma/inn_sdma.o
+  LD      drivers/sdma/built-in.o
+  CC      drivers/sgdma/inn_sgdma.o
+  LD      drivers/sgdma/built-in.o
+  CC      drivers/snn/inn_snn_calib.o
+  CC      drivers/snn/inn_snn_dev.o
+  CC      drivers/snn/dev/inn_snn_dev_net.o
+  CC      drivers/snn/dev/inn_snn_dev_net_anr.o
+  CC      drivers/snn/dev/inn_snn_dev_net_dnr.o
+  CC      drivers/snn/dev/inn_snn_dev_net_interc.o
+  CC      drivers/snn/dev/inn_snn_dev_input.o
+  CC      drivers/snn/dev/inn_snn_dev_input_aer.o
+  CC      drivers/snn/dev/inn_snn_dev_input_bitmap.o
+  CC      drivers/snn/dev/inn_snn_dev_input_re.o
+  CC      drivers/snn/dev/inn_snn_dev_input_if.o
+  CC      drivers/snn/dev/inn_snn_dev_input_tc.o
+  CC      drivers/snn/dev/inn_snn_dev_output.o
+  CC      drivers/snn/dev/inn_snn_dev_output_aer.o
+  CC      drivers/snn/dev/inn_snn_dev_output_bitmap.o
+  CC      drivers/snn/dev/inn_snn_dev_output_rate.o
+  CC      drivers/snn/dev/inn_snn_dev_output_profiler.o
+  CC      drivers/snn/dev/inn_snn_dev_serialized.o
+  LD      drivers/snn/built-in.o
+  LD      drivers/spi/built-in.o
+  LD      drivers/spikein_ifencoder/built-in.o
+  CC      drivers/uart/inn_uart.o
+  LD      drivers/uart/built-in.o
+  LD      drivers/vulture/built-in.o
+  LD      drivers/wdt/built-in.o
+  LD      drivers/built-in.o
+  CC      lib/snn/snn.o
+  LD      lib/snn/built-in.o
+  CC      lib/task/task.o
+  AS      lib/task/task_dispatch.o
+  LD      lib/task/built-in.o
+  LD      lib/built-in.o
+  CC      utils/codegen/codegen_riscv_jump.o
+  LD      utils/codegen/built-in.o
+  CC      utils/console_io/console_uart.o
+  LD      utils/console_io/built-in.o
+  LD      utils/built-in.o
+  CC      core/common/system_init.o
+  CC      core/common/irq_handlers.o
+  AS      core/common/vectors.o
+  AS      core/common/external_handler.o
+  CC      core/common/event_handler.o
+  CC      core/common/event_model.o
+  AS      core/common/event_model_dispatch.o
+  LD      core/common/built-in.o
+  LD      core/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/mocktcp_dev.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/uart/mocktcp_arch.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/uart/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/device/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/submodules/mocktcp/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/aggregate/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/cnn/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/cnn_input_quantization/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/convert_numeric_type/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/display/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostinput/kernel_hostinput_core.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostinput/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostoutput/kernel_hostoutput_core.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/hostoutput/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/ifencoder_sw/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/imu_c1_sensor/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/imu_t1_sensor/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/mfcc/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/ping/kernel_ping_core.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/ping/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/rate_decoder_sw/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/reset_internal_state/kernel_reset_internal_state_core.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/reset_internal_state/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/sliding_window/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog_ifenc/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog_spike_bitmap/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_analog_spike_event/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital/snn_c1_digital.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital/built-in.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital_bitmap/kernel_snn_c1_digital_bitmap_wrapper.o
+  CC      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital_bitmap/kernel_snn_c1_digital_bitmap_core.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital_bitmap/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_c1_digital_ifenc/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_digital/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_digital_ifenc/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/snn_digital_spike/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/src/built-in.o
+  LD      /home/faris/Git/talamo/talamo/torch_ext/pipeline/embedded/kernels_c/built-in.o
+  GEN     /home/faris/.cache/talamo/pipeline/__call__embedded_app/.autogen_task_list.ld
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+INFO:talamo.pipeline.elements.pipeline:Build completed successfully. The binary file can be found in the /home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/t1/release/app.elf
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+  LD      /home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.elf
+Memory region         Used Size  Region Size  %age Used
+             ram:      160320 B       384 KB     40.77%
+             tls:          12 B         1 KB      1.17%
+  BOOT IMAGE /home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.c1boot
+  OBJCOPY /home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.bin
+  OBJDUMP /home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.disass
+  STRIP /home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app.elf
+###### ELF SIZE (SYS-V FORMAT)######
+/home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app_stripped.elf  :
+section                              size         addr
+.vectors                             0x80   0x10000000
+.init                                0xc8   0x10000080
+.text                              0x6134   0x10000148
+.rodata                             0x24c   0x1000627c
+.data                              0x2758   0x100064c8
+.bss                              0x1d9f8   0x10008c40
+.noinit.bss                         0x800   0x10026638
+.stack                              0x400   0x10026e40
+.tbss.hostinput_work                  0xc          0x0
+.tbss.hostoutput_work                 0x8          0x0
+.tbss.ping_work                       0x8          0x0
+.tbss.reset_internal_state_work       0x5          0x0
+.comment                             0x35          0x0
+.riscv.attributes                    0x93          0x0
+Total                             0x27301
+
+
+###### ELF SIZE (BERKELEY FORMAT)######
+   text    data     bss     dec     hex filename
+  25800   10072  124441  160313   27239 /home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/app_stripped.elf
+  CHECK   ISR register check
+make[2]: Leaving directory &#39;/home/faris/.cache/talamo/pipeline/__call__embedded_app/bin/c1/release/build_obj&#39;
+make[1]: Leaving directory &#39;/home/faris/Git/spine&#39;
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 4/4 [00:00&lt;00:00, 358.16it/s]
+100%|██████████| 4/4 [00:00&lt;00:00, 14.64it/s]
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[41]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;talamo.utils.data.dense_dataset.DenseDataset at 0x7f4e68199d20&gt;
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[42]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython2 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;HW SNN spikes    : </span><span class="si">{</span><span class="n">count_spikes_per_neuron</span><span class="p">(</span><span class="n">mixed_sw_emb_recorder</span><span class="o">.</span><span class="n">get_probe</span><span class="p">()[</span><span class="s1">&#39;snn_step&#39;</span><span class="p">])</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Python SNN spikes: </span><span class="si">{</span><span class="n">sw_spike_counts</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+HW SNN spikes    : [[7, 0, 1, 0], [0, 2, 3, 4], [1, 3, 2, 2], [0, 0, 8, 2]]
+Python SNN spikes: [[7, 0, 1, 0], [0, 2, 3, 4], [1, 3, 2, 2], [0, 0, 8, 2]]
+</pre></div></div>
+</div>
+<p>We see the spike counts exactly match. Thus, the SNN behaves identically and the difference was caused by either the HW implementation of MFCC and/or the IF encoder. To further narrow it down, the IF encoder could also be executed in the embedded application, while MFCC is executed in python.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="live_data_from_sensors.html" class="btn btn-neutral float-left" title="Using live data from sensors in an embedded application" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ann_to_snn.html" class="btn btn-neutral float-right" title="ANN to SNN conversion" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

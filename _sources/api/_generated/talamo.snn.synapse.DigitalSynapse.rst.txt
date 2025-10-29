@@ -1,0 +1,8 @@
+﻿DigitalSynapse
+=================================
+
+.. currentmodule:: talamo.snn.synapse
+
+.. autoclass:: DigitalSynapse
+    :show-inheritance:
+    :members:

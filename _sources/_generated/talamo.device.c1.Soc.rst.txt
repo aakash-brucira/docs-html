@@ -1,0 +1,8 @@
+﻿Soc
+====================
+
+.. currentmodule:: talamo.device.c1
+
+.. autoclass:: Soc
+    :show-inheritance:
+    :members:

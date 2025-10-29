@@ -1,0 +1,8 @@
+﻿HostInput
+==================================
+
+.. currentmodule:: talamo.pipeline.elements
+
+.. autoclass:: HostInput
+    :show-inheritance:
+    :members:

@@ -1,0 +1,8 @@
+﻿HostOutput
+===================================
+
+.. currentmodule:: talamo.pipeline.elements
+
+.. autoclass:: HostOutput
+    :show-inheritance:
+    :members:

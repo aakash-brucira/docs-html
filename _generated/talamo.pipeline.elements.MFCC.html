@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MFCC &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Merge" href="talamo.pipeline.elements.Merge.html" />
+    <link rel="prev" title="Cnn" href="talamo.pipeline.elements.Cnn.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api/index.html">Modules</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../api/pytorch_ext/index.html">talamo.snn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/callbacks/index.html">talamo.callbacks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/encoders/index.html">talamo.encoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/decoders/index.html">talamo.decoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/device/index.html">talamo.device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/initializers/index.html">talamo.initializers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/quantization/index.html">talamo.quantization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../api/pipeline/index.html">talamo.pipeline</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../api/pipeline/elements.html">talamo.pipeline.elements</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.PipelineStep.html">PipelineStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Pipeline.html">Pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.PreprocessingStep.html">PreprocessingStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.EncoderStep.html">EncoderStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.NetworkStep.html">NetworkStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.DecoderStep.html">DecoderStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.PostprocessingStep.html">PostprocessingStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Backpropagatable.html">Backpropagatable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.BackpropTrainable.html">BackpropTrainable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.PipelineStepSequence.html">PipelineStepSequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Parallel.html">Parallel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Branch.html">Branch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.DiscardData.html">DiscardData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.PassThrough.html">PassThrough</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Cnn.html">Cnn</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">MFCC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Merge.html">Merge</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Display.html">Display</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.HostInput.html">HostInput</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.HostOutput.html">HostOutput</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../api/pipeline/util.html">talamo.pipeline.util</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/pipeline/embedded.html">talamo.pipeline.embedded</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/mapper/index.html">talamo.mapper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hardware/index.html">talamo.hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/training/index.html">talamo.training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utils/index.html">talamo.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/topologyzoo/index.html">talamo.topologyzoo</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api/index.html">Modules</a></li>
+          <li class="breadcrumb-item"><a href="../api/pipeline/index.html">talamo.pipeline</a></li>
+          <li class="breadcrumb-item"><a href="../api/pipeline/elements.html">talamo.pipeline.elements</a></li>
+      <li class="breadcrumb-item active">MFCC</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/_generated/talamo.pipeline.elements.MFCC.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<section id="mfcc">
+<h1>MFCC<a class="headerlink" href="#mfcc" title="Permalink to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.MFCC">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">talamo.pipeline.elements.</span></span><span class="sig-name descname"><span class="pre">MFCC</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_mfcc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_fft</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop_length</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_mels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.MFCC" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="talamo.pipeline.elements.PreprocessingStep.html#talamo.pipeline.elements.PreprocessingStep" title="talamo.pipeline.elements.steps.preprocessing_step.PreprocessingStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">PreprocessingStep</span></code></a></p>
+<p>Uses MFCC to extract features from audio signals.</p>
+<p>Feature extraction</p>
+<p>Feature extraction as Mel Frequency Cepstral Coefficients
+See <a class="reference external" href="https://librosa.org/doc/latest/generated/librosa.feature.mfcc.html">https://librosa.org/doc/latest/generated/librosa.feature.mfcc.html</a></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n_mfcc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Number of Mel frequency cepstral coefficients.</p></li>
+<li><p><strong>n_fft</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Number of FFT points to use in the spectrogram computation.</p></li>
+<li><p><strong>hop_length</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Number of samples between successive frames.</p></li>
+<li><p><strong>n_mels</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Number of Mel bands to generate.</p></li>
+<li><p><strong>sample_rate</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Sample rate of the audio signal.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.MFCC.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.MFCC.__call__" title="Permalink to this definition"></a></dt>
+<dd><p>Applies the MFCC feature extraction to each sample of the dataset.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dataset</strong> (<a class="reference internal" href="talamo.utils.data.Dataset.html#talamo.utils.data.Dataset" title="talamo.utils.data.dataset.Dataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a>) – The dataset to extract features from.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="talamo.utils.data.DenseDataset.html#talamo.utils.data.DenseDataset" title="talamo.utils.data.dense_dataset.DenseDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">DenseDataset</span></code></a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A dataset that contains the processed samples.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.MFCC.embedded_input_data_constraint">
+<span class="sig-name descname"><span class="pre">embedded_input_data_constraint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.MFCC.embedded_input_data_constraint" title="Permalink to this definition"></a></dt>
+<dd><p>Retrieves the input data constraint for the embedded kernel.</p>
+<p>This should be overridden such that data types and shapes are verified, before the embedded application is
+compiled. This will provide easier to understand error messages than compiler errors.</p>
+<p>In addition to checking for errors, the input data constraint is also used to automatically insert numeric type
+conversions in an embedded pipeline, in case the numeric output type and input type of two consecutive steps
+mismatches. For example, if one step produced <cite>int32_t</cite> data and the next step expects <cite>uint16_t</cite> data, the data
+will be converted appropriately between the two kernels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="talamo.pipeline.embedded.DataConstraint.html#talamo.pipeline.embedded.DataConstraint" title="talamo.pipeline.embedded.data_constraint.data_constraint.DataConstraint"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataConstraint</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The input data constraint of this step when it’s used as part of an embedded application.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.MFCC.generate_embedded_info">
+<span class="sig-name descname"><span class="pre">generate_embedded_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trainable_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_constraint</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.MFCC.generate_embedded_info" title="Permalink to this definition"></a></dt>
+<dd><p>Generates the embedded kernel info for this pipeline step.</p>
+<blockquote>
+<div><p>In case this step does not support execution on chip., calling this method will raise a RuntimeError.</p>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>trainable_params</strong> (<a class="reference internal" href="talamo.utils.TrainableParamDict.html#talamo.utils.TrainableParamDict" title="talamo.utils.trainable_param_dict.TrainableParamDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">TrainableParamDict</span></code></a>) – The trained parameters.</p></li>
+<li><p><strong>input_type</strong> (<a class="reference internal" href="talamo.pipeline.embedded.DenseBufferData.html#talamo.pipeline.embedded.DenseBufferData" title="talamo.pipeline.embedded.datatypes.dense_buffer_data.DenseBufferData"><code class="xref py py-class docutils literal notranslate"><span class="pre">DenseBufferData</span></code></a>) – The input data type of this step.</p></li>
+<li><p><strong>output_constraint</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference internal" href="talamo.pipeline.embedded.DataConstraint.html#talamo.pipeline.embedded.DataConstraint" title="talamo.pipeline.embedded.data_constraint.data_constraint.DataConstraint"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataConstraint</span></code></a>]) – Optional output data constraint.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference internal" href="talamo.pipeline.embedded.EmbeddedKernelInfo.html#talamo.pipeline.embedded.EmbeddedKernelInfo" title="talamo.pipeline.embedded.utils.embedded_kernel_info.EmbeddedKernelInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">EmbeddedKernelInfo</span></code></a>, EmbeddedKernelDag, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[EMBEDDED_KERNEL_DESCRIPTOR_TYPE]]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The embedded kernel info.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="talamo.pipeline.elements.Cnn.html" class="btn btn-neutral float-left" title="Cnn" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="talamo.pipeline.elements.Merge.html" class="btn btn-neutral float-right" title="Merge" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

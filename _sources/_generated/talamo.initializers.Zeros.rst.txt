@@ -1,0 +1,8 @@
+﻿Zeros
+=========================
+
+.. currentmodule:: talamo.initializers
+
+.. autoclass:: Zeros
+    :show-inheritance:
+    :members:

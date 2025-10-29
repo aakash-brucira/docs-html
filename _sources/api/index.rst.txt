@@ -1,0 +1,46 @@
+.. _Modules:
+
+=======
+Modules
+=======
+
+.. toctree::
+   :maxdepth: 3
+   :hidden:
+
+   pytorch_ext/index
+   callbacks/index
+   encoders/index
+   decoders/index
+   device/index
+   initializers/index
+   quantization/index
+   pipeline/index
+   mapper/index
+   hardware/index
+   training/index
+   utils/index
+   topologyzoo/index
+
+The table below list all the modules and API reference inside Talamo SDK package.
+
+=======================  =============================
+Module name              Description
+=======================  =============================
+:ref:`api_callbacks`     Callback functions that can be passed to training or evaluation functions
+:ref:`api_decoders`      Decodes spike output into a continuous-valued output
+:ref:`api_device`        Classes to access Innatera's hardware or simulator
+:ref:`api_encoders`      Encodes raw data into spikes
+:ref:`api_initializers`  Various tensor initialization methods
+:ref:`api_quantization`  Quantization methods for network parameters
+:ref:`pytorch_snn`       Classes to create a spiking neural network
+:ref:`mapper_api`        Module of neural network mapper
+:ref:`hardware_api`      Low-level API to access the hardware
+:ref:`talamo_pipeline`   APIs to create a complete application pipeline
+:ref:`talamo_training`   Utilities for training a pipeline
+:ref:`talamo_utils`      Utility functions
+:ref:`topology_zoo`      A set of predefined topologies
+=======================  =============================
+
+
+

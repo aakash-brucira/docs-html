@@ -1,0 +1,176 @@
+.. _SoCSimulatorDebugging:
+
+SoC Simulator Debugging
+=======================
+
+Intro
+-----
+
+The SoC simulator can execute RISC-V based ELF binaries, compiled with our Spine tools.
+These binaries contain machine instructions, which are simulated in our SoC simulator on a virtual CPU based on the `SPIKE simulator <https://gitlab.innatera.com/talamo/riscv-isa-sim>`_.
+These can be regular instructions, but they can influence the state of other simulated devices (such as ANR, DNR, etc.), too by configuring their registers or sending data.
+
+With the following setup it is possible to attach a GDB debugger to the simulated program binary, and observe its state, set breakpoints, or even change values just like in a regular GDB session.
+
+Furthermore, it is possible to simultaneously debug both the simulator and the RISC-V program running in it in the same VSCode editor with all the GDB GUI features.
+
+Preparation
+-----------
+
+In order to successfully debug the RISC-V program running in a simulator, we need to first build the debug binary:
+
+    - in order to properly use the binaries in our simulator at the time of writing this, we need to change something in Spine:
+
+        - in ``$SPINE_DIR/utils/console_io/console_uart.c``, in ``console_init`` function, comment out, or remove the ``rom_api = *((rom_api_table_t **)ROM_API_TABLE_ADDR);`` line
+    - you can use ``make BUILD=debug`` after setting up the environment to compile your app in Spine with debug options and symbols enabled
+
+OpenOCD
+~~~~~~~
+
+The official OpenOCD from the package registry does not include the required drivers and extra options, so we provide a custom build of OpenOCD with the required options enabled.
+It is located in ``$SPINE_TOOLS/bin`` (/opt/spine_tools-0.1.0 inside the dev container).
+
+VSCode GDB Plugin
+~~~~~~~~~~~~~~~~~
+
+Install the following plugin for native debugging to work properly:
+`Native Debug <https://marketplace.visualstudio.com/items?itemName=webfreak.debug>`_
+
+User specific settings
+~~~~~~~~~~~~~~~~~~~~~~
+
+At the moment users need to set up some paths for the debugging to work properly.
+After installing the required tools, please update the following locations:
+    - move ``launch.json`` to ``<YOUR_PROJECT_FOLDER>/.vscode/``
+    - move ``spike.gdb.cfg`` to ``<YOUR_PROJECT_FOLDER>/riscv-debug/``, or update the path in launch.json
+    - change ``<RISCV_GDB_INSTALL_DIR>`` in launch.json to match your environment
+    - change ``<OPENOCD_INSTALL_DIR>`` in spike.gdb.cfg to match your environment
+
+You can download these two files here: :download:`spike.gdb.cfg <../../../talamo/soc_sim/riscv-debug/spike.gdb.cfg>`
+and :download:`launch.json <../../../talamo/soc_sim/.vscode/launch.json>`
+
+Usage
+-----
+
+For the most convenient method you'll need to set up the environment following the steps from the Preparation section, then open the project in a VSCode Editor.
+
+In the editor, on the top of the ``Run and Debug`` tab, there's a scroll down menu, where the available configurations are listed.
+
+Current options:
+
+    - ``Simultaneous Debugging``:
+      start two debug sessions at the same time, one attaching to the simulator itself, the other one attaching to the RISC-V program running in it.
+    - ``Remote Debug RISC-V Program in Simulator``:
+      starts a debug session, which attaches to the RISC-V program running in a separately started simulator (starting the simulator is not part of this step)
+    - ``Debug Simulator While Running RISC-V Program``:
+      starts a debug session, which attaches to the simulator running (not debugging!) a RISC-V program in it
+
+Details
+-------
+
+There are multiple components that need to work together in order to enjoy the full debug experience. We try to hide most of it under
+the hood, but the whole setup looks like the following:
+
+1. First we need to start the SoC simulator with a given ELF binary file (``--binary`` flag) and the remote GDB enabled (``--debugGdb`` flag)
+
+   - The simulator will wait for a debugger to attach and only start the binary when the debugger is ready
+
+2. Then we need to start OpenOCD with a config file that can attach to the simulator and can fire up a remote GDB server
+
+   - This can only be started after the SoC simulator
+   - It is recommended to prepare a configuration file (``spike.openocd.cfg``). For example:
+
+     .. code-block:: none
+
+        adapter driver remote_bitbang
+        remote_bitbang host localhost
+        remote_bitbang port 9824
+
+        set _CHIPNAME riscv
+        jtag newtap $_CHIPNAME cpu -irlen 5 -expected-id 0xdeadbeef
+
+        set _TARGETNAME $_CHIPNAME.cpu
+        target create $_TARGETNAME riscv -chain-position $_TARGETNAME
+
+        gdb_report_data_abort enable
+
+        init
+        halt
+   - Example: ``$SPINE_TOOLS/bin/openocd -f spike.openocd.cfg``
+
+3. Start the GDB debugger with a config file that can attach to OpenOCD via the configured port
+
+   - There is a GDB version in ``$SPINE_TOOLS/bin/riscv32-corev-elf-gdb`` which is compatible with the binaries compiled with Spine
+   - This can only be started after the OpenOCD
+   - There is an example configuration file linked above (``spike.gdb.cfg``)
+   - Example: ``$SPINE_TOOLS/bin/riscv32-corev-elf-gdb --command=spike.gdb.cfg <YOUR_PROJECT_FOLDER>/build/app.elf``
+   - Since this is using the regular remote GDB protocol, it is possible to attach the debugger via an IDE/editor (eg.: VSCode) for more convenient debugging experience
+
+     - See ``.vscode/launch.json`` and ``.vscode/tasks.json`` for the helper setup
+
+Example
+-------
+
+1. Prepare the source of the example app (``<YOUR_PROJECT_FOLDER>/src/main.c``):
+
+  .. code-block:: c++
+
+    char text[] = "Vafgehpgvba frgf jnag gb or serr!";
+    volatile int wait = 1;
+
+    int main()
+    {
+        while (wait)
+            ;
+
+        int i = 0;
+        while (text[i]) {
+            char lower = text[i] | 32;
+            if (lower >= 'a' && lower <= 'm')
+                text[i] += 13;
+            else if (lower > 'm' && lower <= 'z')
+                text[i] -= 13;
+            i++;
+        }
+
+    done:
+        while (!wait)
+            ;
+    }
+2. Start the simulator with debug parameters
+
+   - ``talamo-soc-sim --debugGdb --binary=<YOUR_PROJECT_FOLDER>/build/app.elf``
+3. From a new terminal run GDB and attach to the running RISCV-V program
+
+   - ``$SPINE_TOOLS/bin/riscv32-corev-elf-gdb --command=spike.gdb.cfg <YOUR_PROJECT_FOLDER>/build/app.elf``
+   - this will silently start the OpenOCD session at the start
+4. Observe the state of the RISC-V program (``<YOUR_PROJECT_FOLDER>/build/app.elf``) running inside the simulator
+
+   - (since the compiled program needs the source files for debugging, for best results, compile the binary for yourself)
+   - ``list``
+
+     - Expected result: printing the original source code
+   - ``print text``
+
+     - Expected result: ``$1 = "Vafgehpgvba frgf jnag gb or serr!"``
+5. Let the program continue from the initial wait loop and perform its task ("decrypt" the value in the text variable)
+
+   - ``break done``
+
+     - Expected result: ``Breakpoint 1 at 0x100000fc: file <YOUR_PROJECT_FOLDER>/src/main.c, line 76.``
+   - ``print wait=0``
+
+     - Expected result: ``$2 = 0``
+   - ``continue``
+
+     - Expected result:
+
+            ::
+
+                Continuing.
+                Breakpoint 1, main ()
+                at <YOUR_PROJECT_FOLDER>/src/main.c:77
+                77	  while (!wait)
+   - ``print text``
+
+     - Expected result: ``$3 = "Instruction sets want to be free!"``

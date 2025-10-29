@@ -1,0 +1,16 @@
+.. _device_t1:
+
+talamo.device.t1
+===========================
+
+.. automodule:: talamo.device.t1
+
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    Soc

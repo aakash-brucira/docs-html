@@ -1,0 +1,8 @@
+﻿PipelineStep
+=====================================
+
+.. currentmodule:: talamo.pipeline.elements
+
+.. autoclass:: PipelineStep
+    :show-inheritance:
+    :members:

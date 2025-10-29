@@ -1,0 +1,8 @@
+﻿Ones
+========================
+
+.. currentmodule:: talamo.initializers
+
+.. autoclass:: Ones
+    :show-inheritance:
+    :members:

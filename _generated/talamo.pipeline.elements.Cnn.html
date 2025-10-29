@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cnn &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="MFCC" href="talamo.pipeline.elements.MFCC.html" />
+    <link rel="prev" title="PassThrough" href="talamo.pipeline.elements.PassThrough.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api/index.html">Modules</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../api/pytorch_ext/index.html">talamo.snn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/callbacks/index.html">talamo.callbacks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/encoders/index.html">talamo.encoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/decoders/index.html">talamo.decoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/device/index.html">talamo.device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/initializers/index.html">talamo.initializers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/quantization/index.html">talamo.quantization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../api/pipeline/index.html">talamo.pipeline</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../api/pipeline/elements.html">talamo.pipeline.elements</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.PipelineStep.html">PipelineStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Pipeline.html">Pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.PreprocessingStep.html">PreprocessingStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.EncoderStep.html">EncoderStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.NetworkStep.html">NetworkStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.DecoderStep.html">DecoderStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.PostprocessingStep.html">PostprocessingStep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Backpropagatable.html">Backpropagatable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.BackpropTrainable.html">BackpropTrainable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.PipelineStepSequence.html">PipelineStepSequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Parallel.html">Parallel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Branch.html">Branch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.DiscardData.html">DiscardData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.PassThrough.html">PassThrough</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Cnn</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.MFCC.html">MFCC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Merge.html">Merge</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.Display.html">Display</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.HostInput.html">HostInput</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.pipeline.elements.HostOutput.html">HostOutput</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../api/pipeline/util.html">talamo.pipeline.util</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/pipeline/embedded.html">talamo.pipeline.embedded</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/mapper/index.html">talamo.mapper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hardware/index.html">talamo.hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/training/index.html">talamo.training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utils/index.html">talamo.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/topologyzoo/index.html">talamo.topologyzoo</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api/index.html">Modules</a></li>
+          <li class="breadcrumb-item"><a href="../api/pipeline/index.html">talamo.pipeline</a></li>
+          <li class="breadcrumb-item"><a href="../api/pipeline/elements.html">talamo.pipeline.elements</a></li>
+      <li class="breadcrumb-item active">Cnn</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/_generated/talamo.pipeline.elements.Cnn.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<section id="cnn">
+<h1>Cnn<a class="headerlink" href="#cnn" title="Permalink to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">talamo.pipeline.elements.</span></span><span class="sig-name descname"><span class="pre">Cnn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cnn_step'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temporal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="talamo.pipeline.elements.NetworkStep.html#talamo.pipeline.elements.NetworkStep" title="talamo.pipeline.elements.steps.network_step.NetworkStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">NetworkStep</span></code></a>, <a class="reference internal" href="talamo.pipeline.elements.BackpropTrainable.html#talamo.pipeline.elements.BackpropTrainable" title="talamo.pipeline.elements.training.backprop_trainable.BackpropTrainable"><code class="xref py py-class docutils literal notranslate"><span class="pre">BackpropTrainable</span></code></a></p>
+<p>Wraps a Convolutional Neural Network (CNN) model, such that it can be executed as part of a pipeline.</p>
+<p>Initialize self.  See help(type(self)) for accurate signature.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> (<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a>) – A CNN model.</p></li>
+<li><p><strong>unique_name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – An unique name of the CNN that will be used by the Pipeline.
+It is used to differentiate multiple CNN steps in the pipeline. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;cnn_step&quot;</span></code>.</p></li>
+<li><p><strong>temporal</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>) – Whether this is a temporal network. When this is set to true, the forward function will treat axis
+<code class="docutils literal notranslate"><span class="pre">0</span></code> as a time axis. It will loop over this time axis and pass each time step through the network
+separately. The outputs of all separate time steps are stacked together to form the final output.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trainable_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logging_context</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.__call__" title="Permalink to this definition"></a></dt>
+<dd><p>Applies this CNN to the given dataset, using the CNN parameters stored in <code class="docutils literal notranslate"><span class="pre">trainable_params</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dataset</strong> (<a class="reference internal" href="talamo.utils.data.DenseDataset.html#talamo.utils.data.DenseDataset" title="talamo.utils.data.dense_dataset.DenseDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">DenseDataset</span></code></a>) – The dataset to process.</p></li>
+<li><p><strong>trainable_params</strong> (<a class="reference internal" href="talamo.utils.TrainableParamDict.html#talamo.utils.TrainableParamDict" title="talamo.utils.trainable_param_dict.TrainableParamDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">TrainableParamDict</span></code></a>) – The trained parameters to use for this CNN.</p></li>
+<li><p><strong>logging_context</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference internal" href="talamo.utils.recording.LoggingContext.html#talamo.utils.recording.LoggingContext" title="talamo.utils.recording.logging_context.LoggingContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">LoggingContext</span></code></a>]) – For logging data during execution.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="talamo.utils.data.DenseDataset.html#talamo.utils.data.DenseDataset" title="talamo.utils.data.dense_dataset.DenseDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">DenseDataset</span></code></a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The output data that are produced by the CNN.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.export_ONNX">
+<span class="sig-name descname"><span class="pre">export_ONNX</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.export_ONNX" title="Permalink to this definition"></a></dt>
+<dd><p>Export quantized model in ONNX format.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>]) – Output path.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.export_application_config">
+<span class="sig-name descname"><span class="pre">export_application_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trainable_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.export_application_config" title="Permalink to this definition"></a></dt>
+<dd><p>Dump configuration files for embedded application.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>]) – Path to dump the configuration files.</p></li>
+<li><p><strong>trainable_params</strong> (<a class="reference internal" href="talamo.utils.TrainableParamDict.html#talamo.utils.TrainableParamDict" title="talamo.utils.trainable_param_dict.TrainableParamDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">TrainableParamDict</span></code></a>) – The trained CNN parameters.</p></li>
+<li><p><strong>suffix</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]) – Optional suffix to append to the exported files. If not provided, no suffix is added.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logging_context</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.forward" title="Permalink to this definition"></a></dt>
+<dd><p>Perform the forward pass for this pipeline step.</p>
+<p>It must be possible to perform backpropagation for all operations performed during the forward pass, such that
+this pipeline step can be used in a training loop.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>input_data</strong> (<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a>) – The data to pass through this pipeline step.</p></li>
+<li><p><strong>logging_context</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference internal" href="talamo.utils.recording.LoggingContext.html#talamo.utils.recording.LoggingContext" title="talamo.utils.recording.logging_context.LoggingContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">LoggingContext</span></code></a>]) – Object used for recording metrics during training.</p></li>
+<li><p><strong>meta</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<code class="xref py py-class docutils literal notranslate"><span class="pre">ForwardMetaData</span></code>]) – Metadata from the previous forward call.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<code class="xref py py-class docutils literal notranslate"><span class="pre">ForwardMetaData</span></code>]]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The resulting data.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.generate_embedded_info">
+<span class="sig-name descname"><span class="pre">generate_embedded_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trainable_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_constraint</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.generate_embedded_info" title="Permalink to this definition"></a></dt>
+<dd><p>Generates the embedded kernel info for this pipeline step.</p>
+<blockquote>
+<div><p>In case this step does not support execution on chip., calling this method will raise a RuntimeError.</p>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>trainable_params</strong> (<a class="reference internal" href="talamo.utils.TrainableParamDict.html#talamo.utils.TrainableParamDict" title="talamo.utils.TrainableParamDict"><em>TrainableParamDict</em></a>) – The trained parameters.</p></li>
+<li><p><strong>input_type</strong> (<a class="reference internal" href="talamo.pipeline.embedded.BufferData.html#talamo.pipeline.embedded.BufferData" title="talamo.pipeline.embedded.BufferData"><em>BufferData</em></a>) – The input data type of this step.</p></li>
+<li><p><strong>output_constraint</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="talamo.pipeline.embedded.DataConstraint.html#talamo.pipeline.embedded.DataConstraint" title="talamo.pipeline.embedded.DataConstraint"><em>DataConstraint</em></a><em>]</em>) – Optional output data constraint.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>EMBEDDED_KERNEL_DESCRIPTOR_TYPE</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The embedded kernel info.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.get_embedded_output_type">
+<span class="sig-name descname"><span class="pre">get_embedded_output_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trainable_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_constraint</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.get_embedded_output_type" title="Permalink to this definition"></a></dt>
+<dd><p>Gets the output type of the pipeline step, when used in an embedded application.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>trainable_params</strong> (<a class="reference internal" href="talamo.utils.TrainableParamDict.html#talamo.utils.TrainableParamDict" title="talamo.utils.trainable_param_dict.TrainableParamDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">TrainableParamDict</span></code></a>) – The trained parameters.</p></li>
+<li><p><strong>input_type</strong> (<a class="reference internal" href="talamo.pipeline.embedded.BufferData.html#talamo.pipeline.embedded.BufferData" title="talamo.pipeline.embedded.datatypes.buffer_data.BufferData"><code class="xref py py-class docutils literal notranslate"><span class="pre">BufferData</span></code></a>) – The input data type of this step.</p></li>
+<li><p><strong>output_constraint</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference internal" href="talamo.pipeline.embedded.DataConstraint.html#talamo.pipeline.embedded.DataConstraint" title="talamo.pipeline.embedded.data_constraint.data_constraint.DataConstraint"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataConstraint</span></code></a>]) – Optional output data constraint.</p></li>
+<li><p><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference internal" href="talamo.pipeline.elements.PipelineStep.html#talamo.pipeline.elements.PipelineStep" title="talamo.pipeline.elements.steps.pipeline_step.PipelineStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">PipelineStep</span></code></a>]) – The step to get the output of. If no step is specified, the output type of the last step is returned.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference internal" href="talamo.pipeline.embedded.BufferData.html#talamo.pipeline.embedded.BufferData" title="talamo.pipeline.embedded.datatypes.buffer_data.BufferData"><code class="xref py py-class docutils literal notranslate"><span class="pre">BufferData</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The output data type.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.get_step_name">
+<span class="sig-name descname"><span class="pre">get_step_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.get_step_name" title="Permalink to this definition"></a></dt>
+<dd><p>Gets the name of this step.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The name of this step.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.get_verbosity">
+<span class="sig-name descname"><span class="pre">get_verbosity</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.get_verbosity" title="Permalink to this definition"></a></dt>
+<dd><p>Get the verbosity level of the inference.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.is_quantized">
+<span class="sig-name descname"><span class="pre">is_quantized</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trainable_params</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.is_quantized" title="Permalink to this definition"></a></dt>
+<dd><p>Check if the CNN model is quantized.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>trainable_params</strong> (<a class="reference internal" href="talamo.utils.TrainableParamDict.html#talamo.utils.TrainableParamDict" title="talamo.utils.trainable_param_dict.TrainableParamDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">TrainableParamDict</span></code></a>) – The trained CNN parameters.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the CNN model is quantized, False otherwise.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)">bool</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.load_params">
+<span class="sig-name descname"><span class="pre">load_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trainable_params</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.load_params" title="Permalink to this definition"></a></dt>
+<dd><p>Loads the pre-trained parameters. Can be used to continue training from a checkpoint.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>trainable_params</strong> (<a class="reference internal" href="talamo.utils.TrainableParamDict.html#talamo.utils.TrainableParamDict" title="talamo.utils.trainable_param_dict.TrainableParamDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">TrainableParamDict</span></code></a>) – the parameter dictionary to load the parameter values from.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.model">
+<span class="sig-name descname"><span class="pre">model</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.model" title="Permalink to this definition"></a></dt>
+<dd><p>Retrieves the trainable Pytorch module or group of modules.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The Pytorch module.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.quantize">
+<span class="sig-name descname"><span class="pre">quantize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantization_dataset</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.quantize" title="Permalink to this definition"></a></dt>
+<dd><p>Quantize CNN model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>quantization_dataset</strong> (<a class="reference internal" href="talamo.utils.data.DenseDataset.html#talamo.utils.data.DenseDataset" title="talamo.utils.data.dense_dataset.DenseDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">DenseDataset</span></code></a>) – The dataset needed for quantization.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Use a representative dataset for quantization. During evaluation of the quantized model,
+the input data is clamped to the range defined by the quantization dataset.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.query_torch_params">
+<span class="sig-name descname"><span class="pre">query_torch_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ParameterType.BUFFER</span> <span class="pre">|</span> <span class="pre">ParameterType.PARAMETER</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.query_torch_params" title="Permalink to this definition"></a></dt>
+<dd><p>Query a Pytorch parameters or buffer from this ANN based on the given query string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>query</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – The parameter name to find. This string may contain a ‘*’ as wildcard, or any other pattern supported
+by fnmatch (see <a class="reference external" href="https://docs.python.org/3/library/fnmatch.html">https://docs.python.org/3/library/fnmatch.html</a>).</p></li>
+<li><p><strong>param_type</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterType</span></code>) – The type of parameter to query.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="talamo.utils.ParameterReference.html#talamo.utils.ParameterReference" title="talamo.utils.misc.parameter_reference.ParameterReference"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterReference</span></code></a>]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A list of parameters that match the given query.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.save_params">
+<span class="sig-name descname"><span class="pre">save_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trainable_params</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.save_params" title="Permalink to this definition"></a></dt>
+<dd><p>Saves the trained parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>trainable_params</strong> (<a class="reference internal" href="talamo.utils.TrainableParamDict.html#talamo.utils.TrainableParamDict" title="talamo.utils.trainable_param_dict.TrainableParamDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">TrainableParamDict</span></code></a>) – the parameter dictionary to save the parameter values to.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.set_evaluation_batch_size">
+<span class="sig-name descname"><span class="pre">set_evaluation_batch_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eval_batch_size</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.set_evaluation_batch_size" title="Permalink to this definition"></a></dt>
+<dd><p>Set batch size of dataloader during evaluation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>eval_batch_size</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – batch size.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.supports_execution_on">
+<span class="sig-name descname"><span class="pre">supports_execution_on</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.supports_execution_on" title="Permalink to this definition"></a></dt>
+<dd><p>Checks whether this step support executing on the given device.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>device</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensor_attributes.html#torch.device" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">device</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">InnateraChip</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ArchSimulator</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseSoc</span></code>]) – The device to execute on.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether execution on the given device is supported.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.pipeline.elements.Cnn.to">
+<span class="sig-name descname"><span class="pre">to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.pipeline.elements.Cnn.to" title="Permalink to this definition"></a></dt>
+<dd><p>Configures the device that should be used to execute this step.</p>
+<p>When configuring a step with an unsupported device (example: selecting hardware for a step that only has a
+software implementation), the step will default to being executed on software (torch.device(“cpu”)).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>device</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensor_attributes.html#torch.device" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">device</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">InnateraChip</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ArchSimulator</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseSoc</span></code>]) – The device to execute the step on. Only software (torch CPU / GPU) or the simulator can be used for
+training. By default, torch.device(“cpu”) will be used.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#talamo.pipeline.elements.Cnn" title="talamo.pipeline.elements.cnn.Cnn"><code class="xref py py-class docutils literal notranslate"><span class="pre">Cnn</span></code></a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>self.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="talamo.pipeline.elements.PassThrough.html" class="btn btn-neutral float-left" title="PassThrough" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="talamo.pipeline.elements.MFCC.html" class="btn btn-neutral float-right" title="MFCC" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

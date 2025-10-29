@@ -1,0 +1,8 @@
+﻿Constant
+============================
+
+.. currentmodule:: talamo.initializers
+
+.. autoclass:: Constant
+    :show-inheritance:
+    :members:

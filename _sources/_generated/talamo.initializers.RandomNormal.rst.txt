@@ -1,0 +1,8 @@
+﻿RandomNormal
+================================
+
+.. currentmodule:: talamo.initializers
+
+.. autoclass:: RandomNormal
+    :show-inheritance:
+    :members:

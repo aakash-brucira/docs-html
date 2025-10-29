@@ -1,0 +1,8 @@
+﻿AnalogSynapse
+================================
+
+.. currentmodule:: talamo.snn.synapse
+
+.. autoclass:: AnalogSynapse
+    :show-inheritance:
+    :members:

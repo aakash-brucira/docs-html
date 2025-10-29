@@ -1,0 +1,8 @@
+﻿MFCC
+=============================
+
+.. currentmodule:: talamo.pipeline.elements
+
+.. autoclass:: MFCC
+    :show-inheritance:
+    :members:

@@ -1,0 +1,15 @@
+.. _synapse_c1:
+
+talamo.snn.synapse.c1
+===========================
+
+.. automodule:: talamo.snn.synapse.c1
+
+Methods
+-------
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    analog_synapse
+    digital_synapse

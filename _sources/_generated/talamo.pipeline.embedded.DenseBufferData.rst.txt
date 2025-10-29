@@ -1,0 +1,8 @@
+﻿DenseBufferData
+========================================
+
+.. currentmodule:: talamo.pipeline.embedded
+
+.. autoclass:: DenseBufferData
+    :show-inheritance:
+    :members:

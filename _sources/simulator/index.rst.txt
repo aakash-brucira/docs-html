@@ -1,0 +1,15 @@
+.. _SoCSimulator:
+
+=============
+SoC Simulator
+=============
+
+.. toctree::
+    :maxdepth: 3
+    :titlesonly:
+    :glob:
+
+    overview/index
+    manual/index
+    debugging/index
+    limitations/index

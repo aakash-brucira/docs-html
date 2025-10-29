@@ -1,0 +1,17 @@
+.. _talamo_training:
+
+==================
+talamo.training
+==================
+
+.. automodule:: talamo.training
+
+The training module contains utilities for training a pipeline.
+
+Classes
+-------
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    PipelineTrainer

@@ -1,0 +1,26 @@
+
+SoC Simulator Overview
+======================
+
+High Level
+----------
+
+In talamo SDK we provide two simulators:
+
+- NMA simulator: This is the simulator of our neuromorphic array(NMA), which is the accelerator for spiking neural networks(SNNs). This simulator
+  is mainly used to perform quantization for SNNs with analog devices. For more details, please refer to this :ref:`tutorial <Hardware-aware Quantization>`.
+- SoC simulator: This is the simulator of the whole chip, which includes the CPU, the memory, the neuromorphic array and other devices.
+  The NMA simulator is used as a sub-module in the SoC simulator.
+
+In this section we will focus on the SoC simulator. Our C1 chip is a complete SoC which makes it a robust and self-contained design,
+that allows our customers to use it out-of-the-box without extensive integration work. The chip includes a RISC-V CPU and multiple accelerators,
+allowing user to build and run an end-to-end application pipeline comprising multiple processing stages, with SNN being one of them.
+
+This SoC simulator models the complete chip. It uses a transaction-level model to maintain an optimal balance between simulation speed and accuracy. It is able to run
+the same program as the actual hardware, enabling fast application development and robust debugging.
+We simulate the hardware sub-devices that are needed for running a complete application on our chip, for example: CPU, interrupts, Memory, CNN accelerator,
+digital NMA, analog NMA, spike encoders and decoders. The SoC Simulator also incorporates detailed tracing and logging capabilities.
+These features enable user to monitor system behavior and performance in real-time, facilitating fine-tuning of hardware-software
+interactions.
+
+There are some limitations of the implementation that are described in the :ref:`SoCSimulatorLimitations` section.

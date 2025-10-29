@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpikeDataset &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+        <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="SpikeRasterDataset" href="talamo.utils.data.SpikeRasterDataset.html" />
+    <link rel="prev" title="MultiDataset" href="talamo.utils.data.MultiDataset.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api/index.html">Modules</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../api/pytorch_ext/index.html">talamo.snn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/callbacks/index.html">talamo.callbacks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/encoders/index.html">talamo.encoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/decoders/index.html">talamo.decoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/device/index.html">talamo.device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/initializers/index.html">talamo.initializers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/quantization/index.html">talamo.quantization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/pipeline/index.html">talamo.pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/mapper/index.html">talamo.mapper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hardware/index.html">talamo.hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/training/index.html">talamo.training</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../api/utils/index.html">talamo.utils</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../api/utils/data.html">talamo.utils.data</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="talamo.utils.data.Dataset.html">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.utils.data.DenseDataset.html">DenseDataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.utils.data.SparseDataset.html">SparseDataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.utils.data.MultiDataset.html">MultiDataset</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">SpikeDataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.utils.data.SpikeRasterDataset.html">SpikeRasterDataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.utils.data.SpikeEventDataset.html">SpikeEventDataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.utils.data.SpikeDataLoader.html">SpikeDataLoader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.utils.data.MultiDataset.html">MultiDataset</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../api/utils/recording.html">talamo.utils.recording</a></li>
+<li class="toctree-l3"><a class="reference internal" href="talamo.utils.TrainableParamDict.html">TrainableParamDict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="talamo.utils.ParameterReference.html">ParameterReference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="talamo.utils.save_checkpoint.html">save_checkpoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="talamo.utils.load_checkpoint.html">load_checkpoint</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/topologyzoo/index.html">talamo.topologyzoo</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api/index.html">Modules</a></li>
+          <li class="breadcrumb-item"><a href="../api/utils/index.html">talamo.utils</a></li>
+          <li class="breadcrumb-item"><a href="../api/utils/data.html">talamo.utils.data</a></li>
+      <li class="breadcrumb-item active">SpikeDataset</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/_generated/talamo.utils.data.SpikeDataset.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<section id="spikedataset">
+<h1>SpikeDataset<a class="headerlink" href="#spikedataset" title="Permalink to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="talamo.utils.data.SpikeDataset">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">talamo.utils.data.</span></span><span class="sig-name descname"><span class="pre">SpikeDataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ids</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.data.SpikeDataset" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.pytorch.org/docs/stable/data.html#torch.utils.data.Dataset" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a></p>
+<p>A dataset that contains spikes.</p>
+<p>Initialize self.  See help(type(self)) for accurate signature.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>labels</strong> (<a class="reference external" href="https://docs.python.org/3/library/types.html#types.UnionType" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnionType</span></code></a>[<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]) – The description is missing.</p></li>
+<li><p><strong>ids</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>) – The description is missing.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.data.SpikeDataset.ids">
+<span class="sig-name descname"><span class="pre">ids</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.data.SpikeDataset.ids" title="Permalink to this definition"></a></dt>
+<dd><p>Retrieves the ID of each sample.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>An array with the ID of each sample, or <cite>None</cite> if no IDs were specified.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.data.SpikeDataset.labels">
+<span class="sig-name descname"><span class="pre">labels</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.data.SpikeDataset.labels" title="Permalink to this definition"></a></dt>
+<dd><p>Retrieves the label of each sample.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The labels, or None if the dataset is unlabeled.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.data.SpikeDataset.load_from_file">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">load_from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.data.SpikeDataset.load_from_file" title="Permalink to this definition"></a></dt>
+<dd><p>Loads a spike dataset from disk.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>file_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <code class="xref py py-class docutils literal notranslate"><span class="pre">File</span></code>) – The path to the spike dataset.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#talamo.utils.data.SpikeDataset" title="talamo.utils.data.spike_dataset.SpikeDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpikeDataset</span></code></a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The spike dataset.</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">talamo</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">talamo.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpikeDataset</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">encoder</span> <span class="o">=</span> <span class="n">talamo</span><span class="o">.</span><span class="n">encoders</span><span class="o">.</span><span class="n">HomogeneousPoissonRateEncoder</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1800</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">1e-3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spike_dataset</span> <span class="o">=</span> <span class="n">encoder</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spike_dataset</span><span class="o">.</span><span class="n">save_to_file</span><span class="p">(</span><span class="s2">&quot;encoded_spikes.h5&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">loaded_spike_dataset</span> <span class="o">=</span> <span class="n">SpikeDataset</span><span class="o">.</span><span class="n">load_from_file</span><span class="p">(</span><span class="s2">&quot;encoded_spikes.h5&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.data.SpikeDataset.save_to_file">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">save_to_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.data.SpikeDataset.save_to_file" title="Permalink to this definition"></a></dt>
+<dd><p>Saves a spike dataset to disk.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>file_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <code class="xref py py-class docutils literal notranslate"><span class="pre">File</span></code>) – The path where to store the spike dataset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.data.SpikeDataset.set_ids">
+<span class="sig-name descname"><span class="pre">set_ids</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ids</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.data.SpikeDataset.set_ids" title="Permalink to this definition"></a></dt>
+<dd><p>Optionally, it’s possible to store an ID for each sample in this dataset.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ids</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>) – The IDs of the samples in the dataset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.data.SpikeDataset.subset">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">subset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indices</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.data.SpikeDataset.subset" title="Permalink to this definition"></a></dt>
+<dd><p>Gets a subset of this dataset based on a slice, or the number of elements.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#slice" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">slice</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]) – The slice, or number of elements to retrieve.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#talamo.utils.data.SpikeDataset" title="talamo.utils.data.spike_dataset.SpikeDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpikeDataset</span></code></a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The resulting subset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.data.SpikeDataset.to_spike_event_dataset">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">to_spike_event_dataset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.data.SpikeDataset.to_spike_event_dataset" title="Permalink to this definition"></a></dt>
+<dd><p>Convert this dataset to a <a class="reference internal" href="talamo.utils.data.SpikeEventDataset.html#talamo.utils.data.SpikeEventDataset" title="talamo.utils.data.SpikeEventDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpikeEventDataset</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="talamo.utils.data.SpikeEventDataset.html#talamo.utils.data.SpikeEventDataset" title="talamo.utils.data.spike_dataset.SpikeEventDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpikeEventDataset</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The spike event dataset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.data.SpikeDataset.to_spike_raster_dataset">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">to_spike_raster_dataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raster_timestep</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.data.SpikeDataset.to_spike_raster_dataset" title="Permalink to this definition"></a></dt>
+<dd><p>Convert this dataset to a <a class="reference internal" href="talamo.utils.data.SpikeRasterDataset.html#talamo.utils.data.SpikeRasterDataset" title="talamo.utils.data.SpikeRasterDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpikeRasterDataset</span></code></a>.
+For every neuron, a list of bins is created. Each bin represents a short time window. The duration of each bin
+is equal to the <span class="math notranslate nohighlight">\(raster_timestep\)</span>. If a spike occurs in a bin, then the value of that bin is set to 1. If
+there is no spike, the bin will contain a value of 0. If multiple spikes occur in the same bin, then the value
+that is assigned to that bin depends on the selected conversion method. See methods <a class="reference internal" href="#talamo.utils.data.SpikeDataset.use_binning" title="talamo.utils.data.SpikeDataset.use_binning"><code class="xref py py-meth docutils literal notranslate"><span class="pre">use_binning()</span></code></a>,
+<a class="reference internal" href="#talamo.utils.data.SpikeDataset.use_stacking" title="talamo.utils.data.SpikeDataset.use_stacking"><code class="xref py py-meth docutils literal notranslate"><span class="pre">use_stacking()</span></code></a>, and <a class="reference internal" href="#talamo.utils.data.SpikeDataset.use_stacking_with_current_correction" title="talamo.utils.data.SpikeDataset.use_stacking_with_current_correction"><code class="xref py py-meth docutils literal notranslate"><span class="pre">use_stacking_with_current_correction()</span></code></a> for more information.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>raster_timestep</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The desired raster timestep.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="talamo.utils.data.SpikeRasterDataset.html#talamo.utils.data.SpikeRasterDataset" title="talamo.utils.data.spike_dataset.SpikeRasterDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpikeRasterDataset</span></code></a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The raster dataset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.data.SpikeDataset.use_binning">
+<span class="sig-name descname"><span class="pre">use_binning</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.data.SpikeDataset.use_binning" title="Permalink to this definition"></a></dt>
+<dd><p>Use binning when digitizing the spike trains. If one or more spikes occur in the same time step, after binning
+the time step will contain 1 spike.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.data.SpikeDataset.use_stacking">
+<span class="sig-name descname"><span class="pre">use_stacking</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.data.SpikeDataset.use_stacking" title="Permalink to this definition"></a></dt>
+<dd><p>Use stacking when digitizing the spike trains. If <cite>n</cite> spikes occur in the same time step, after stacking the
+time step will contain a spike that is scaled to <cite>n</cite> times the size of a regular spike.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.utils.data.SpikeDataset.use_stacking_with_current_correction">
+<span class="sig-name descname"><span class="pre">use_stacking_with_current_correction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">synapse_time_constant</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.utils.data.SpikeDataset.use_stacking_with_current_correction" title="Permalink to this definition"></a></dt>
+<dd><p>Use <cite>current corrected stacking</cite> when sampling the spike trains. On HW, the maximum current of a synapse is
+limited. When spikes occur frequently after each other, each spike will cause the current to spike to the
+threshold. Since the threshold cannot be exceeded, less total current is produced than when the spikes would be
+stacked. The <cite>current correction</cite> method scales the spikes according to how much current they would actually
+contribute on HW. Thus, a spike that occurs soon after another spike will be scaled to contribute less than a
+full spike. After this initial scaling, the scaled spikes that occur within the same time step are stacked.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>synapse_time_constant</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – </p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="talamo.utils.data.MultiDataset.html" class="btn btn-neutral float-left" title="MultiDataset" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="talamo.utils.data.SpikeRasterDataset.html" class="btn btn-neutral float-right" title="SpikeRasterDataset" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+﻿C1Hardware
+==========================
+
+.. currentmodule:: talamo.hardware
+
+.. autoclass:: C1Hardware
+    :show-inheritance:
+    :members:

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IFEncoder &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PeriodicRateEncoder" href="talamo.encoders.c1.PeriodicRateEncoder.html" />
+    <link rel="prev" title="talamo.encoders.c1" href="../api/encoders/c1.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api/index.html">Modules</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../api/pytorch_ext/index.html">talamo.snn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/callbacks/index.html">talamo.callbacks</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../api/encoders/index.html">talamo.encoders</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../api/encoders/t1.html">talamo.encoders.t1</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../api/encoders/c1.html">talamo.encoders.c1</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">IFEncoder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.encoders.c1.PeriodicRateEncoder.html">PeriodicRateEncoder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="talamo.encoders.c1.TemporalContrastEncoder.html">TemporalContrastEncoder</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="talamo.encoders.ISIMode.html">ISIMode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="talamo.encoders.InputSpikeConstraints.html">InputSpikeConstraints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="talamo.encoders.BaseIFEncoder.html">BaseIFEncoder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="talamo.encoders.BasePeriodicRateEncoder.html">BasePeriodicRateEncoder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="talamo.encoders.BaseRateEncoder.html">BaseRateEncoder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="talamo.encoders.BaseTemporalEncoder.html">BaseTemporalEncoder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="talamo.encoders.HomogeneousPoissonRateEncoder.html">HomogeneousPoissonRateEncoder</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/decoders/index.html">talamo.decoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/device/index.html">talamo.device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/initializers/index.html">talamo.initializers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/quantization/index.html">talamo.quantization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/pipeline/index.html">talamo.pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/mapper/index.html">talamo.mapper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hardware/index.html">talamo.hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/training/index.html">talamo.training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utils/index.html">talamo.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/topologyzoo/index.html">talamo.topologyzoo</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api/index.html">Modules</a></li>
+          <li class="breadcrumb-item"><a href="../api/encoders/index.html">talamo.encoders</a></li>
+          <li class="breadcrumb-item"><a href="../api/encoders/c1.html">talamo.encoders.c1</a></li>
+      <li class="breadcrumb-item active">IFEncoder</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/_generated/talamo.encoders.c1.IFEncoder.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<section id="ifencoder">
+<h1>IFEncoder<a class="headerlink" href="#ifencoder" title="Permalink to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="talamo.encoders.c1.IFEncoder">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">talamo.encoders.c1.</span></span><span class="sig-name descname"><span class="pre">IFEncoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_encoder_channels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold_initializer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Ones()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spike_gradient</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">fast_sigmoid_surrogate_gradient_descent(100)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'c1_if_encoder_step'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoder_timestep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_sign</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bias</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rectifier_on</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bitwidths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.encoders.c1.IFEncoder" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="talamo.encoders.BaseIFEncoder.html#talamo.encoders.BaseIFEncoder" title="talamo.encoders.base_if_encoder.BaseIFEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseIFEncoder</span></code></a></p>
+<p>The C1 version of the Integrate and Fire (I&amp;F) encoder. It has a few additional features:</p>
+<blockquote>
+<div><ul class="simple">
+<li><dl class="simple">
+<dt>A half-wave rectifier that can be turned on or off for each encoder, and it is applied to the input after</dt><dd><p>it is multiplied by the weight. Essentially, the rectifier will only allow positive values to pass through.</p>
+</dd>
+</dl>
+</li>
+<li><p>A bias that can be added to the input after it is multiplied by the weight and passed through the rectifier.</p></li>
+<li><p>A sign for the weight that can be -1 or 1.</p></li>
+<li><dl class="simple">
+<dt>Bitwidths for the accumulator, threshold, bias and input, and the scaler, which represents the number of bits</dt><dd><p>used to represent the values for these parameters.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</div></blockquote>
+<p>It also has a few differences in the accumulator logic:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The accumulator is reset to 0 if the accumulator value is greater than the threshold.</p></li>
+</ul>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>All int values from range [-8, 7] are allowed for the weight.</p></li>
+</ul>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_encoder_channels</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – <p>Number of IF encoder channels.
+weight: 1D tensor of integers between [-8, 7] inclusive. Size of the weight tensor denotes the</p>
+<blockquote>
+<div><p>number of IF encoders required to encode the data. Default: <code class="docutils literal notranslate"><span class="pre">Tensor</span> <span class="pre">of</span> <span class="pre">all</span> <span class="pre">zeros</span></code></p>
+</div></blockquote>
+<p>threshold_initializer: Initializer for the encoder thresholds.
+spike_gradient: Surrogate gradient of the spike used during the backward pass.
+unique_name: An unique name of the encoder that will be used by the Pipeline.
+encoder_timestep: The timestep that is used to encode the data. This is the time duration of each</p>
+<blockquote>
+<div><p>bin in the time series data.</p>
+</div></blockquote>
+<p>weight_sign: 1D tensor of integers -1 or 1. Default: <code class="docutils literal notranslate"><span class="pre">Tensor</span> <span class="pre">of</span> <span class="pre">all</span> <span class="pre">ones</span></code>.
+bias: 1D tensor of integers. Default: <code class="docutils literal notranslate"><span class="pre">Tensor</span> <span class="pre">of</span> <span class="pre">all</span> <span class="pre">zeros</span></code>.
+rectifier_on: 1D tensor of booleans. Default: <code class="docutils literal notranslate"><span class="pre">Tensor</span> <span class="pre">of</span> <span class="pre">all</span> <span class="pre">zeros</span></code>.
+bitwidths: Dictionary of bitwidths for the accumulator, threshold, bias and input, and the scaler.</p>
+</p></li>
+<li><p><strong>weight</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a>]) – 1D tensor of integers. Only the values -8, -4, 0 and 4 are supported. The weight will be set to
+<code class="docutils literal notranslate"><span class="pre">2**weight</span></code>. Size of the weight tensor denotes the number of IF encoders required to encode the data.
+Default: <code class="docutils literal notranslate"><span class="pre">Tensor</span> <span class="pre">of</span> <span class="pre">all</span> <span class="pre">zeros</span></code></p></li>
+<li><p><strong>threshold_initializer</strong> (<a class="reference internal" href="talamo.initializers.Initializer.html#talamo.initializers.Initializer" title="talamo.initializers.initializers.Initializer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Initializer</span></code></a>) – Initializer for the encoder thresholds.</p></li>
+<li><p><strong>spike_gradient</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a>]], <a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a>]) – Surrogate gradient of the spike used during the backward pass.</p></li>
+<li><p><strong>unique_name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – An unique name of the encoder that will be used by the Pipeline.</p></li>
+<li><p><strong>encoder_timestep</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The timestep that is used to encode the data. This is the time duration of each
+bin in the time series data.</p></li>
+<li><p><strong>weight_sign</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a>]) – The description is missing.</p></li>
+<li><p><strong>bias</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a>]) – The description is missing.</p></li>
+<li><p><strong>rectifier_on</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a>]) – The description is missing.</p></li>
+<li><p><strong>bitwidths</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]]) – The description is missing.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.encoders.c1.IFEncoder.embedded_input_data_constraint">
+<span class="sig-name descname"><span class="pre">embedded_input_data_constraint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#talamo.encoders.c1.IFEncoder.embedded_input_data_constraint" title="Permalink to this definition"></a></dt>
+<dd><p>Retrieves the input data constraint for the embedded kernel.</p>
+<p>This should be overridden such that data types and shapes are verified, before the embedded application is
+compiled. This will provide easier to understand error messages than compiler errors.</p>
+<p>In addition to checking for errors, the input data constraint is also used to automatically insert numeric type
+conversions in an embedded pipeline, in case the numeric output type and input type of two consecutive steps
+mismatches. For example, if one step produced <cite>int32_t</cite> data and the next step expects <cite>uint16_t</cite> data, the data
+will be converted appropriately between the two kernels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="talamo.pipeline.embedded.DenseDataConstraint.html#talamo.pipeline.embedded.DenseDataConstraint" title="talamo.pipeline.embedded.data_constraint.dense_data_constraint.DenseDataConstraint"><code class="xref py py-class docutils literal notranslate"><span class="pre">DenseDataConstraint</span></code></a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The input data constraint of this step when it’s used as part of an embedded application.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.encoders.c1.IFEncoder.encode">
+<span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logging_context</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.encoders.c1.IFEncoder.encode" title="Permalink to this definition"></a></dt>
+<dd><p>Encodes data to create spikes based on the spike firing logic of I&amp;F encoder.</p>
+<dl>
+<dt>Args: data: 3-dimensional time series tensor of shape</dt><dd><blockquote>
+<div><p><cite>(number_of_samples, time_steps, num_encoder_channels)</cite></p>
+</div></blockquote>
+<p>logging_context: For logging data during execution.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)"><em>torch.Tensor</em></a>) – Data to be encoded, needs to be a 3D tensor.</p></li>
+<li><p><strong>logging_context</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference internal" href="talamo.utils.recording.LoggingContext.html#talamo.utils.recording.LoggingContext" title="talamo.utils.recording.logging_context.LoggingContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">LoggingContext</span></code></a>]) – For logging data during execution.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A 3-dimensional tensor of spikes of the same shape as input tensor</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.encoders.c1.IFEncoder.generate_embedded_info">
+<span class="sig-name descname"><span class="pre">generate_embedded_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trainable_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_constraint</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.encoders.c1.IFEncoder.generate_embedded_info" title="Permalink to this definition"></a></dt>
+<dd><p>Generates the embedded kernel info for this pipeline step.</p>
+<blockquote>
+<div><p>In case this step does not support execution on chip., calling this method will raise a RuntimeError.</p>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>trainable_params</strong> (<a class="reference internal" href="talamo.utils.TrainableParamDict.html#talamo.utils.TrainableParamDict" title="talamo.utils.TrainableParamDict"><em>TrainableParamDict</em></a>) – The trained parameters.</p></li>
+<li><p><strong>input_type</strong> (<a class="reference internal" href="talamo.pipeline.embedded.BufferData.html#talamo.pipeline.embedded.BufferData" title="talamo.pipeline.embedded.BufferData"><em>BufferData</em></a>) – The input data type of this step.</p></li>
+<li><p><strong>output_constraint</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="talamo.pipeline.embedded.DataConstraint.html#talamo.pipeline.embedded.DataConstraint" title="talamo.pipeline.embedded.DataConstraint"><em>DataConstraint</em></a><em>]</em>) – Optional output data constraint.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>EMBEDDED_KERNEL_DESCRIPTOR_TYPE</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The embedded kernel info.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.encoders.c1.IFEncoder.register_to_hw">
+<span class="sig-name descname"><span class="pre">register_to_hw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hardware</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.encoders.c1.IFEncoder.register_to_hw" title="Permalink to this definition"></a></dt>
+<dd><p>Registers this component for execution on hardware.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>hardware</strong> (<em>InnateraChip</em>) – the target hardware device to run the component.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="talamo.encoders.c1.IFEncoder.supports_execution_on">
+<span class="sig-name descname"><span class="pre">supports_execution_on</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#talamo.encoders.c1.IFEncoder.supports_execution_on" title="Permalink to this definition"></a></dt>
+<dd><p>Checks whether this step support executing on the given device.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>device</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.13)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensor_attributes.html#torch.device" title="(in PyTorch v2.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">device</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">InnateraChip</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ArchSimulator</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseSoc</span></code>]) – The device to execute on.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether execution on the given device is supported.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../api/encoders/c1.html" class="btn btn-neutral float-left" title="talamo.encoders.c1" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="talamo.encoders.c1.PeriodicRateEncoder.html" class="btn btn-neutral float-right" title="PeriodicRateEncoder" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

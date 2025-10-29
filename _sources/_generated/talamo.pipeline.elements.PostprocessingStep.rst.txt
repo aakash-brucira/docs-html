@@ -1,0 +1,8 @@
+﻿PostprocessingStep
+===========================================
+
+.. currentmodule:: talamo.pipeline.elements
+
+.. autoclass:: PostprocessingStep
+    :show-inheritance:
+    :members:

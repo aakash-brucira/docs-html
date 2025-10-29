@@ -1,0 +1,20 @@
+.. _api_callbacks:
+
+talamo.callbacks
+====================
+
+.. automodule:: talamo.callbacks
+
+Callback functions can be passed to network training or evaluation function, and are called at various stages of these functions.
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    Tensorboard
+    ModelCheckpoint
+    PipelineTrainableParamsCheckpoint
+

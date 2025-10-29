@@ -1,0 +1,30 @@
+.. _api_synapse:
+
+talamo.snn.synapse
+==================
+.. automodule:: talamo.snn.synapse
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+
+   t1
+   c1
+
+===========================  =============================
+Module name                  Description
+===========================  =============================
+:ref:`synapse_t1`            Defines synapses for the T1 chip.
+:ref:`synapse_c1`            Defines synapses for the C1 chip.
+===========================  =============================
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    Synapse
+    AnalogSynapse
+    DigitalSynapse

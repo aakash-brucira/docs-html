@@ -1,0 +1,8 @@
+﻿Branch
+===============================
+
+.. currentmodule:: talamo.pipeline.elements
+
+.. autoclass:: Branch
+    :show-inheritance:
+    :members:

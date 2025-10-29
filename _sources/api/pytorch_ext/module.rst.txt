@@ -1,0 +1,16 @@
+.. _api_module:
+
+talamo.snn.module
+====================
+
+.. automodule:: talamo.snn.module
+
+
+Classes
+-------
+
+.. autosummary::
+    :toctree: ../../_generated
+    :nosignatures:
+
+    TimeModule

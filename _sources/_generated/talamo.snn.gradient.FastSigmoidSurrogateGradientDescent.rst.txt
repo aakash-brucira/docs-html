@@ -1,0 +1,8 @@
+﻿FastSigmoidSurrogateGradientDescent
+=======================================================
+
+.. currentmodule:: talamo.snn.gradient
+
+.. autoclass:: FastSigmoidSurrogateGradientDescent
+    :show-inheritance:
+    :members:

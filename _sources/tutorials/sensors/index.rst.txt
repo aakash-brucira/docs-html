@@ -1,0 +1,14 @@
+.. include:: sensors.rst
+
+Sensors tutorials
+----------------------
+
+.. toctree::
+    :maxdepth: 3
+    :titlesonly:
+    :glob:
+
+    imu/imu
+    microphone/microphone
+    ir/ir
+    temperature/temperature

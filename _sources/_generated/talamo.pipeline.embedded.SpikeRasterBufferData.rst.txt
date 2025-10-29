@@ -1,0 +1,8 @@
+﻿SpikeRasterBufferData
+==============================================
+
+.. currentmodule:: talamo.pipeline.embedded
+
+.. autoclass:: SpikeRasterBufferData
+    :show-inheritance:
+    :members:

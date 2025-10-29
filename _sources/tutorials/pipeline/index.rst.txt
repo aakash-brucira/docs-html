@@ -1,0 +1,23 @@
+.. _pipeline_api:
+
+Pipeline API
+=============
+
+.. toctree::
+    :maxdepth: 3
+    :titlesonly:
+    :glob:
+
+    concepts
+    training_pipeline
+    data_types_and_storage
+    data_flow_and_config
+    parameters
+    partial_pipelines
+    application_example
+    cnn_example
+    parallel_branches_example
+    embedded_pipeline_example
+    live_data_from_sensors
+    compare_embedded_pipeline
+    ann_to_snn

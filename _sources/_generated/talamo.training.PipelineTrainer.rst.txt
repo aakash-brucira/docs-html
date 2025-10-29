@@ -1,0 +1,8 @@
+﻿PipelineTrainer
+===============================
+
+.. currentmodule:: talamo.training
+
+.. autoclass:: PipelineTrainer
+    :show-inheritance:
+    :members:

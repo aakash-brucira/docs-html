@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convolutional neural network (CNN) application example &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+        <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Pipeline with parallel branches" href="parallel_branches_example.html" />
+    <link rel="prev" title="Spiking neural network (SNN) application example" href="application_example.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../overview/spiking_neural_networks.html">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../basics/snn_model.html">Build a Spiking Neural Network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../encoding/encoder.html">Spike Encoding and Decoding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataset/spike_dataset.html">Spike Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/training.html">Training Spiking Neural Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quantization/index.html">Quantization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visualization/index.html">Visualization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Pipeline API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="concepts.html">Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="training_pipeline.html">Training a pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="data_types_and_storage.html">Pipeline data type and storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="data_flow_and_config.html">Data flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partial_pipelines.html">Partial pipeline execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="application_example.html">Spiking neural network (SNN) application example</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Convolutional neural network (CNN) application example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parallel_branches_example.html">Pipeline with parallel branches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="embedded_pipeline_example.html">Embedded application example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="live_data_from_sensors.html">Using live data from sensors in an embedded application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compare_embedded_pipeline.html">Compare python pipelines with embedded applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ann_to_snn.html">ANN to SNN conversion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sensors/index.html">Sensor Data Recording</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">Modules</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Pipeline API</a></li>
+      <li class="breadcrumb-item active">Convolutional neural network (CNN) application example</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/tutorials/pipeline/cnn_example.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS for nbsphinx extension */
+
+/* remove conflicting styling from Sphinx themes */
+div.nbinput.container div.prompt *,
+div.nboutput.container div.prompt *,
+div.nbinput.container div.input_area pre,
+div.nboutput.container div.output_area pre,
+div.nbinput.container div.input_area .highlight,
+div.nboutput.container div.output_area .highlight {
+    border: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+}
+
+div.nbinput.container > div[class*=highlight],
+div.nboutput.container > div[class*=highlight] {
+    margin: 0;
+}
+
+div.nbinput.container div.prompt *,
+div.nboutput.container div.prompt * {
+    background: none;
+}
+
+div.nboutput.container div.output_area .highlight,
+div.nboutput.container div.output_area pre {
+    background: unset;
+}
+
+div.nboutput.container div.output_area div.highlight {
+    color: unset;  /* override Pygments text color */
+}
+
+/* avoid gaps between output lines */
+div.nboutput.container div[class*=highlight] pre {
+    line-height: normal;
+}
+
+/* input/output containers */
+div.nbinput.container,
+div.nboutput.container {
+    display: -webkit-flex;
+    display: flex;
+    align-items: flex-start;
+    margin: 0;
+    width: 100%;
+}
+@media (max-width: 540px) {
+    div.nbinput.container,
+    div.nboutput.container {
+        flex-direction: column;
+    }
+}
+
+/* input container */
+div.nbinput.container {
+    padding-top: 5px;
+}
+
+/* last container */
+div.nblast.container {
+    padding-bottom: 5px;
+}
+
+/* input prompt */
+div.nbinput.container div.prompt pre {
+    color: #307FC1;
+}
+
+/* output prompt */
+div.nboutput.container div.prompt pre {
+    color: #BF5B3D;
+}
+
+/* all prompts */
+div.nbinput.container div.prompt,
+div.nboutput.container div.prompt {
+    width: 4.5ex;
+    padding-top: 5px;
+    position: relative;
+    user-select: none;
+}
+
+div.nbinput.container div.prompt > div,
+div.nboutput.container div.prompt > div {
+    position: absolute;
+    right: 0;
+    margin-right: 0.3ex;
+}
+
+@media (max-width: 540px) {
+    div.nbinput.container div.prompt,
+    div.nboutput.container div.prompt {
+        width: unset;
+        text-align: left;
+        padding: 0.4em;
+    }
+    div.nboutput.container div.prompt.empty {
+        padding: 0;
+    }
+
+    div.nbinput.container div.prompt > div,
+    div.nboutput.container div.prompt > div {
+        position: unset;
+    }
+}
+
+/* disable scrollbars and line breaks on prompts */
+div.nbinput.container div.prompt pre,
+div.nboutput.container div.prompt pre {
+    overflow: hidden;
+    white-space: pre;
+}
+
+/* input/output area */
+div.nbinput.container div.input_area,
+div.nboutput.container div.output_area {
+    -webkit-flex: 1;
+    flex: 1;
+    overflow: auto;
+}
+@media (max-width: 540px) {
+    div.nbinput.container div.input_area,
+    div.nboutput.container div.output_area {
+        width: 100%;
+    }
+}
+
+/* input area */
+div.nbinput.container div.input_area {
+    border: 1px solid #e0e0e0;
+    border-radius: 2px;
+    /*background: #f5f5f5;*/
+}
+
+/* override MathJax center alignment in output cells */
+div.nboutput.container div[class*=MathJax] {
+    text-align: left !important;
+}
+
+/* override sphinx.ext.imgmath center alignment in output cells */
+div.nboutput.container div.math p {
+    text-align: left;
+}
+
+/* standard error */
+div.nboutput.container div.output_area.stderr {
+    background: #fdd;
+}
+
+/* ANSI colors */
+.ansi-black-fg { color: #3E424D; }
+.ansi-black-bg { background-color: #3E424D; }
+.ansi-black-intense-fg { color: #282C36; }
+.ansi-black-intense-bg { background-color: #282C36; }
+.ansi-red-fg { color: #E75C58; }
+.ansi-red-bg { background-color: #E75C58; }
+.ansi-red-intense-fg { color: #B22B31; }
+.ansi-red-intense-bg { background-color: #B22B31; }
+.ansi-green-fg { color: #00A250; }
+.ansi-green-bg { background-color: #00A250; }
+.ansi-green-intense-fg { color: #007427; }
+.ansi-green-intense-bg { background-color: #007427; }
+.ansi-yellow-fg { color: #DDB62B; }
+.ansi-yellow-bg { background-color: #DDB62B; }
+.ansi-yellow-intense-fg { color: #B27D12; }
+.ansi-yellow-intense-bg { background-color: #B27D12; }
+.ansi-blue-fg { color: #208FFB; }
+.ansi-blue-bg { background-color: #208FFB; }
+.ansi-blue-intense-fg { color: #0065CA; }
+.ansi-blue-intense-bg { background-color: #0065CA; }
+.ansi-magenta-fg { color: #D160C4; }
+.ansi-magenta-bg { background-color: #D160C4; }
+.ansi-magenta-intense-fg { color: #A03196; }
+.ansi-magenta-intense-bg { background-color: #A03196; }
+.ansi-cyan-fg { color: #60C6C8; }
+.ansi-cyan-bg { background-color: #60C6C8; }
+.ansi-cyan-intense-fg { color: #258F8F; }
+.ansi-cyan-intense-bg { background-color: #258F8F; }
+.ansi-white-fg { color: #C5C1B4; }
+.ansi-white-bg { background-color: #C5C1B4; }
+.ansi-white-intense-fg { color: #A1A6B2; }
+.ansi-white-intense-bg { background-color: #A1A6B2; }
+
+.ansi-default-inverse-fg { color: #FFFFFF; }
+.ansi-default-inverse-bg { background-color: #000000; }
+
+.ansi-bold { font-weight: bold; }
+.ansi-underline { text-decoration: underline; }
+
+
+div.nbinput.container div.input_area div[class*=highlight] > pre,
+div.nboutput.container div.output_area div[class*=highlight] > pre,
+div.nboutput.container div.output_area div[class*=highlight].math,
+div.nboutput.container div.output_area.rendered_html,
+div.nboutput.container div.output_area > div.output_javascript,
+div.nboutput.container div.output_area:not(.rendered_html) > img{
+    padding: 5px;
+    margin: 0;
+}
+
+/* fix copybtn overflow problem in chromium (needed for 'sphinx_copybutton') */
+div.nbinput.container div.input_area > div[class^='highlight'],
+div.nboutput.container div.output_area > div[class^='highlight']{
+    overflow-y: hidden;
+}
+
+/* hide copybtn icon on prompts (needed for 'sphinx_copybutton') */
+.prompt .copybtn {
+    display: none;
+}
+
+/* Some additional styling taken form the Jupyter notebook CSS */
+.jp-RenderedHTMLCommon table,
+div.rendered_html table {
+  border: none;
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: black;
+  font-size: 12px;
+  table-layout: fixed;
+}
+.jp-RenderedHTMLCommon thead,
+div.rendered_html thead {
+  border-bottom: 1px solid black;
+  vertical-align: bottom;
+}
+.jp-RenderedHTMLCommon tr,
+.jp-RenderedHTMLCommon th,
+.jp-RenderedHTMLCommon td,
+div.rendered_html tr,
+div.rendered_html th,
+div.rendered_html td {
+  text-align: right;
+  vertical-align: middle;
+  padding: 0.5em 0.5em;
+  line-height: normal;
+  white-space: normal;
+  max-width: none;
+  border: none;
+}
+.jp-RenderedHTMLCommon th,
+div.rendered_html th {
+  font-weight: bold;
+}
+.jp-RenderedHTMLCommon tbody tr:nth-child(odd),
+div.rendered_html tbody tr:nth-child(odd) {
+  background: #f5f5f5;
+}
+.jp-RenderedHTMLCommon tbody tr:hover,
+div.rendered_html tbody tr:hover {
+  background: rgba(66, 165, 245, 0.2);
+}
+
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<div class="admonition note">
+    <p class="admonition-title">Note</p>
+    <p>
+        You can download this notebook
+        <a href="cnn_example.ipynb" class="reference download internal"
+           download type="application/octet-stream">
+            <code class="xref download docutils literal notranslate">
+                <span class="pre">
+                    here
+                </span>
+            </code>
+        </a>
+    </p>
+</div><section id="Convolutional-neural-network-(CNN)-application-example">
+<h1>Convolutional neural network (CNN) application example<a class="headerlink" href="#Convolutional-neural-network-(CNN)-application-example" title="Permalink to this heading"></a></h1>
+<p>In this example we present how to train and run a CNN using Talamo. Everything is integrated in Talamo’s Pipeline API, so that we can train, evaluate and export config files needed for embedded application.</p>
+<p>The same APIs can be used for either a CNN-based pipeline or SNN-based pipeline for unified user experience, but it also comes with some limitations due to the way the CNN is quantized. The details of the limitation will be explained throughout the tutorial.</p>
+<section id="Contents">
+<h2>Contents<a class="headerlink" href="#Contents" title="Permalink to this heading"></a></h2>
+<div class="line-block">
+<div class="line"><a class="reference external" href="#0.-Download-the-data">0. Download the data</a></div>
+<div class="line"><a class="reference external" href="#1.-Prepare-train-and-test-datasets">1. Prepare train and test datasets</a></div>
+<div class="line"><a class="reference external" href="#2.-Define-PyTorch-model-and-pipeline">2. Define PyTorch model and pipeline</a></div>
+<div class="line"><a class="reference external" href="#3.-Training-and-evaluating-the-pipeline">3. Training and evaluating the pipeline</a></div>
+<div class="line"><a class="reference external" href="#4.-Quantization">4. Quantization</a></div>
+<div class="line"><a class="reference external" href="#5.-Hardware-deployment">5. Hardware deployment</a></div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">talamo</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">talamo.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParameterType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">operator</span><span class="w"> </span><span class="kn">import</span> <span class="fm">__add__</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">talamo.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DenseDataset</span>
+
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">1234</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+</section>
+<section id="0.-Download-the-data">
+<h2>0. Download the data<a class="headerlink" href="#0.-Download-the-data" title="Permalink to this heading"></a></h2>
+<p>For this example we use CIFAR-10 public dataset.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">train_data</span> <span class="o">=</span> <span class="n">torchvision</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">CIFAR10</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="s2">&quot;datasets&quot;</span><span class="p">,</span> <span class="n">train</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">download</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">test_data</span> <span class="o">=</span> <span class="n">torchvision</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">CIFAR10</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="s2">&quot;datasets&quot;</span><span class="p">,</span> <span class="n">train</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">download</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span> <span class="o">=</span> <span class="n">train_data</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">train_data</span><span class="o">.</span><span class="n">targets</span><span class="p">)</span>
+<span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">test_data</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">test_data</span><span class="o">.</span><span class="n">targets</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Files already downloaded and verified
+Files already downloaded and verified
+</pre></div></div>
+</div>
+</section>
+<section id="1.-Prepare-train-and-test-datasets">
+<h2>1. Prepare train and test datasets<a class="headerlink" href="#1.-Prepare-train-and-test-datasets" title="Permalink to this heading"></a></h2>
+<p>Initial data has shape (num_samples, height, width, num_channels), but the PyTorch convolutional layer expects the data with shape (num_samples, num_channels, height, width).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># We expect data to have shape (num_samples, height, width, num_channels) - (50000, 32, 32, 3)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Initial data has shape: </span><span class="si">{</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">X_train</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">X_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="c1"># New shape of data should be (num_samples, num_channels, height, width) - (50000, 3, 32, 32)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;New data has shape: </span><span class="si">{</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">train_dataset</span> <span class="o">=</span> <span class="n">DenseDataset</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">X_train</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">y_train</span><span class="p">)</span>
+<span class="n">test_dataset</span> <span class="o">=</span> <span class="n">DenseDataset</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">X_test</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">y_test</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Initial data has shape: (50000, 32, 32, 3)
+New data has shape: (50000, 3, 32, 32)
+</pre></div></div>
+</div>
+</section>
+<section id="2.-Define-PyTorch-model-and-pipeline">
+<h2>2. Define PyTorch model and pipeline<a class="headerlink" href="#2.-Define-PyTorch-model-and-pipeline" title="Permalink to this heading"></a></h2>
+<p>We define a simple CNN model, deriving from nn.Module and using only PyTorch layers, like convolutional, batch normalization, max-pool, a flatten one and a prediction header using linear layers, followed by a ReLU activation.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SimpleCNN</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">(</span><span class="n">SimpleCNN</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conv1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bn1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm2d</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conv2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bn2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm2d</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conv3</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bn3</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm2d</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pool</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">MaxPool2d</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">flatten</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Flatten</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">fc1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">64</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">512</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fc2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pool</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bn1</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">conv1</span><span class="p">(</span><span class="n">x</span><span class="p">))))</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pool</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bn2</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">conv2</span><span class="p">(</span><span class="n">x</span><span class="p">))))</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pool</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bn3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">conv3</span><span class="p">(</span><span class="n">x</span><span class="p">))))</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">flatten</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>  <span class="c1"># Flatten the tensor</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fc1</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fc2</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">x</span>
+<span class="n">torch_model</span> <span class="o">=</span> <span class="n">SimpleCNN</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">torch_model</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+SimpleCNN(
+  (conv1): Conv2d(3, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (bn1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (conv2): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (conv3): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (bn3): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (pool): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+  (dropout): Dropout(p=0.25, inplace=False)
+  (flatten): Flatten(start_dim=1, end_dim=-1)
+  (fc1): Linear(in_features=1024, out_features=512, bias=True)
+  (fc2): Linear(in_features=512, out_features=10, bias=True)
+)
+</pre></div></div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">talamo.pipeline.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span><span class="p">,</span> <span class="n">Cnn</span>
+</pre></div>
+</div>
+</div>
+<p>To use the CNN model in a pipeline that can be quantized and exported into config files that can run on hardware, we need to wrap it inside the <code class="docutils literal notranslate"><span class="pre">talamo.pipeline.elements.Cnn</span></code> container and pass it to a pipeline as a single step. Unlike SNN, there is no need for an encoder or decoder.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pipe</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">([</span><span class="n">Cnn</span><span class="p">(</span><span class="n">torch_model</span><span class="p">)])</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="3.-Training-and-evaluating-the-pipeline">
+<h2>3. Training and evaluating the pipeline<a class="headerlink" href="#3.-Training-and-evaluating-the-pipeline" title="Permalink to this heading"></a></h2>
+<p>First, we will train the pipeline that was defined above. Since there is no decoder required for CNN, the output step is a NetworkStep.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">talamo.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">TrainableParamDict</span>
+
+<span class="c1"># Get all params from pipeline that are needed for optimizer</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">[</span><span class="n">param_ref</span><span class="o">.</span><span class="n">get_value</span><span class="p">()</span> <span class="k">for</span> <span class="n">param_ref</span> <span class="ow">in</span> <span class="n">pipe</span><span class="o">.</span><span class="n">query_torch_params</span><span class="p">(</span><span class="s2">&quot;*&quot;</span><span class="p">,</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">PARAMETER</span><span class="p">)]</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span>
+            <span class="n">params</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">betas</span><span class="o">=</span><span class="p">(</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">)</span>
+        <span class="p">)</span>
+
+<span class="n">loss_fn</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>
+
+<span class="c1"># Train</span>
+<span class="n">pipe</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span>
+    <span class="n">dataset</span><span class="o">=</span><span class="n">train_dataset</span><span class="p">,</span>
+    <span class="n">epochs</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+    <span class="n">dataloader_type</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">DataLoader</span><span class="p">,</span>
+    <span class="n">output_step</span><span class="o">=</span><span class="n">talamo</span><span class="o">.</span><span class="n">pipeline</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">NetworkStep</span><span class="p">,</span>
+    <span class="n">optimizer</span><span class="o">=</span><span class="n">optimizer</span><span class="p">,</span>
+    <span class="n">loss_function</span><span class="o">=</span><span class="n">loss_fn</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Epoch 1/15
+Batch 782/782 [====================] - accuracy: 0.5284 - time remaining: 13m 10s
+Learning rate: 0.00100
+Loss: 1.30379
+
+Epoch 2/15
+Batch 782/782 [====================] - accuracy: 0.6642 - time remaining: 11m 14s
+Learning rate: 0.00100
+Loss: 0.94956
+
+Epoch 3/15
+Batch 782/782 [====================] - accuracy: 0.7117 - time remaining: 10m 18s
+Learning rate: 0.00100
+Loss: 0.82224
+
+Epoch 4/15
+Batch 782/782 [====================] - accuracy: 0.7388 - time remaining: 9m 40s
+Learning rate: 0.00100
+Loss: 0.74289
+
+Epoch 5/15
+Batch 782/782 [====================] - accuracy: 0.7626 - time remaining: 8m 55s
+Learning rate: 0.00100
+Loss: 0.67544
+
+Epoch 6/15
+Batch 782/782 [====================] - accuracy: 0.7773 - time remaining: 8m 3s
+Learning rate: 0.00100
+Loss: 0.63010
+
+Epoch 7/15
+Batch 782/782 [====================] - accuracy: 0.7937 - time remaining: 7m 15s
+Learning rate: 0.00100
+Loss: 0.58862
+
+Epoch 8/15
+Batch 782/782 [====================] - accuracy: 0.8044 - time remaining: 6m 24s
+Learning rate: 0.00100
+Loss: 0.55739
+
+Epoch 9/15
+Batch 782/782 [====================] - accuracy: 0.8196 - time remaining: 5m 31s
+Learning rate: 0.00100
+Loss: 0.51232
+
+Epoch 10/15
+Batch 782/782 [====================] - accuracy: 0.8297 - time remaining: 4m 38s
+Learning rate: 0.00100
+Loss: 0.48512
+
+Epoch 11/15
+Batch 782/782 [====================] - accuracy: 0.8375 - time remaining: 3m 43s
+Learning rate: 0.00100
+Loss: 0.45870
+
+Epoch 12/15
+Batch 782/782 [====================] - accuracy: 0.8475 - time remaining: 2m 48s
+Learning rate: 0.00100
+Loss: 0.43412
+
+Epoch 13/15
+Batch 782/782 [====================] - accuracy: 0.8515 - time remaining: 1m 52s
+Learning rate: 0.00100
+Loss: 0.41431
+
+Epoch 14/15
+Batch 782/782 [====================] - accuracy: 0.8607 - time remaining: 56s
+Learning rate: 0.00100
+Loss: 0.39269
+
+Epoch 15/15
+Batch 782/782 [====================] - accuracy: 0.8675 - time remaining: 0s
+Learning rate: 0.00100
+Loss: 0.37485
+
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Recorder()
+</pre></div></div>
+</div>
+<p>Using the trained parameters and the pipeline we can evaluate the performance.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pipe</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span>
+    <span class="n">dataset</span><span class="o">=</span><span class="n">test_dataset</span><span class="p">,</span>
+    <span class="n">output_step</span><span class="o">=</span><span class="n">talamo</span><span class="o">.</span><span class="n">pipeline</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">NetworkStep</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 1/1 [00:00&lt;00:00, 171.51it/s]
+100%|██████████| 157/157 [00:03&lt;00:00, 45.52it/s]
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+------------------------------------
+Accuracy: 0.7893
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Recorder()
+</pre></div></div>
+</div>
+</section>
+<section id="4.-Quantization">
+<h2>4. Quantization<a class="headerlink" href="#4.-Quantization" title="Permalink to this heading"></a></h2>
+<p>To quantize the CNN model, we can use the <code class="docutils literal notranslate"><span class="pre">quantize()</span></code> method from <code class="docutils literal notranslate"><span class="pre">talamo.pipeline.elements.Pipeline</span></code>, that will take the dataset as a parameter that is needed for post training quantization. Any dataset can be used, whether it is a training or test dataset.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul>
+    <li> For CNN we support only post training quantization (PTQ) and a dataset is needed when performing it. The dataset will be used for model quantization to ensure that we have a minimal loss of performance. It is also recommended to train the model on normalized data in range [-1, 1] for the best results, because the quantize() function will normalize the given data before quantization.</li>
+    <li> Another limitation is that the quantization does not support convolutional layers with strides that are not powers of two.</li>
+</ul>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pipe</span><span class="o">.</span><span class="n">quantize</span><span class="p">(</span><span class="n">cnn_quant_dataset</span><span class="o">=</span><span class="n">train_dataset</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Warning : No label provided, default label value = 0.
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+DEBUG:logging.py:Create interoperability.py logger
+DEBUG:logging.py:Set interoperability.py log level to WARNING
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Loading a model from Pytorch Interoperability...
+Exporting torch module to ONNX ...
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/peng/anaconda3/envs/talamo/lib/python3.10/site-packages/torch/onnx/utils.py:631: UserWarning: ONNX Preprocess - Removing mutation from node aten::copy_ on block input: &#39;bn1.running_mean&#39;. This changes graph semantics. (Triggered internally at ../torch/csrc/jit/passes/onnx/remove_inplace_ops_for_onnx.cpp:350.)
+  _C._jit_pass_onnx_remove_inplace_ops_for_onnx(graph, module)
+/home/peng/anaconda3/envs/talamo/lib/python3.10/site-packages/torch/onnx/utils.py:631: UserWarning: ONNX Preprocess - Removing mutation from node aten::copy_ on block input: &#39;bn1.running_var&#39;. This changes graph semantics. (Triggered internally at ../torch/csrc/jit/passes/onnx/remove_inplace_ops_for_onnx.cpp:350.)
+  _C._jit_pass_onnx_remove_inplace_ops_for_onnx(graph, module)
+/home/peng/anaconda3/envs/talamo/lib/python3.10/site-packages/torch/onnx/utils.py:631: UserWarning: ONNX Preprocess - Removing mutation from node aten::add_ on block input: &#39;bn1.num_batches_tracked&#39;. This changes graph semantics. (Triggered internally at ../torch/csrc/jit/passes/onnx/remove_inplace_ops_for_onnx.cpp:350.)
+  _C._jit_pass_onnx_remove_inplace_ops_for_onnx(graph, module)
+/home/peng/anaconda3/envs/talamo/lib/python3.10/site-packages/torch/onnx/utils.py:631: UserWarning: ONNX Preprocess - Removing mutation from node aten::copy_ on block input: &#39;bn2.running_mean&#39;. This changes graph semantics. (Triggered internally at ../torch/csrc/jit/passes/onnx/remove_inplace_ops_for_onnx.cpp:350.)
+  _C._jit_pass_onnx_remove_inplace_ops_for_onnx(graph, module)
+/home/peng/anaconda3/envs/talamo/lib/python3.10/site-packages/torch/onnx/utils.py:631: UserWarning: ONNX Preprocess - Removing mutation from node aten::copy_ on block input: &#39;bn2.running_var&#39;. This changes graph semantics. (Triggered internally at ../torch/csrc/jit/passes/onnx/remove_inplace_ops_for_onnx.cpp:350.)
+  _C._jit_pass_onnx_remove_inplace_ops_for_onnx(graph, module)
+/home/peng/anaconda3/envs/talamo/lib/python3.10/site-packages/torch/onnx/utils.py:631: UserWarning: ONNX Preprocess - Removing mutation from node aten::add_ on block input: &#39;bn2.num_batches_tracked&#39;. This changes graph semantics. (Triggered internally at ../torch/csrc/jit/passes/onnx/remove_inplace_ops_for_onnx.cpp:350.)
+  _C._jit_pass_onnx_remove_inplace_ops_for_onnx(graph, module)
+/home/peng/anaconda3/envs/talamo/lib/python3.10/site-packages/torch/onnx/utils.py:631: UserWarning: ONNX Preprocess - Removing mutation from node aten::copy_ on block input: &#39;bn3.running_mean&#39;. This changes graph semantics. (Triggered internally at ../torch/csrc/jit/passes/onnx/remove_inplace_ops_for_onnx.cpp:350.)
+  _C._jit_pass_onnx_remove_inplace_ops_for_onnx(graph, module)
+/home/peng/anaconda3/envs/talamo/lib/python3.10/site-packages/torch/onnx/utils.py:631: UserWarning: ONNX Preprocess - Removing mutation from node aten::copy_ on block input: &#39;bn3.running_var&#39;. This changes graph semantics. (Triggered internally at ../torch/csrc/jit/passes/onnx/remove_inplace_ops_for_onnx.cpp:350.)
+  _C._jit_pass_onnx_remove_inplace_ops_for_onnx(graph, module)
+/home/peng/anaconda3/envs/talamo/lib/python3.10/site-packages/torch/onnx/utils.py:631: UserWarning: ONNX Preprocess - Removing mutation from node aten::add_ on block input: &#39;bn3.num_batches_tracked&#39;. This changes graph semantics. (Triggered internally at ../torch/csrc/jit/passes/onnx/remove_inplace_ops_for_onnx.cpp:350.)
+  _C._jit_pass_onnx_remove_inplace_ops_for_onnx(graph, module)
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+torch.Size([32])
+torch.Size([64])
+torch.Size([64])
+Simplifying the ONNX model ...
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+DEBUG:logging.py:Set interoperability.py log level to INFO
+DEBUG:logging.py:Create quantizer.py logger
+DEBUG:logging.py:Set quantizer.py log level to WARNING
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Importing ONNX model to N2D2 ...
+Importing ONNX model:
+  ir_version = 7
+  producer_name = pytorch
+  producer_version = 2.2.2
+  domain =
+  model_version = 0
+  doc_string =
+Opset version is: 12
+Layer: /conv1/Conv_output_0 [Conv]
+  # Shared synapses: 896
+  # Virtual synapses: 848288
+  # Inputs dims: 32 32 3
+  # Outputs dims: 32 32 32
+Layer: /bn1/BatchNormalization_output_0 [BatchNormalization]
+  # Inputs dims: 32 32 32
+  # Outputs dims: 32 32 32
+Layer: /Relu_output_0 [Relu]
+  /Relu_output_0 -&gt; /bn1/BatchNormalization_output_0
+Layer: /pool/MaxPool_output_0 [MaxPool]
+  # Inputs dims: 32 32 32
+  # Outputs dims: 16 16 32
+Layer: /conv2/Conv_output_0 [Conv]
+Notice: Could not open configuration file: onnx:Conv_def.cfg
+  # Shared synapses: 18496
+  # Virtual synapses: 4333632
+  # Inputs dims: 16 16 32
+  # Outputs dims: 16 16 64
+Layer: /bn2/BatchNormalization_output_0 [BatchNormalization]
+Notice: Could not open configuration file: onnx:BatchNorm_def.cfg
+  # Inputs dims: 16 16 64
+  # Outputs dims: 16 16 64
+Layer: /Relu_1_output_0 [Relu]
+  /Relu_1_output_0 -&gt; /bn2/BatchNormalization_output_0
+Layer: /pool_1/MaxPool_output_0 [MaxPool]
+Notice: Could not open configuration file: onnx:Pool_def.cfg
+  # Inputs dims: 16 16 64
+  # Outputs dims: 8 8 64
+Layer: /conv3/Conv_output_0 [Conv]
+Notice: Could not open configuration file: onnx:Conv_def.cfg
+  # Shared synapses: 36928
+  # Virtual synapses: 1982528
+  # Inputs dims: 8 8 64
+  # Outputs dims: 8 8 64
+Layer: /bn3/BatchNormalization_output_0 [BatchNormalization]
+Notice: Could not open configuration file: onnx:BatchNorm_def.cfg
+  # Inputs dims: 8 8 64
+  # Outputs dims: 8 8 64
+Layer: /Relu_2_output_0 [Relu]
+  /Relu_2_output_0 -&gt; /bn3/BatchNormalization_output_0
+Layer: /pool_2/MaxPool_output_0 [MaxPool]
+Notice: Could not open configuration file: onnx:Pool_def.cfg
+  # Inputs dims: 8 8 64
+  # Outputs dims: 4 4 64
+Layer: /dropout/Dropout_output_0 [Dropout]
+  # Inputs dims: 4 4 64
+  # Outputs dims: 4 4 64
+Layer: /flatten/Flatten_output_0 [Flatten]
+<span class="ansi-blue-fg">  Ignore Flatten operation</span>
+  /flatten/Flatten_output_0 -&gt; /dropout/Dropout_output_0
+Layer: /fc1/Gemm_output_0 [Gemm]
+  # Synapses: 524800
+  # Inputs dims: 4 4 64
+  # Outputs dims: 1 1 512
+Layer: /Relu_3_output_0 [Relu]
+  /Relu_3_output_0 -&gt; /fc1/Gemm_output_0
+Layer: /dropout_1/Dropout_output_0 [Dropout]
+Notice: Could not open configuration file: onnx:Dropout_def.cfg
+  # Inputs dims: 1 1 512
+  # Outputs dims: 1 1 512
+Layer: modelOutput [Gemm]
+Notice: Could not open configuration file: onnx:Fc_def.cfg
+  # Synapses: 5130
+  # Inputs dims: 1 1 512
+  # Outputs dims: 1 1 10
+Remove extra Reshape...
+Notice: Unused section  in INI file
+Notice: Unused section /conv1/Conv_output_0 in INI file
+Notice: Unused section onnx:Conv_def in INI file
+Notice: Unused section /bn1/BatchNormalization_output_0 in INI file
+Notice: Unused section onnx:BatchNorm_def in INI file
+Notice: Unused section /Relu_output_0 in INI file
+Notice: Unused section /pool/MaxPool_output_0 in INI file
+Notice: Unused section onnx:Pool_def in INI file
+Notice: Unused section /conv2/Conv_output_0 in INI file
+Notice: Unused section /bn2/BatchNormalization_output_0 in INI file
+Notice: Unused section /Relu_1_output_0 in INI file
+Notice: Unused section /pool_1/MaxPool_output_0 in INI file
+Notice: Unused section /conv3/Conv_output_0 in INI file
+Notice: Unused section /bn3/BatchNormalization_output_0 in INI file
+Notice: Unused section /Relu_2_output_0 in INI file
+Notice: Unused section /pool_2/MaxPool_output_0 in INI file
+Notice: Unused section /dropout/Dropout_output_0 in INI file
+Notice: Unused section onnx:Dropout_def in INI file
+Notice: Unused section /fc1/Gemm_output_0 in INI file
+Notice: Unused section onnx:Fc_def in INI file
+Notice: Unused section /Relu_3_output_0 in INI file
+Notice: Unused section /dropout_1/Dropout_output_0 in INI file
+Notice: Unused section modelOutput in INI file
+Quantizing weights, biases activations and Inputs...
+Clearing calib_network_int8
+nothing to clear
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+DEBUG:logging.py:Set quantizer.py log level to INFO
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Importing weights from directory &#39;weights&#39;.
+Remove Dropout...
+  remove Dropout &#34;/dropout/Dropout_output_0&#34;
+  remove Dropout &#34;/dropout_1/Dropout_output_0&#34;
+Fuse BatchNorm with Conv/Fc...
+  fuse BatchNorm &#34;/bn1/BatchNormalization_output_0&#34; with Conv &#34;/conv1/Conv_output_0&#34;
+  fuse BatchNorm &#34;/bn2/BatchNormalization_output_0&#34; with Conv &#34;/conv2/Conv_output_0&#34;
+  fuse BatchNorm &#34;/bn3/BatchNormalization_output_0&#34; with Conv &#34;/conv3/Conv_output_0&#34;
+calib_network_int8/stimuli_stats processing 50000 stimuli...................
+calib_network_int8/stimuli_stats processing 50000 stimuli
+Stimuli range is: 255
+Calculating calibration data range and histogram...
+Calibration data 128/50000
+Calibration data 256/50000
+Calibration data 320/50000
+Calibration data 448/50000
+Calibration data 512/50000
+Calibration data 640/50000
+Calibration data 704/50000
+Calibration data 832/50000
+Calibration data 960/50000
+Calibration data 1024/50000
+Calibration data 1152/50000
+Calibration data 1216/50000
+Calibration data 1344/50000
+Calibration data 1408/50000
+Calibration data 1536/50000
+Calibration data 1600/50000
+Calibration data 1728/50000
+Calibration data 1856/50000
+Calibration data 1920/50000
+Calibration data 2048/50000
+Calibration data 2112/50000
+Calibration data 2240/50000
+Calibration data 2304/50000
+Calibration data 2432/50000
+Calibration data 2560/50000
+Calibration data 2624/50000
+Calibration data 2752/50000
+Calibration data 2816/50000
+Calibration data 2944/50000
+Calibration data 3008/50000
+Calibration data 3136/50000
+Calibration data 3200/50000
+Calibration data 3328/50000
+Calibration data 3456/50000
+Calibration data 3520/50000
+Calibration data 3648/50000
+Calibration data 3712/50000
+Calibration data 3840/50000
+Calibration data 3904/50000
+Calibration data 4032/50000
+Calibration data 4160/50000
+Calibration data 4224/50000
+Calibration data 4352/50000
+Calibration data 4416/50000
+Calibration data 4544/50000
+Calibration data 4608/50000
+Calibration data 4736/50000
+Calibration data 4800/50000
+Calibration data 4928/50000
+Calibration data 5056/50000
+Calibration data 5120/50000
+Calibration data 5248/50000
+Calibration data 5312/50000
+Calibration data 5440/50000
+Calibration data 5504/50000
+Calibration data 5632/50000
+Calibration data 5760/50000
+Calibration data 5824/50000
+Calibration data 5952/50000
+Calibration data 6016/50000
+Calibration data 6144/50000
+Calibration data 6208/50000
+Calibration data 6336/50000
+Calibration data 6400/50000
+Calibration data 6528/50000
+Calibration data 6656/50000
+Calibration data 6720/50000
+Calibration data 6848/50000
+Calibration data 6912/50000
+Calibration data 7040/50000
+Calibration data 7104/50000
+Calibration data 7232/50000
+Calibration data 7360/50000
+Calibration data 7424/50000
+Calibration data 7552/50000
+Calibration data 7616/50000
+Calibration data 7744/50000
+Calibration data 7808/50000
+Calibration data 7936/50000
+Calibration data 8000/50000
+Calibration data 8128/50000
+Calibration data 8256/50000
+Calibration data 8320/50000
+Calibration data 8448/50000
+Calibration data 8512/50000
+Calibration data 8640/50000
+Calibration data 8704/50000
+Calibration data 8832/50000
+Calibration data 8960/50000
+Calibration data 9024/50000
+Calibration data 9152/50000
+Calibration data 9216/50000
+Calibration data 9344/50000
+Calibration data 9408/50000
+Calibration data 9536/50000
+Calibration data 9600/50000
+Calibration data 9728/50000
+Calibration data 9856/50000
+Calibration data 9920/50000
+Calibration data 10048/50000
+Calibration data 10112/50000
+Calibration data 10240/50000
+Calibration data 10304/50000
+Calibration data 10432/50000
+Calibration data 10560/50000
+Calibration data 10624/50000
+Calibration data 10752/50000
+Calibration data 10816/50000
+Calibration data 10944/50000
+Calibration data 11008/50000
+Calibration data 11136/50000
+Calibration data 11200/50000
+Calibration data 11328/50000
+Calibration data 11456/50000
+Calibration data 11520/50000
+Calibration data 11648/50000
+Calibration data 11712/50000
+Calibration data 11840/50000
+Calibration data 11904/50000
+Calibration data 12032/50000
+Calibration data 12160/50000
+Calibration data 12224/50000
+Calibration data 12352/50000
+Calibration data 12416/50000
+Calibration data 12544/50000
+Calibration data 12608/50000
+Calibration data 12736/50000
+Calibration data 12800/50000
+Calibration data 12928/50000
+Calibration data 13056/50000
+Calibration data 13120/50000
+Calibration data 13248/50000
+Calibration data 13312/50000
+Calibration data 13440/50000
+Calibration data 13504/50000
+Calibration data 13632/50000
+Calibration data 13760/50000
+Calibration data 13824/50000
+Calibration data 13952/50000
+Calibration data 14016/50000
+Calibration data 14144/50000
+Calibration data 14208/50000
+Calibration data 14336/50000
+Calibration data 14400/50000
+Calibration data 14528/50000
+Calibration data 14656/50000
+Calibration data 14720/50000
+Calibration data 14848/50000
+Calibration data 14912/50000
+Calibration data 15040/50000
+Calibration data 15104/50000
+Calibration data 15232/50000
+Calibration data 15360/50000
+Calibration data 15424/50000
+Calibration data 15552/50000
+Calibration data 15616/50000
+Calibration data 15744/50000
+Calibration data 15808/50000
+Calibration data 15936/50000
+Calibration data 16000/50000
+Calibration data 16128/50000
+Calibration data 16256/50000
+Calibration data 16320/50000
+Calibration data 16448/50000
+Calibration data 16512/50000
+Calibration data 16640/50000
+Calibration data 16704/50000
+Calibration data 16832/50000
+Calibration data 16960/50000
+Calibration data 17024/50000
+Calibration data 17152/50000
+Calibration data 17216/50000
+Calibration data 17344/50000
+Calibration data 17408/50000
+Calibration data 17536/50000
+Calibration data 17600/50000
+Calibration data 17728/50000
+Calibration data 17856/50000
+Calibration data 17920/50000
+Calibration data 18048/50000
+Calibration data 18112/50000
+Calibration data 18240/50000
+Calibration data 18304/50000
+Calibration data 18432/50000
+Calibration data 18560/50000
+Calibration data 18624/50000
+Calibration data 18752/50000
+Calibration data 18816/50000
+Calibration data 18944/50000
+Calibration data 19008/50000
+Calibration data 19136/50000
+Calibration data 19200/50000
+Calibration data 19328/50000
+Calibration data 19456/50000
+Calibration data 19520/50000
+Calibration data 19648/50000
+Calibration data 19712/50000
+Calibration data 19840/50000
+Calibration data 19904/50000
+Calibration data 20032/50000
+Calibration data 20160/50000
+Calibration data 20224/50000
+Calibration data 20352/50000
+Calibration data 20416/50000
+Calibration data 20544/50000
+Calibration data 20608/50000
+Calibration data 20736/50000
+Calibration data 20800/50000
+Calibration data 20928/50000
+Calibration data 21056/50000
+Calibration data 21120/50000
+Calibration data 21248/50000
+Calibration data 21312/50000
+Calibration data 21440/50000
+Calibration data 21504/50000
+Calibration data 21632/50000
+Calibration data 21760/50000
+Calibration data 21824/50000
+Calibration data 21952/50000
+Calibration data 22016/50000
+Calibration data 22144/50000
+Calibration data 22208/50000
+Calibration data 22336/50000
+Calibration data 22400/50000
+Calibration data 22528/50000
+Calibration data 22656/50000
+Calibration data 22720/50000
+Calibration data 22848/50000
+Calibration data 22912/50000
+Calibration data 23040/50000
+Calibration data 23104/50000
+Calibration data 23232/50000
+Calibration data 23360/50000
+Calibration data 23424/50000
+Calibration data 23552/50000
+Calibration data 23616/50000
+Calibration data 23744/50000
+Calibration data 23808/50000
+Calibration data 23936/50000
+Calibration data 24000/50000
+Calibration data 24128/50000
+Calibration data 24256/50000
+Calibration data 24320/50000
+Calibration data 24448/50000
+Calibration data 24512/50000
+Calibration data 24640/50000
+Calibration data 24704/50000
+Calibration data 24832/50000
+Calibration data 24960/50000
+Calibration data 25024/50000
+Calibration data 25152/50000
+Calibration data 25216/50000
+Calibration data 25344/50000
+Calibration data 25408/50000
+Calibration data 25536/50000
+Calibration data 25600/50000
+Calibration data 25728/50000
+Calibration data 25856/50000
+Calibration data 25920/50000
+Calibration data 26048/50000
+Calibration data 26112/50000
+Calibration data 26240/50000
+Calibration data 26304/50000
+Calibration data 26432/50000
+Calibration data 26560/50000
+Calibration data 26624/50000
+Calibration data 26752/50000
+Calibration data 26816/50000
+Calibration data 26944/50000
+Calibration data 27008/50000
+Calibration data 27136/50000
+Calibration data 27200/50000
+Calibration data 27328/50000
+Calibration data 27456/50000
+Calibration data 27520/50000
+Calibration data 27648/50000
+Calibration data 27712/50000
+Calibration data 27840/50000
+Calibration data 27904/50000
+Calibration data 28032/50000
+Calibration data 28160/50000
+Calibration data 28224/50000
+Calibration data 28352/50000
+Calibration data 28416/50000
+Calibration data 28544/50000
+Calibration data 28608/50000
+Calibration data 28736/50000
+Calibration data 28800/50000
+Calibration data 28928/50000
+Calibration data 29056/50000
+Calibration data 29120/50000
+Calibration data 29248/50000
+Calibration data 29312/50000
+Calibration data 29440/50000
+Calibration data 29504/50000
+Calibration data 29632/50000
+Calibration data 29760/50000
+Calibration data 29824/50000
+Calibration data 29952/50000
+Calibration data 30016/50000
+Calibration data 30144/50000
+Calibration data 30208/50000
+Calibration data 30336/50000
+Calibration data 30400/50000
+Calibration data 30528/50000
+Calibration data 30656/50000
+Calibration data 30720/50000
+Calibration data 30848/50000
+Calibration data 30912/50000
+Calibration data 31040/50000
+Calibration data 31104/50000
+Calibration data 31232/50000
+Calibration data 31360/50000
+Calibration data 31424/50000
+Calibration data 31552/50000
+Calibration data 31616/50000
+Calibration data 31744/50000
+Calibration data 31808/50000
+Calibration data 31936/50000
+Calibration data 32000/50000
+Calibration data 32128/50000
+Calibration data 32256/50000
+Calibration data 32320/50000
+Calibration data 32448/50000
+Calibration data 32512/50000
+Calibration data 32640/50000
+Calibration data 32704/50000
+Calibration data 32832/50000
+Calibration data 32960/50000
+Calibration data 33024/50000
+Calibration data 33152/50000
+Calibration data 33216/50000
+Calibration data 33344/50000
+Calibration data 33408/50000
+Calibration data 33536/50000
+Calibration data 33600/50000
+Calibration data 33728/50000
+Calibration data 33856/50000
+Calibration data 33920/50000
+Calibration data 34048/50000
+Calibration data 34112/50000
+Calibration data 34240/50000
+Calibration data 34304/50000
+Calibration data 34432/50000
+Calibration data 34560/50000
+Calibration data 34624/50000
+Calibration data 34752/50000
+Calibration data 34816/50000
+Calibration data 34944/50000
+Calibration data 35008/50000
+Calibration data 35136/50000
+Calibration data 35200/50000
+Calibration data 35328/50000
+Calibration data 35456/50000
+Calibration data 35520/50000
+Calibration data 35648/50000
+Calibration data 35712/50000
+Calibration data 35840/50000
+Calibration data 35904/50000
+Calibration data 36032/50000
+Calibration data 36160/50000
+Calibration data 36224/50000
+Calibration data 36352/50000
+Calibration data 36416/50000
+Calibration data 36544/50000
+Calibration data 36608/50000
+Calibration data 36736/50000
+Calibration data 36800/50000
+Calibration data 36928/50000
+Calibration data 37056/50000
+Calibration data 37120/50000
+Calibration data 37248/50000
+Calibration data 37312/50000
+Calibration data 37440/50000
+Calibration data 37504/50000
+Calibration data 37632/50000
+Calibration data 37760/50000
+Calibration data 37824/50000
+Calibration data 37952/50000
+Calibration data 38016/50000
+Calibration data 38144/50000
+Calibration data 38208/50000
+Calibration data 38336/50000
+Calibration data 38400/50000
+Calibration data 38528/50000
+Calibration data 38656/50000
+Calibration data 38720/50000
+Calibration data 38848/50000
+Calibration data 38912/50000
+Calibration data 39040/50000
+Calibration data 39104/50000
+Calibration data 39232/50000
+Calibration data 39360/50000
+Calibration data 39424/50000
+Calibration data 39552/50000
+Calibration data 39616/50000
+Calibration data 39744/50000
+Calibration data 39808/50000
+Calibration data 39936/50000
+Calibration data 40000/50000
+Calibration data 40128/50000
+Calibration data 40256/50000
+Calibration data 40320/50000
+Calibration data 40448/50000
+Calibration data 40512/50000
+Calibration data 40640/50000
+Calibration data 40704/50000
+Calibration data 40832/50000
+Calibration data 40960/50000
+Calibration data 41024/50000
+Calibration data 41152/50000
+Calibration data 41216/50000
+Calibration data 41344/50000
+Calibration data 41408/50000
+Calibration data 41536/50000
+Calibration data 41600/50000
+Calibration data 41728/50000
+Calibration data 41856/50000
+Calibration data 41920/50000
+Calibration data 42048/50000
+Calibration data 42112/50000
+Calibration data 42240/50000
+Calibration data 42304/50000
+Calibration data 42432/50000
+Calibration data 42560/50000
+Calibration data 42624/50000
+Calibration data 42752/50000
+Calibration data 42816/50000
+Calibration data 42944/50000
+Calibration data 43008/50000
+Calibration data 43136/50000
+Calibration data 43200/50000
+Calibration data 43328/50000
+Calibration data 43456/50000
+Calibration data 43520/50000
+Calibration data 43648/50000
+Calibration data 43712/50000
+Calibration data 43840/50000
+Calibration data 43904/50000
+Calibration data 44032/50000
+Calibration data 44160/50000
+Calibration data 44224/50000
+Calibration data 44352/50000
+Calibration data 44416/50000
+Calibration data 44544/50000
+Calibration data 44608/50000
+Calibration data 44736/50000
+Calibration data 44800/50000
+Calibration data 44928/50000
+Calibration data 45056/50000
+Calibration data 45120/50000
+Calibration data 45248/50000
+Calibration data 45312/50000
+Calibration data 45440/50000
+Calibration data 45504/50000
+Calibration data 45632/50000
+Calibration data 45760/50000
+Calibration data 45824/50000
+Calibration data 45952/50000
+Calibration data 46016/50000
+Calibration data 46144/50000
+Calibration data 46208/50000
+Calibration data 46336/50000
+Calibration data 46400/50000
+Calibration data 46528/50000
+Calibration data 46656/50000
+Calibration data 46720/50000
+Calibration data 46848/50000
+Calibration data 46912/50000
+Calibration data 47040/50000
+Calibration data 47104/50000
+Calibration data 47232/50000
+Calibration data 47360/50000
+Calibration data 47424/50000
+Calibration data 47552/50000
+Calibration data 47616/50000
+Calibration data 47744/50000
+Calibration data 47808/50000
+Calibration data 47936/50000
+Calibration data 48000/50000
+Calibration data 48128/50000
+Calibration data 48256/50000
+Calibration data 48320/50000
+Calibration data 48448/50000
+Calibration data 48512/50000
+Calibration data 48640/50000
+Calibration data 48704/50000
+Calibration data 48832/50000
+Calibration data 48960/50000
+Calibration data 49024/50000
+Calibration data 49152/50000
+Calibration data 49216/50000
+Calibration data 49344/50000
+Calibration data 49408/50000
+Calibration data 49536/50000
+Calibration data 49600/50000
+Calibration data 49728/50000
+Calibration data 49856/50000
+Calibration data 49920/50000
+Quantization (8 bits)...
+  Quantizing free parameters:
+  - /conv1/Conv_output_0: 0.0255564
+  - /pool/MaxPool_output_0: 0.0255564
+  - /conv2/Conv_output_0: 0.00740428
+  - /pool_1/MaxPool_output_0: 0.00740428
+  - /conv3/Conv_output_0: 0.00179193
+  - /pool_2/MaxPool_output_0: 0.00179193
+  - /fc1/Gemm_output_0: 0.00105922
+  - modelOutput: 0.000466294
+  Fuse scaling cells:
+  Quantizing activations:
+  - /conv1/Conv_output_0: prev=1, act=0.0381, bias=0.0255564
+
+[Error][DBG] An &#39;.ini&#39; file with the parameters of the export must be given through the &#39;-export-parameters&#39; option.
+Notice: Unused section  in INI file
+      quant=127, global scaling=<span class="ansi-blue-fg">1.49082</span> -&gt; cell scaling=<span class="ansi-red-fg">0.00528168</span>
+  - /conv2/Conv_output_0: prev=1.49082, act=0.0256, bias=0.00740428
+
+[Error][DBG] An &#39;.ini&#39; file with the parameters of the export must be given through the &#39;-export-parameters&#39; option.
+Notice: Unused section  in INI file
+      quant=127, global scaling=<span class="ansi-blue-fg">3.45746</span> -&gt; cell scaling=<span class="ansi-red-fg">0.00339519</span>
+  - /conv3/Conv_output_0: prev=3.45746, act=0.0209, bias=0.00179193
+
+[Error][DBG] An &#39;.ini&#39; file with the parameters of the export must be given through the &#39;-export-parameters&#39; option.
+Notice: Unused section  in INI file
+      quant=127, global scaling=<span class="ansi-blue-fg">11.6634</span> -&gt; cell scaling=<span class="ansi-red-fg">0.00233415</span>
+  - /fc1/Gemm_output_0: prev=11.6634, act=0.0648, bias=0.00105922
+
+[Error][DBG] An &#39;.ini&#39; file with the parameters of the export must be given through the &#39;-export-parameters&#39; option.
+Notice: Unused section  in INI file
+      quant=127, global scaling=<span class="ansi-blue-fg">61.1773</span> -&gt; cell scaling=<span class="ansi-red-fg">0.00150117</span>
+  - modelOutput: prev=61.1773, act=0.115845, bias=0.000466294
+
+[Error][DBG] An &#39;.ini&#39; file with the parameters of the export must be given through the &#39;-export-parameters&#39; option.
+Notice: Unused section  in INI file
+      quant=255, global scaling=<span class="ansi-blue-fg">248.437</span> -&gt; cell scaling=<span class="ansi-red-fg">0.000965679</span>
+  Fuse scaling cells:
+  - fuse: /conv1/Conv_output_0_rescale_act
+  - fuse: /conv2/Conv_output_0_rescale_act
+  - fuse: /conv3/Conv_output_0_rescale_act
+  - fuse: /fc1/Gemm_output_0_rescale_act
+  - fuse: modelOutput_rescale_act
+  Scaling approximation [4]:
+  - /conv1/Conv_output_0: 0.00528168
+    SINGLE_SHIFT: 2 ^ [- 7]
+  - /conv2/Conv_output_0: 0.00339519
+    SINGLE_SHIFT: 2 ^ [- 8]
+  - /conv3/Conv_output_0: 0.00233415
+    SINGLE_SHIFT: 2 ^ [- 8]
+  - /fc1/Gemm_output_0: 0.00150117
+    SINGLE_SHIFT: 2 ^ [- 9]
+  - modelOutput: 0.000965679
+    SINGLE_SHIFT: 2 ^ [- 10]
+  Inputs quantization
+  Done!
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 782/782 [00:11&lt;00:00, 66.27it/s]
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Fuse BatchNorm with Conv/Fc...
+Remove Dropout...
+Exporting Test dataset to &#34;export_tinyRaptorV2_4ncb/stimuli&#34;....................
+Generating PNasm export to &#34;export_tinyRaptorV2_4ncb&#34;:
+sending incremental file list
+./
+host/
+host/Makefile_ISS
+host/Makefile_Raptor
+host/Makefile_tinyRaptor
+host/Makefile_tinyRaptor_v2
+host/bmark.mk
+host/crt.S
+host/n2d2_test.c
+host/test.ld
+
+sent 16,094 bytes  received 179 bytes  32,546.00 bytes/sec
+total size is 15,465  speedup is 0.95
+-&gt; Generating network
+Fuse Padding...
+-&gt; Generating cell /conv1/Conv_output_0
+-&gt; Generating cell /pool/MaxPool_output_0
+-&gt; Generating cell /conv2/Conv_output_0
+-&gt; Generating cell /pool_1/MaxPool_output_0
+-&gt; Generating cell /conv3/Conv_output_0
+-&gt; Generating cell /pool_2/MaxPool_output_0
+-&gt; Generating cell /fc1/Gemm_output_0
+-&gt; Generating cell modelOutput
+
+        #####################################################
+        ################## DEBUG MSG LEVEL 1 ################
+        ##################    ASM ROUTINE    ################
+        #####################################################
+
+        ######## DEBUG MSG LEVEL 1 : LAYER START ############
+        #####################################################
+        ** Layer: __conv1_Conv_output_0**
+                mem_coef: 0
+                mem_data: 1
+                mem_store: 3
+                mem_dma: 999
+                dataOutMemOverflow: 0
+                coefMemOverflow: 0
+                processInUse: 1
+                processCoefMemoryUsage: 12.11% (available: 8kB)
+                processDataInMemoryUsage: 9.96% (available: 32kB) (multipass: 1)
+                processDataOutMemoryUsage: 100.00% (available: 32kB)
+        ################## ASM COMPILATION   ################
+        Compilation of __conv1_Conv_output_0.pas file in hex format:
+        <span class="ansi-green-intense-fg">[info] 374 instructions generated (1496 Bytes)</span>
+        <span class="ansi-green-intense-fg">[info] 374 instructions to be executed</span>
+        <span class="ansi-green-intense-fg">[info] Compilation done successfully (0 errors, 0 warnings)</span>
+        ########### DEBUG MSG LEVEL 1 : LAYER END ############
+        ######################################################
+
+        ######## DEBUG MSG LEVEL 1 : LAYER START ############
+        #####################################################
+        **__pool_MaxPool_output_0**
+                mem_data: 3
+                mem_store: 1
+                mem_dma: 999
+                dataOutMemOverflow: 0
+                coefMemOverflow: 0
+                processInUse: 2
+                processDataInMemoryUsage: 100.00% (available: 16kB) (multipass: 1)
+                processDataOutMemoryUsage: 28.12% (available: 16kB)
+        ################## ASM COMPILATION   ################
+        Compilation of __pool_MaxPool_output_0.pas file in hex format:
+        <span class="ansi-green-intense-fg">[info] 205 instructions generated (820 Bytes)</span>
+        <span class="ansi-green-intense-fg">[info] 205 instructions to be executed</span>
+        <span class="ansi-green-intense-fg">[info] Compilation done successfully (0 errors, 0 warnings)</span>
+        ########### DEBUG MSG LEVEL 1 : LAYER END ############
+        ######################################################
+
+        ######## DEBUG MSG LEVEL 1 : LAYER START ############
+        #####################################################
+        ** Layer: __conv2_Conv_output_0**
+                mem_coef: 0
+                mem_data: 1
+                mem_store: 3
+                mem_dma: 2
+                dataOutMemOverflow: 0
+                coefMemOverflow: 1
+                processInUse: 2
+                processCoefMemoryUsage: 114.06% (available: 8kB)
+                processDataInMemoryUsage: 56.25% (available: 16kB) (multipass: 1)
+                processDataOutMemoryUsage: 50.00% (available: 16kB)
+        ################## ASM COMPILATION   ################
+        Compilation of __conv2_Conv_output_0.pas file in hex format:
+        <span class="ansi-green-intense-fg">[info] 419 instructions generated (1676 Bytes)</span>
+        <span class="ansi-green-intense-fg">[info] 419 instructions to be executed</span>
+        <span class="ansi-green-intense-fg">[info] Compilation done successfully (0 errors, 0 warnings)</span>
+        ########### DEBUG MSG LEVEL 1 : LAYER END ############
+        ######################################################
+
+        ######## DEBUG MSG LEVEL 1 : LAYER START ############
+        #####################################################
+        **__pool_1_MaxPool_output_0**
+                mem_data: 3
+                mem_store: 1
+                mem_dma: 999
+                dataOutMemOverflow: 0
+                coefMemOverflow: 0
+                processInUse: 4
+                processDataInMemoryUsage: 50.00% (available: 8kB) (multipass: 1)
+                processDataOutMemoryUsage: 15.62% (available: 8kB)
+        ################## ASM COMPILATION   ################
+        Compilation of __pool_1_MaxPool_output_0.pas file in hex format:
+        <span class="ansi-green-intense-fg">[info] 182 instructions generated (728 Bytes)</span>
+        <span class="ansi-green-intense-fg">[info] 182 instructions to be executed</span>
+        <span class="ansi-green-intense-fg">[info] Compilation done successfully (0 errors, 0 warnings)</span>
+        ########### DEBUG MSG LEVEL 1 : LAYER END ############
+        ######################################################
+
+        ######## DEBUG MSG LEVEL 1 : LAYER START ############
+        #####################################################
+        ** Layer: __conv3_Conv_output_0**
+                mem_coef: 0
+                mem_data: 1
+                mem_store: 3
+                mem_dma: 2
+                dataOutMemOverflow: 0
+                coefMemOverflow: 1
+                processInUse: 4
+                processCoefMemoryUsage: 113.28% (available: 8kB)
+                processDataInMemoryUsage: 62.50% (available: 8kB) (multipass: 1)
+                processDataOutMemoryUsage: 12.50% (available: 8kB)
+        ################## ASM COMPILATION   ################
+        Compilation of __conv3_Conv_output_0.pas file in hex format:
+        <span class="ansi-green-intense-fg">[info] 718 instructions generated (2872 Bytes)</span>
+        <span class="ansi-green-intense-fg">[info] 718 instructions to be executed</span>
+        <span class="ansi-green-intense-fg">[info] Compilation done successfully (0 errors, 0 warnings)</span>
+        ########### DEBUG MSG LEVEL 1 : LAYER END ############
+        ######################################################
+
+        ######## DEBUG MSG LEVEL 1 : LAYER START ############
+        #####################################################
+        **__pool_2_MaxPool_output_0**
+                mem_data: 3
+                mem_store: 2
+                mem_dma: 999
+                dataOutMemOverflow: 0
+                coefMemOverflow: 0
+                processInUse: 4
+                processDataInMemoryUsage: 25.00% (available: 4kB) (multipass: 1)
+                processDataOutMemoryUsage: 6.25% (available: 4kB)
+        ################## ASM COMPILATION   ################
+        Compilation of __pool_2_MaxPool_output_0.pas file in hex format:
+        <span class="ansi-green-intense-fg">[info] 147 instructions generated (588 Bytes)</span>
+        <span class="ansi-green-intense-fg">[info] 147 instructions to be executed</span>
+        <span class="ansi-green-intense-fg">[info] Compilation done successfully (0 errors, 0 warnings)</span>
+        ########### DEBUG MSG LEVEL 1 : LAYER END ############
+        ######################################################
+
+        ######## DEBUG MSG LEVEL 1 : LAYER START ############
+        #####################################################
+        ** Layer: __fc1_Gemm_output_0**
+                mem_coef: 0
+                mem_data: 2
+                mem_store: 1
+                mem_dma: 3
+                dataOutMemOverflow: 0
+                coefMemOverflow: 0
+                processInUse: 32
+                processCoefMemoryUsage: 1606.25% (available: 1kB)
+                processDataInMemoryUsage: 12.55% (available: 7kB) (multipass: 1)
+                processDataOutMemoryUsage: 0.20% (available: 7kB)
+        ################## ASM COMPILATION   ################
+        Compilation of __fc1_Gemm_output_0.pas file in hex format:
+        <span class="ansi-green-intense-fg">[info] 390 instructions generated (1560 Bytes)</span>
+        <span class="ansi-green-intense-fg">[info] 390 instructions to be executed</span>
+        <span class="ansi-green-intense-fg">[info] Compilation done successfully (0 errors, 0 warnings)</span>
+        ########### DEBUG MSG LEVEL 1 : LAYER END ############
+        ######################################################
+
+        ######## DEBUG MSG LEVEL 1 : LAYER START ############
+        #####################################################
+        ** Layer: modelOutput**
+                mem_coef: 0
+                mem_data: 1
+                mem_store: 2
+                mem_dma: 3
+                dataOutMemOverflow: 0
+                coefMemOverflow: 0
+                processInUse: 10
+                processCoefMemoryUsage: 50.39% (available: 1kB)
+                processDataInMemoryUsage: 6.27% (available: 7kB) (multipass: 1)
+                processDataOutMemoryUsage: 0.01% (available: 7kB)
+        ################## ASM COMPILATION   ################
+        Compilation of modelOutput.pas file in hex format:
+        <span class="ansi-green-intense-fg">[info] 542 instructions generated (2168 Bytes)</span>
+        <span class="ansi-green-intense-fg">[info] 542 instructions to be executed</span>
+        <span class="ansi-green-intense-fg">[info] Compilation done successfully (0 errors, 0 warnings)</span>
+        ########### DEBUG MSG LEVEL 1 : LAYER END ############
+        ######################################################
+
+===========================================
+** Process configuration statistics      **
+===========================================
+NPU CONFIGURATION FROM PARAMETER FILE:
+        CHIP                   : tinyRaptorV2
+        HW VERSION  (inferred from chip name) : 3
+        NB CLUSTERS            : 1
+        NB NEURO BLOCK         : 4
+        NB PE PER NEURO BLOCK  : 8
+        TOTAL PE               : 32
+        MEMORY CLUSTER SIZE    : 1024
+        MEMORY INSTRUCTION SIZE: 4096
+        TILING ENABLE          : 0
+        PREINTERLEAVING FACTOR : 0
+
+===========================================
+** Computing power utilization per layer **
+===========================================
+        __conv1_Conv_output_0: 100%, 32/32PE
+        __pool_MaxPool_output_0: 100%, 32/32PE
+        __conv2_Conv_output_0: 100%, 32/32PE
+        __pool_1_MaxPool_output_0: 100%, 32/32PE
+        __conv3_Conv_output_0: 100%, 32/32PE
+        __pool_2_MaxPool_output_0: 50%, 16/32PE
+        __fc1_Gemm_output_0: 100%, 32/32PE
+        modelOutput: 31.25%, 10/32PE
+Done!
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+
+gnuplot&gt; if (!exists(&#34;multiplot&#34;)) set output &#34;weights_export//fc1/Gemm_output_0_weights.distrib.png&#34;
+
+gnuplot&gt; if (!exists(&#34;multiplot&#34;)) set output &#34;weights_export//fc1/Gemm_output_0_biases.distrib.png&#34;
+                                                                                                           ^
+                   line 0:                    cannot open file; output not changed
+           system error: No such file or directory
+
+                ^
+         line 0:          cannot open file; output not changed
+system error: No such file or directory
+
+         line 0: warning: Cannot find or open file &#34;weights_export//fc1/Gemm_output_0_weights.distrib.dat&#34;
+         line 0: No data in plot
+
+         line 0: warning: Cannot find or open file &#34;weights_export//fc1/Gemm_output_0_biases.distrib.dat&#34;
+         line 0: No data in plot
+
+
+gnuplot&gt; if (!exists(&#34;multiplot&#34;)) set output &#34;weights_export/modelOutput_biases.distrib.png&#34;
+                                                                                              ^
+         line 0:          cannot open file; output not changed
+system error: No such file or directory
+
+         line 0:
+gnuplot&gt; if (!exists(&#34;multiplot&#34;)) set output &#34;weights_export/modelOutput_weights.distrib.png&#34;
+warning: Cannot find or open file &#34;weights_export/modelOutput_biases.distrib.dat&#34;
+                       line 0:   No data in plot
+
+                                                                             ^
+         line 0:          cannot open file; output not changed
+system error: No such file or directory
+
+         line 0: warning: Cannot find or open file &#34;weights_export/modelOutput_weights.distrib.dat&#34;
+         line 0: No data in plot
+
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Fuse BatchNorm with Conv/Fc...
+Remove Dropout...
+Exporting Test dataset to &#34;/tmp/tmptux8kqhc/cnn_export/export_ONNX_int8/stimuli&#34;....................
+Generating ONNX export to &#34;/tmp/tmptux8kqhc/cnn_export/export_ONNX_int8&#34;:
+sending incremental file list
+./
+Readme.txt
+
+sent 141 bytes  received 38 bytes  358.00 bytes/sec
+total size is 12  speedup is 0.07
+-&gt; Generating network
+Fuse Padding...
+Notice: Unused section  in INI file
+Done!
+</pre></div></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Saving the checkpoint after quantization is currently not supported.</p>
+</div><p>After quantization is done we can evaluate the quantized model.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Evaluate pipeline with quantized model</span>
+<span class="n">pipe</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span>
+    <span class="n">dataset</span><span class="o">=</span><span class="n">test_dataset</span><span class="p">,</span>
+    <span class="n">output_step</span><span class="o">=</span><span class="n">talamo</span><span class="o">.</span><span class="n">pipeline</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">NetworkStep</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+------------------------------------
+Accuracy: 0.7847
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Recorder()
+</pre></div></div>
+</div>
+</section>
+<section id="5.-Hardware-deployment">
+<h2>5. Hardware deployment<a class="headerlink" href="#5.-Hardware-deployment" title="Permalink to this heading"></a></h2>
+<p>After we are satisfied with the model’s performance, we can export the configuration files that can be used for embedded application.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pipe</span><span class="o">.</span><span class="n">export_application_config</span><span class="p">(</span><span class="s2">&quot;./export_result&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+INFO:talamo.pipeline.elements.pipeline:Exported CNN configuration to ./export_result
+</pre></div></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="application_example.html" class="btn btn-neutral float-left" title="Spiking neural network (SNN) application example" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="parallel_branches_example.html" class="btn btn-neutral float-right" title="Pipeline with parallel branches" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

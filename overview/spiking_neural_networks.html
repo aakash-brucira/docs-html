@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNN Overview &mdash; Talamo 3.0.1 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/sg_gallery.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/talamo_theme.css" type="text/css" />
+    <link rel="shortcut icon" href="../_static/talamo_logo.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+        <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Quickstart" href="../quickstart.html" />
+    <link rel="prev" title="Installation" href="../installation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/talamo_logo_with_text.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                3.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="sidebar-all-docs-link" style="margin-top: 10px; font-size: 90%;">
+    <a href="/talamo/all_docs/index.html"> All Docs </a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">SNN Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulator/index.html">SoC Simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">Modules</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Talamo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">SNN Overview</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/overview/spiking_neural_networks.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<section id="snn-overview">
+<span id="spiking-neural-networks"></span><h1>SNN Overview<a class="headerlink" href="#snn-overview" title="Permalink to this heading"></a></h1>
+<p>The Spiking Neural Network (SNN) is a different type of neural network that shares similar network topologies, such as feedforward and recurrent
+networks, with the well-known Artificial Neural Network (ANN) used in deep learning. However, the neuron model inside an SNN and the type of data
+it processes differ from those of an ANN. Unlike an ANN, the neurons in an SNN are stateful, meaning their state at any time depends on the
+previous state and the current input. Consequently, to model the behavior of an SNN, we need to introduce the notion of time. The statefulness of
+the neurons enables an SNN to maintain and process information over time. This intrinsic temporal behavior of SNNs make them excel in tasks
+involving time series data, such as speech recognition.</p>
+<p>Additionally, an SNN expects spikes as input rather than raw values and also produces spikes as output. In the SNN model, time is discretized into
+a sequence of time steps, which is the smallest unit of time in which the network processes input and updates its state. During each time step, the
+network takes in the current input spikes and generates output spikes based on its state.</p>
+<p>Next, we will explain a few key concepts of SNN that are utilized in our hardware implementation and the Talamo SDK.</p>
+<section id="spike">
+<h2>Spike<a class="headerlink" href="#spike" title="Permalink to this heading"></a></h2>
+<p>A spike is a binary event that occurs at a specific point in time. When a neuron fires, it generates a spike as its output. Typically, a Spiking
+Neural Network (SNN) receives a sequence of spikes, which is represented as a list of discrete events over time, and the network produces a sequence
+of output spikes over time. Within the SNN, neurons communicate with each other through spikes, where the output spikes of one neuron are transmitted
+to all subsequent neurons that are connected to it. In hardware implementations, spikes are often represented as pulse signals. In software
+implementations, spikes can be stored in two distinct formats:</p>
+<ul class="simple">
+<li><p><strong>Dense Format</strong>: Spikes are stored as a list of binary values, where each value represents the state at a particular time step. If a spike occurs at that time step, the value is set to 1; otherwise, it remains 0.</p></li>
+<li><p><strong>Sparse Format</strong>: Spikes are stored as a list of timestamps, indicating the precise times when spikes occur.</p></li>
+</ul>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/spike_sequence.png"><img alt="../_images/spike_sequence.png" src="../_images/spike_sequence.png" style="width: 975.0px; height: 480.0px;" /></a>
+</figure>
+</section>
+<section id="synapse">
+<h2>Synapse<a class="headerlink" href="#synapse" title="Permalink to this heading"></a></h2>
+<p>Synapses are the connections between the neurons. Their function is to transform an incoming spike into an exponentially decaying current and
+then amplify it with the configured synaptic weight. The current will be injected to neurons.</p>
+<p>The current within the synapse is modeled as an exponential decay function:</p>
+<div class="math notranslate nohighlight">
+\[I_{\text{syn}}(t) = I_0\,\text{exp}\left(\frac{-t}{\tau_{s}}\right)w\]</div>
+<p>Where <span class="math notranslate nohighlight">\(I_0\)</span> is the initial current triggered by spike, <span class="math notranslate nohighlight">\(\tau_{s}\)</span> is the time constant of exponential decay, <span class="math notranslate nohighlight">\(w\)</span> is the synaptic weight.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/single_current.png"><img alt="../_images/single_current.png" src="../_images/single_current.png" style="width: 780.0px; height: 480.0px;" /></a>
+</figure>
+<p>Talamo has synapse models implemented in the <a class="reference internal" href="../api/pytorch_ext/synapse/index.html#module-talamo.snn.synapse" title="talamo.snn.synapse"><code class="xref py py-mod docutils literal notranslate"><span class="pre">talamo.snn.synapse</span></code></a> module.</p>
+</section>
+<section id="neuron">
+<h2>Neuron<a class="headerlink" href="#neuron" title="Permalink to this heading"></a></h2>
+<p>As mentioned before, neuron has an internal state which is called membrane potential. When the neuron receives current from connected synapses,
+the membrane potential begins to increase. If the threshold potential is reached, the neuron fires and produces a spike. Subsequently, the membrane
+potential is reset to its resting potential, typically set at 0. After firing, the neuron enters a <strong>refractory period</strong>, during which it disregards
+all incoming currents and cannot fire again.</p>
+<p>The neuron model used in our hardware is the Leaky Integrate-and-Fire (LIF) model. It integrates the sum of the weighted
+input current from all connected synapses over time, while the membrane potential also leaks away at a constant rate.</p>
+<p>The input current of a neuron can be described as:</p>
+<div class="math notranslate nohighlight">
+\[I_{\text{in}}(t) = \sum_{i=1}^{n} I_{\text{syn}}^{i}(t) + I_{\text{bias}}\]</div>
+<p>where <span class="math notranslate nohighlight">\(I_{\text{syn}}^{i}(t)\)</span> is synaptic current from <em>ith</em> synapse and <span class="math notranslate nohighlight">\(I_{bias}\)</span>
+is the bias current to the neuron.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/spike_current.png"><img alt="../_images/spike_current.png" src="../_images/spike_current.png" style="width: 974.0px; height: 480.0px;" /></a>
+</figure>
+<p>And the dynamics of the membrane potential of a neuron can be described as:</p>
+<div class="math notranslate nohighlight">
+\[d{V}_m/dt = I_{\text{in}}(t) - I_{\text{leak}}\]</div>
+<p>where <span class="math notranslate nohighlight">\(I_{\text{leak}}\)</span> is the constant leakage current of the neuron.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/neuron_mem.png"><img alt="../_images/neuron_mem.png" src="../_images/neuron_mem.png" style="width: 1035.0px; height: 479.0px;" /></a>
+</figure>
+<p>The output spike of a neuron can be described as:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}s(t) &amp;=
+\begin{cases}
+            1, &amp; \text{if $V_{m}(t) \geq V_{th}$}. \\
+            0, &amp; \text{if $V_{m}(t) &lt; V_{th}$}.
+    \end{cases}\end{split}\]</div>
+<p>Where <span class="math notranslate nohighlight">\(V_{m}(t)\)</span> is the neuron’s membrane potential, <span class="math notranslate nohighlight">\(V_{th}\)</span> is the firing threshold.</p>
+<p>Talamo has neuron models implemented in the <a class="reference internal" href="../api/pytorch_ext/neuron/index.html#module-talamo.snn.neuron" title="talamo.snn.neuron"><code class="xref py py-mod docutils literal notranslate"><span class="pre">talamo.snn.neuron</span></code></a> module.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../quickstart.html" class="btn btn-neutral float-right" title="Quickstart" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Innatera.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

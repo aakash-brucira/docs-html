@@ -1,0 +1,8 @@
+﻿Initializer
+===============================
+
+.. currentmodule:: talamo.initializers
+
+.. autoclass:: Initializer
+    :show-inheritance:
+    :members:

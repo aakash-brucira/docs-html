@@ -1,0 +1,8 @@
+﻿Sequential
+================================
+
+.. currentmodule:: talamo.snn.containers
+
+.. autoclass:: Sequential
+    :show-inheritance:
+    :members:

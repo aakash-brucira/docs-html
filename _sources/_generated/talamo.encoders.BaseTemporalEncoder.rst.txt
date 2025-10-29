@@ -1,0 +1,8 @@
+﻿BaseTemporalEncoder
+===================================
+
+.. currentmodule:: talamo.encoders
+
+.. autoclass:: BaseTemporalEncoder
+    :show-inheritance:
+    :members:

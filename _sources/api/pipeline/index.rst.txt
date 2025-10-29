@@ -1,0 +1,27 @@
+.. _talamo_pipeline:
+
+==================
+talamo.pipeline
+==================
+
+.. automodule:: talamo.pipeline
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+
+   elements
+   util
+   embedded
+
+The pipeline API allows the creation of data pipelines. A pipeline contains several user-defined processing steps that
+are chained together and can be executed sequentially. The pipeline API offers functionality for defining the order of
+processing steps, loading input data, storing output data, amongst other things.
+
+===========================  =============================
+Module name                  Description
+===========================  =============================
+:ref:`pipeline_elements`     Defines the building blocks of a pipeline
+:ref:`pipeline_util`         Various utility functions
+:ref:`pipeline_embedded`     Classes used to generate embedded applications
+===========================  =============================
